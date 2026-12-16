@@ -160,8 +160,12 @@ async fn create_pack(State(s): State<AppState>, Form(f): Form<NewPack>) -> Resul
         _ => "fabric".into(),
     };
     let id = Uuid::new_v4();
+    let minecraft_version = f.minecraft_version.trim();
     sqlx::query("INSERT INTO modpacks (id, name, minecraft_version, loader) VALUES ($1,$2,$3,$4)")
-        .bind(id).bind(name).bind(f.minecraft_version.trim()).bind(loader)
+        .bind(id).bind(name).bind(minecraft_version).bind(&loader)
+        .execute(&s.db).await?;
+    sqlx::query("INSERT INTO pack_releases (id, modpack_id, version, minecraft_version, loader, changelog) VALUES ($1,$2,'1.0.0',$3,$4,'Initial release.')")
+        .bind(Uuid::new_v4()).bind(id).bind(minecraft_version).bind(loader)
         .execute(&s.db).await?;
     Ok(Redirect::to(&format!("/packs/{id}")))
 }
