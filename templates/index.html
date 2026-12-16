@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% block title %}Resonance — Discover Minecraft mods{% endblock %}
-
 {% block sidebar_featured %}
 <div class="rail-label">TOP MODPACKS</div>
 <div class="featured-packs">
@@ -12,142 +11,57 @@
 </div>
 {% endblock %}
 {% block content %}
-<div class="discover-intro"><p class="eyebrow">THE MODDING SPACE</p><h1>Discover <span>something new.</span></h1><p class="hero-subtitle">Explore mods and modpacks from the Minecraft community.</p></div>
-
-
-<section class="discover-section" id="discover"><span id="mods"></span>
-  <div class="section-heading">
-    <div><p class="eyebrow">EXPLORE THE COMMUNITY</p><h2>Find your next favorite</h2><p class="section-subtitle">Discover projects from Modrinth, right here in Resonance.</p></div>
-    <span class="source-pill"><span></span> Modrinth</span>
-  </div>
-  <form id="discover-form" class="discover-search" autocomplete="off">
-    <span class="search-icon">⌕</span>
-    <input id="discover-query" name="q" placeholder="Search mods, performance, shaders, world generation..." aria-label="Search mods">
-    <button type="submit">Search <span>↗</span></button>
-  </form>
-  <div class="filter-row">
-    <span class="filter-label">POPULAR SEARCHES</span>
-    <button class="search-chip" type="button" data-query="optimization">Optimization</button>
-    <button class="search-chip" type="button" data-query="technology">Technology</button>
-    <button class="search-chip" type="button" data-query="world generation">World generation</button>
-    <button class="search-chip" type="button" data-query="shaders">Shaders</button>
-  </div>
-  <div class="results-heading"><h3 id="results-title">Popular mods</h3><span id="results-status" class="muted">Loading projects…</span></div>
-  <div id="mod-results" class="mod-grid" aria-live="polite">
-    <div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div>
-    <div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div>
-    <div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div>
-  </div>
-</section>
-
-<section class="packs-section" id="packs">
-  <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Your modpacks</h2><p class="section-subtitle">Pick up where you left off, or start something new.</p></div><span class="count-pill">{{ packs.len() }} packs</span></div>
-  <div class="pack-grid">
-  {% for pack in packs %}
-    <a class="pack-card" href="/packs/{{ pack.id }}">
-      <div class="pack-cover"><span class="cover-symbol">◈</span><span class="tag">{{ pack.loader }}</span></div>
-      <div class="pack-card-body"><h3>{{ pack.name }}</h3><p class="muted">{{ pack.minecraft_version }}</p><span class="card-link">Open workspace <span>↗</span></span></div>
-    </a>
-  {% else %}
-    <div class="empty-pack"><div class="empty-icon">＋</div><strong>Your next adventure is waiting.</strong><p>Create a modpack and start adding your favorite projects.</p><a href="#create">Create your first pack ↗</a></div>
-  {% endfor %}
-  </div>
-</section>
-
-<section class="create-section" id="create">
-  <div class="create-intro"><p class="eyebrow">MAKE IT YOURS</p><h2>Build something<br><span>you’ll love playing.</span></h2><p>Choose a Minecraft version, pick a loader, and bring your mod list together in one place.</p></div>
-  <form action="/packs" method="post" class="create-card">
-    <label for="pack-name">Modpack name</label>
-    <input id="pack-name" name="name" maxlength="80" placeholder="My next adventure" required>
-    <div class="form-row">
-      <div><label for="mc-version">Minecraft version</label><input id="mc-version" name="minecraft_version" placeholder="1.21.1" value="1.21.1" required></div>
-      <div><label for="loader">Mod loader</label><select id="loader" name="loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></div>
-    </div>
-    <button class="button button-primary create-submit" type="submit">Create modpack <span>↗</span></button>
-  </form>
-</section>
-
+<div class="discover-layout">
+  <aside class="discover-filters" aria-label="Project filters">
+    <div class="filters-heading"><span class="eyebrow">REFINE RESULTS</span><h2>Filters</h2><button type="button" id="clear-filters" class="clear-filters">Clear all</button></div>
+    <div class="filter-group"><label for="filter-type">Project type</label><select id="filter-type"><option value="mod">Mods</option><option value="modpack">Modpacks</option><option value="resourcepack">Resource packs</option><option value="shader">Shaders</option></select></div>
+    <div class="filter-group"><label for="filter-category">Categories</label><select id="filter-category"><option value="">All categories</option><option value="adventure">Adventure</option><option value="decoration">Decoration</option><option value="economy">Economy</option><option value="equipment">Equipment</option><option value="food">Food</option><option value="magic">Magic</option><option value="management">Management</option><option value="minigame">Minigame</option><option value="mobs">Mobs</option><option value="optimization">Optimization</option><option value="social">Social</option><option value="storage">Storage</option><option value="technology">Technology</option><option value="transportation">Transportation</option><option value="utility">Utility</option><option value="worldgen">World generation</option></select></div>
+    <div class="filter-group"><label for="filter-version">Minecraft version</label><select id="filter-version"><option value="">Any version</option><option>1.21.1</option><option>1.21</option><option>1.20.6</option><option>1.20.4</option><option>1.20.1</option><option>1.19.4</option><option>1.19.2</option><option>1.18.2</option><option>1.16.5</option></select></div>
+    <div class="filter-group"><label for="filter-loader">Mod loader</label><select id="filter-loader"><option value="">Any loader</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="liteloader">LiteLoader</option></select></div>
+    <div class="filter-group"><label for="filter-sort">Sort by</label><select id="filter-sort"><option value="downloads">Downloads</option><option value="follows">Followers</option><option value="updated">Recently updated</option><option value="relevance">Relevance</option></select></div>
+    <div class="filter-note"><span>✦</span><p>Filters are applied directly to Modrinth's project index.</p></div>
+  </aside>
+  <main class="discover-main">
+    <div class="discover-intro"><p class="eyebrow">THE MODDING SPACE</p><h1>Discover <span>something new.</span></h1><p class="hero-subtitle">Find the mods, modpacks and resources that make Minecraft yours.</p></div>
+    <section class="discover-section" id="discover"><span id="mods"></span>
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE COMMUNITY</p><h2>Discover projects</h2><p class="section-subtitle">Search and filter community projects from Modrinth.</p></div><span class="source-pill"><span></span> Modrinth</span></div>
+      <form id="discover-form" class="discover-search" autocomplete="off"><span class="search-icon">⌕</span><input id="discover-query" name="q" placeholder="Search mods, performance, shaders, world generation..." aria-label="Search projects"><button type="submit">Search <span>↗</span></button></form>
+      <div class="filter-row"><span class="filter-label">POPULAR SEARCHES</span><button class="search-chip" type="button" data-query="optimization">Optimization</button><button class="search-chip" type="button" data-query="technology">Technology</button><button class="search-chip" type="button" data-query="world generation">World generation</button><button class="search-chip" type="button" data-query="shaders">Shaders</button></div>
+      <div class="results-heading"><h3 id="results-title">Popular mods</h3><span id="results-status" class="muted">Loading projects…</span></div>
+      <div id="mod-results" class="mod-grid" aria-live="polite"><div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div></div>
+    </section>
+    <section class="packs-section" id="packs">
+      <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Your modpacks</h2><p class="section-subtitle">Pick up where you left off, or start something new.</p></div><span class="count-pill">{{ packs.len() }} packs</span></div>
+      <div class="pack-grid">{% for pack in packs %}<a class="pack-card" href="/packs/{{ pack.id }}"><div class="pack-cover"><span class="cover-symbol">◈</span><span class="tag">{{ pack.loader }}</span></div><div class="pack-card-body"><h3>{{ pack.name }}</h3><p class="muted">{{ pack.minecraft_version }}</p><span class="card-link">Open workspace <span>↗</span></span></div></a>{% else %}<div class="empty-pack"><div class="empty-icon">＋</div><strong>Your next adventure is waiting.</strong><p>Create a modpack and start adding your favorite projects.</p><a href="#create">Create your first pack ↗</a></div>{% endfor %}</div>
+    </section>
+    <section class="create-section" id="create"><div class="create-intro"><p class="eyebrow">MAKE IT YOURS</p><h2>Build something<br><span>you’ll love playing.</span></h2><p>Choose a Minecraft version, pick a loader, and bring your mod list together in one place.</p></div><form action="/packs" method="post" class="create-card"><label for="pack-name">Modpack name</label><input id="pack-name" name="name" maxlength="80" placeholder="My next adventure" required><div class="form-row"><div><label for="mc-version">Minecraft version</label><input id="mc-version" name="minecraft_version" placeholder="1.21.1" value="1.21.1" required></div><div><label for="loader">Mod loader</label><select id="loader" name="loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></div></div><button class="button button-primary create-submit" type="submit">Create modpack <span>↗</span></button></form></section>
+  </main>
+</div>
 <script>
 (() => {
-  const input = document.getElementById('discover-query');
-  const form = document.getElementById('discover-form');
-  const results = document.getElementById('mod-results');
-  const status = document.getElementById('results-status');
-  const title = document.getElementById('results-title');
-  let activeController;
-
-  function makeCard(project) {
-    const card = document.createElement('article');
-    card.className = 'mod-card';
-    const top = document.createElement('div');
-    top.className = 'mod-card-top';
-    const icon = document.createElement('div');
-    icon.className = 'mod-icon';
-    if (project.icon_url && project.icon_url.startsWith('https://')) {
-      const img = document.createElement('img');
-      img.src = project.icon_url; img.alt = ''; img.loading = 'lazy';
-      img.onerror = () => { icon.textContent = '◈'; };
-      icon.append(img);
-    } else { icon.textContent = '◈'; }
-    const source = document.createElement('span');
-    source.className = 'mod-source';
-    source.textContent = 'MODRINTH';
-    top.append(icon, source);
-    const name = document.createElement('h4');
-    name.textContent = project.title;
-    const description = document.createElement('p');
-    description.className = 'mod-description';
-    description.textContent = project.description || 'A community Minecraft project.';
-    const meta = document.createElement('div');
-    meta.className = 'mod-meta';
-    const downloads = document.createElement('span');
-    downloads.textContent = '↓ ' + Number(project.downloads || 0).toLocaleString();
-    const kind = document.createElement('span');
-    kind.textContent = project.project_type || 'mod';
-    meta.append(downloads, kind);
-    const link = document.createElement('a');
-    link.className = 'mod-open';
-    link.href = 'https://modrinth.com/' + encodeURIComponent(project.project_type || 'mod') + '/' + encodeURIComponent(project.slug || project.project_id);
-    link.target = '_blank'; link.rel = 'noopener noreferrer';
-    link.textContent = 'View project ↗';
-    card.append(top, name, description, meta, link);
-    return card;
-  }
-
-  async function search(query) {
-    const q = query.trim();
-    if (activeController) activeController.abort();
-    activeController = new AbortController();
-    status.textContent = 'Searching…';
-    title.textContent = q ? 'Search results' : 'Popular mods';
-    results.replaceChildren();
-    const loading = document.createElement('div');
-    loading.className = 'loading-card'; loading.textContent = 'Searching Modrinth…';
-    results.append(loading);
-    try {
-      const response = await fetch('/api/search/modrinth?q=' + encodeURIComponent(q || 'minecraft'), {signal: activeController.signal});
-      if (!response.ok) throw new Error('Search request failed');
-      const projects = await response.json();
-      results.replaceChildren();
-      if (!projects.length) {
-        const empty = document.createElement('div'); empty.className = 'empty-pack'; empty.textContent = 'No projects found. Try another search.';
-        results.append(empty);
-      } else {
-        projects.forEach(project => results.append(makeCard(project)));
-      }
-      status.textContent = projects.length + ' projects · Modrinth';
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-      results.replaceChildren();
-      const message = document.createElement('div'); message.className = 'empty-pack';
-      message.textContent = 'Could not load projects right now. Please try again in a moment.';
-      results.append(message); status.textContent = 'Search unavailable';
-    }
-  }
-
-  form.addEventListener('submit', event => { event.preventDefault(); search(input.value); });
-  document.querySelectorAll('.search-chip').forEach(button => button.addEventListener('click', () => { input.value = button.dataset.query; search(input.value); }));
-  search('');
+ const input=document.getElementById('discover-query'), form=document.getElementById('discover-form'), results=document.getElementById('mod-results'), status=document.getElementById('results-status'), title=document.getElementById('results-title');
+ const filters=['filter-type','filter-category','filter-version','filter-loader','filter-sort'].map(id=>document.getElementById(id)); let controller;
+ function makeCard(p){
+  const card=document.createElement('article');card.className='mod-card';
+  const top=document.createElement('div');top.className='mod-card-top';const icon=document.createElement('div');icon.className='mod-icon';
+  if(p.icon_url&&p.icon_url.startsWith('https://')){const img=document.createElement('img');img.src=p.icon_url;img.alt='';img.loading='lazy';img.onerror=()=>{icon.textContent='◈'};icon.append(img)}else icon.textContent='◈';
+  const source=document.createElement('span');source.className='mod-source';source.textContent='MODRINTH';top.append(icon,source);
+  const name=document.createElement('h4');name.textContent=p.title;const desc=document.createElement('p');desc.className='mod-description';desc.textContent=p.description||'A community Minecraft project.';
+  const tags=document.createElement('div');tags.className='project-tags';(p.versions||[]).slice(0,2).forEach(v=>{const t=document.createElement('span');t.textContent=v;tags.append(t)});(p.loaders||[]).slice(0,2).forEach(v=>{const t=document.createElement('span');t.textContent=v;tags.append(t)});
+  const meta=document.createElement('div');meta.className='mod-meta';const downloads=document.createElement('span');downloads.textContent='↓ '+Number(p.downloads||0).toLocaleString();const kind=document.createElement('span');kind.textContent=p.project_type||'mod';meta.append(downloads,kind);
+  const link=document.createElement('a');link.className='mod-open';link.href='https://modrinth.com/'+encodeURIComponent(p.project_type||'mod')+'/'+encodeURIComponent(p.slug||p.project_id);link.target='_blank';link.rel='noopener noreferrer';link.textContent='View project ↗';card.append(top,name,desc,tags,meta,link);return card;
+ }
+ async function search(){
+  if(controller)controller.abort();controller=new AbortController();status.textContent='Searching…';title.textContent=input.value.trim()?'Search results':'Popular projects';results.replaceChildren();const loading=document.createElement('div');loading.className='loading-card';loading.textContent='Searching Modrinth…';results.append(loading);
+  const params=new URLSearchParams({q:input.value.trim()||'minecraft',project_type:filters[0].value,sort:filters[4].value});
+  if(filters[1].value)params.set('category',filters[1].value);if(filters[2].value)params.set('version',filters[2].value);if(filters[3].value)params.set('loader',filters[3].value);
+  try{const response=await fetch('/api/search/modrinth?'+params.toString(),{signal:controller.signal});if(!response.ok)throw new Error('Search failed');const projects=await response.json();results.replaceChildren();
+   if(!projects.length){const empty=document.createElement('div');empty.className='empty-pack';empty.textContent='No projects found. Try changing your filters.';results.append(empty)}else projects.forEach(p=>results.append(makeCard(p)));
+   status.textContent=projects.length+' projects · Modrinth';
+  }catch(e){if(e.name==='AbortError')return;results.replaceChildren();const msg=document.createElement('div');msg.className='empty-pack';msg.textContent='Could not load projects right now. Please try again.';results.append(msg);status.textContent='Search unavailable'}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();search()});filters.forEach(f=>f.addEventListener('change',search));document.getElementById('clear-filters').addEventListener('click',()=>{filters.forEach((f,i)=>f.value=i===0?'mod':i===4?'downloads':'');search()});
+ document.querySelectorAll('.search-chip').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.query;search()}));search();
 })();
 </script>
 {% endblock %}
