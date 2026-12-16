@@ -12,7 +12,7 @@
     <span class="search-icon">⌕</span><input id="pack-search" placeholder="Search for a mod..." aria-label="Search mods"><button type="submit">Search</button>
   </form>
   <div id="pack-search-status" class="muted small search-status"></div>
-  <div id="pack-search-results" class="mod-grid compact-grid"></div>
+  <div id="pack-search-results" class="mod-list pack-search-list"></div>
 </section>
 <section class="installed-section">
   <div class="section-heading"><div><p class="eyebrow">YOUR MOD LIST</p><h2>Installed projects</h2></div><span class="count-pill">{{ projects.len() }} projects</span></div>
@@ -69,7 +69,7 @@
       const projects = await response.json();
       status.textContent = projects.length + ' projects found';
       projects.forEach(project => {
-        const card = document.createElement('article'); card.className = 'mod-card';
+        const card = document.createElement('article'); card.className = 'mod-card pack-search-card';
         const top = document.createElement('div'); top.className = 'mod-card-top';
         const icon = document.createElement('div'); icon.className = 'mod-icon';
         if (project.icon_url && project.icon_url.startsWith('https://')) { const img = document.createElement('img'); img.src = project.icon_url; img.alt = ''; img.loading = 'lazy'; icon.append(img); } else { icon.textContent = '◈'; }
