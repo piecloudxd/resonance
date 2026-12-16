@@ -72,8 +72,12 @@ struct SearchQuery {
 #[derive(Serialize)]
 struct SearchResult {
     project_id: String,
+    slug: Option<String>,
     title: String,
     description: String,
+    icon_url: Option<String>,
+    downloads: u64,
+    project_type: String,
     source: String,
 }
 
@@ -91,7 +95,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let state = AppState {
         db,
         http: reqwest::Client::builder()
-            .user_agent("Resonance/0.1 (modpack manager)")
+            .user_agent("Resonance/0.2 (mod discovery)")
             .build()?,
         curseforge_key: env::var("CURSEFORGE_API_KEY").ok().filter(|s| !s.trim().is_empty()),
     };
@@ -174,9 +178,17 @@ async fn remove_project(State(s): State<AppState>, Path((id, project_row_id)): P
 #[derive(Deserialize)]
 struct ModrinthHit {
     project_id: String,
+    slug: Option<String>,
     title: String,
     description: String,
+    icon_url: Option<String>,
+    #[serde(default)]
+    downloads: u64,
+    #[serde(default = "default_project_type")]
+    project_type: String,
 }
+fn default_project_type() -> String { "mod".to_string() }
+
 #[derive(Deserialize)]
 struct ModrinthResponse { hits: Vec<ModrinthHit> }
 
@@ -184,18 +196,25 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
     let query = q.q.trim();
     if query.is_empty() { return Ok(Json(vec![])); }
     let response = s.http.get("https://api.modrinth.com/v2/search")
-        .query(&[("query", query), ("limit", "12")]).send().await?
-        .error_for_status()?.json::<ModrinthResponse>().await?;
+        .query(&[("query", query), ("limit", "12"), ("index", "downloads")])
+        .send().await?.error_for_status()?.json::<ModrinthResponse>().await?;
     Ok(Json(response.hits.into_iter().map(|h| SearchResult {
-        project_id: h.project_id, title: h.title, description: h.description, source: "modrinth".into()
+        project_id: h.project_id,
+        slug: h.slug,
+        title: h.title,
+        description: h.description,
+        icon_url: h.icon_url,
+        downloads: h.downloads,
+        project_type: h.project_type,
+        source: "modrinth".into(),
     }).collect()))
 }
 
 async fn search_curseforge(State(s): State<AppState>, Query(_q): Query<SearchQuery>) -> Result<Response, AppError> {
     if s.curseforge_key.is_none() {
-        return Ok((StatusCode::SERVICE_UNAVAILABLE, "CurseForge search needs CURSEFORGE_API_KEY in .env").into_response());
+        return Ok((StatusCode::SERVICE_UNAVAILABLE, "CurseForge search needs CURSEFORGE_API_KEY configured securely in the deployment environment.").into_response());
     }
-    Ok((StatusCode::NOT_IMPLEMENTED, "CurseForge API adapter is not implemented in this starter yet.").into_response())
+    Ok((StatusCode::NOT_IMPLEMENTED, "CurseForge API adapter is not implemented yet.").into_response())
 }
 
 enum AppError { Db(sqlx::Error), Http(reqwest::Error), Template(askama::Error), NotFound, BadRequest(String) }
