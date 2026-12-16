@@ -100,3 +100,5 @@ h2{font-size:clamp(19px,2.4vw,27px);line-height:1.55}
 .publish-card h3{font-size:14px;margin:0}.publish-card label{display:block;color:#c9bdd8;font-size:10px;font-weight:700;margin-bottom:5px}.publish-card input,.publish-card select,.publish-card textarea{width:100%;border:1px solid #40334f;border-radius:8px;background:#17131f;color:var(--text);padding:10px;font:12px "DM Sans",sans-serif}.publish-card textarea{resize:vertical}.publish-card .form-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1100px){.app-shell{margin-right:245px}.right-rail{width:245px}.container{padding-left:25px;padding-right:25px}.hero-art{display:none}}
 @media(max-width:760px){.app-shell{margin:0}.right-rail{display:none}.container{padding-left:16px;padding-right:16px}.discover-intro{padding-top:28px}.hero.compact-hero{padding:5px 0 25px}.publish-card .form-row{grid-template-columns:1fr}.release-panel{padding:16px}}
+
+.release-projects{margin:8px 0 0;color:#a99bb9;font-size:10px;line-height:1.6}.release-projects strong{color:#d7c7eb}
