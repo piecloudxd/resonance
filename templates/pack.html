@@ -33,7 +33,7 @@
     <article class="release-card">
       <div class="release-top"><strong>{{ release.version }}</strong><span class="release-date">{{ release.created_at.format("%b %d, %Y") }}</span></div>
       <div class="compat-row"><span class="compat-tag">{{ release.minecraft_version }}</span><span class="compat-tag loader-tag">{{ release.loader }}</span><span class="release-mod-count">{{ release.project_count }} mods</span></div>
-      <p class="release-notes">{{ release.changelog }}</p>
+      <p class="release-notes">{{ release.changelog }}</p>{% if release.project_titles != "" %}<p class="release-projects"><strong>Included mods:</strong> {{ release.project_titles }}</p>{% else %}<p class="release-projects">No mods in this release.</p>{% endif %}
     </article>
   {% else %}
     <div class="empty-pack">No published releases yet. Publish your first version below.</div>
