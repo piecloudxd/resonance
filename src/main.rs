@@ -37,6 +37,18 @@ struct PackProject {
     source: String,
 }
 
+#[derive(sqlx::FromRow, Clone)]
+struct PackRelease {
+    id: Uuid,
+    version: String,
+    minecraft_version: String,
+    loader: String,
+    changelog: String,
+    created_at: DateTime<Utc>,
+    project_count: i64,
+    project_titles: String,
+}
+
 #[derive(Template)]
 #[template(path = "index.html")]
 struct IndexTemplate {
@@ -48,6 +60,8 @@ struct IndexTemplate {
 struct PackTemplate {
     pack: Modpack,
     projects: Vec<PackProject>,
+    releases: Vec<PackRelease>,
+    next_version: String,
 }
 
 #[derive(Deserialize)]
@@ -62,6 +76,14 @@ struct AddProject {
     project_id: String,
     title: String,
     source: String,
+}
+
+#[derive(Deserialize)]
+struct PublishRelease {
+    version: String,
+    minecraft_version: String,
+    loader: String,
+    changelog: String,
 }
 
 #[derive(Deserialize)]
@@ -91,6 +113,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let database_url = env::var("DATABASE_URL")?;
     let db = PgPoolOptions::new().max_connections(10).connect(&database_url).await?;
     sqlx::raw_sql(include_str!("../migrations/0001_init.sql")).execute(&db).await?;
+    sqlx::raw_sql(include_str!("../migrations/0002_releases.sql")).execute(&db).await?;
 
     let state = AppState {
         db,
@@ -106,6 +129,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/packs/:id", get(show_pack))
         .route("/packs/:id/projects", post(add_project))
         .route("/packs/:id/projects/:project_id", post(remove_project))
+        .route("/packs/:id/releases", post(publish_release))
         .route("/api/search/modrinth", get(search_modrinth))
         .route("/api/search/curseforge", get(search_curseforge))
         .route("/health", get(|| async { "ok" }))
@@ -137,8 +161,12 @@ async fn create_pack(State(s): State<AppState>, Form(f): Form<NewPack>) -> Resul
         _ => "fabric".into(),
     };
     let id = Uuid::new_v4();
+    let minecraft_version = f.minecraft_version.trim();
     sqlx::query("INSERT INTO modpacks (id, name, minecraft_version, loader) VALUES ($1,$2,$3,$4)")
-        .bind(id).bind(name).bind(f.minecraft_version.trim()).bind(loader)
+        .bind(id).bind(name).bind(minecraft_version).bind(&loader)
+        .execute(&s.db).await?;
+    sqlx::query("INSERT INTO pack_releases (id, modpack_id, version, minecraft_version, loader, changelog) VALUES ($1,$2,'1.0.0',$3,$4,'Initial release.')")
+        .bind(Uuid::new_v4()).bind(id).bind(minecraft_version).bind(loader)
         .execute(&s.db).await?;
     Ok(Redirect::to(&format!("/packs/{id}")))
 }
@@ -150,7 +178,17 @@ async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Ht
     let projects = sqlx::query_as::<_, PackProject>(
         "SELECT id, project_id, title, source FROM pack_projects WHERE modpack_id=$1 ORDER BY title"
     ).bind(id).fetch_all(&s.db).await?;
-    Ok(Html(PackTemplate { pack, projects }.render()?))
+    let releases = sqlx::query_as::<_, PackRelease>(
+        "SELECT r.id, r.version, r.minecraft_version, r.loader, r.changelog, r.created_at, COUNT(rp.id)::BIGINT AS project_count, COALESCE(STRING_AGG(rp.title, ', ' ORDER BY rp.title), '') AS project_titles FROM pack_releases r LEFT JOIN release_projects rp ON rp.release_id=r.id WHERE r.modpack_id=$1 GROUP BY r.id ORDER BY r.created_at DESC"
+    ).bind(id).fetch_all(&s.db).await?;
+    let next_version = releases.first().and_then(|r| {
+        let mut parts = r.version.split('.').map(str::parse::<u64>);
+        let major = parts.next()?.ok()?;
+        let minor = parts.next()?.ok()?;
+        let patch = parts.next()?.ok()?;
+        Some(format!("{major}.{minor}.{}", patch + 1))
+    }).unwrap_or_else(|| "1.0.0".to_string());
+    Ok(Html(PackTemplate { pack, projects, releases, next_version }.render()?))
 }
 
 async fn add_project(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): Form<AddProject>) -> Result<Redirect, AppError> {
@@ -166,6 +204,30 @@ async fn add_project(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): F
     sqlx::query("INSERT INTO pack_projects (id, modpack_id, project_id, title, source) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING")
         .bind(Uuid::new_v4()).bind(id).bind(project_id).bind(title).bind(source)
         .execute(&s.db).await?;
+    Ok(Redirect::to(&format!("/packs/{id}")))
+}
+
+async fn publish_release(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): Form<PublishRelease>) -> Result<Redirect, AppError> {
+    let version = f.version.trim();
+    let minecraft_version = f.minecraft_version.trim();
+    let changelog = f.changelog.trim();
+    if version.len() > 32 || !version.split('.').all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit())) || version.split('.').count() != 3 {
+        return Err(AppError::BadRequest("Use a semantic pack version such as 1.1.0.".into()));
+    }
+    if minecraft_version.is_empty() || minecraft_version.len() > 32 || changelog.len() > 2000 {
+        return Err(AppError::BadRequest("Check the Minecraft version and release notes.".into()));
+    }
+    let loader = match f.loader.as_str() { "fabric" | "forge" | "neoforge" | "quilt" => f.loader, _ => "fabric".into() };
+    let mut tx = s.db.begin().await?;
+    let exists: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM modpacks WHERE id=$1)").bind(id).fetch_one(&mut *tx).await?;
+    if !exists { return Err(AppError::NotFound); }
+    let release_id = Uuid::new_v4();
+    sqlx::query("INSERT INTO pack_releases (id, modpack_id, version, minecraft_version, loader, changelog) VALUES ($1,$2,$3,$4,$5,$6)")
+        .bind(release_id).bind(id).bind(version).bind(minecraft_version).bind(&loader).bind(if changelog.is_empty() { "No release notes provided." } else { changelog }).execute(&mut *tx).await?;
+    sqlx::query("INSERT INTO release_projects (id, release_id, project_id, title, source) SELECT gen_random_uuid(), $1, project_id, title, source FROM pack_projects WHERE modpack_id=$2")
+        .bind(release_id).bind(id).execute(&mut *tx).await?;
+    sqlx::query("UPDATE modpacks SET minecraft_version=$2, loader=$3 WHERE id=$1").bind(id).bind(minecraft_version).bind(loader).execute(&mut *tx).await?;
+    tx.commit().await?;
     Ok(Redirect::to(&format!("/packs/{id}")))
 }
 

@@ -3,7 +3,7 @@
 {% block content %}
 <a class="back-link" href="/#packs">← Back to your modpacks</a>
 <section class="pack-hero">
-  <div><p class="eyebrow">MODPACK WORKSPACE</p><h1>{{ pack.name }}</h1><p class="section-subtitle">{{ pack.minecraft_version }} <span class="dot-separator">·</span> {{ pack.loader }}</p></div>
+  <div><p class="eyebrow">MODPACK WORKSPACE</p><h1>{{ pack.name }}</h1><p class="section-subtitle"><span class="compat-tag">{{ pack.minecraft_version }}</span> <span class="compat-tag loader-tag">{{ pack.loader }}</span> · Draft workspace</p></div>
   <span class="workspace-mark">◈</span>
 </section>
 <section class="editor-panel">
@@ -25,6 +25,30 @@
     <div class="empty-pack"><div class="empty-icon">✳</div><strong>No mods added yet</strong><p>Search above to find your first project.</p></div>
   {% endfor %}
   </div>
+</section>
+<section class="release-panel">
+  <div class="section-heading"><div><p class="eyebrow">VERSION HISTORY</p><h2>Published releases</h2><p class="section-subtitle">Every release keeps its own saved mod list and Minecraft compatibility.</p></div><span class="count-pill">{{ releases.len() }} releases</span></div>
+  <div class="release-list">
+  {% for release in releases %}
+    <article class="release-card">
+      <div class="release-top"><strong>{{ release.version }}</strong><span class="release-date">{{ release.created_at.format("%b %d, %Y") }}</span></div>
+      <div class="compat-row"><span class="compat-tag">{{ release.minecraft_version }}</span><span class="compat-tag loader-tag">{{ release.loader }}</span><span class="release-mod-count">{{ release.project_count }} mods</span></div>
+      <p class="release-notes">{{ release.changelog }}</p>{% if release.project_titles != "" %}<p class="release-projects"><strong>Included mods:</strong> {{ release.project_titles }}</p>{% else %}<p class="release-projects">No mods in this release.</p>{% endif %}
+    </article>
+  {% else %}
+    <div class="empty-pack">No published releases yet. Publish your first version below.</div>
+  {% endfor %}
+  </div>
+  <form action="/packs/{{ pack.id }}/releases" method="post" class="publish-card">
+    <div><p class="eyebrow">SHIP AN UPDATE</p><h3>Publish a release</h3><p class="section-subtitle">Snapshots the current mod list. Existing releases never change.</p></div>
+    <div class="form-row">
+      <div><label for="release-version">Pack version</label><input id="release-version" name="version" value="{{ next_version }}" placeholder="1.1.0" required></div>
+      <div><label for="release-mc">Minecraft version</label><input id="release-mc" name="minecraft_version" value="{{ pack.minecraft_version }}" required></div>
+      <div><label for="release-loader">Loader</label><select id="release-loader" name="loader"><option value="fabric" {% if pack.loader == "fabric" %}selected{% endif %}>Fabric</option><option value="forge" {% if pack.loader == "forge" %}selected{% endif %}>Forge</option><option value="neoforge" {% if pack.loader == "neoforge" %}selected{% endif %}>NeoForge</option><option value="quilt" {% if pack.loader == "quilt" %}selected{% endif %}>Quilt</option></select></div>
+    </div>
+    <label for="release-notes">Release notes</label><textarea id="release-notes" name="changelog" rows="3" maxlength="2000" placeholder="What changed in this update?"></textarea>
+    <button class="button button-primary create-submit" type="submit">Publish {{ next_version }} <span>↗</span></button>
+  </form>
 </section>
 <script>
 (() => {
