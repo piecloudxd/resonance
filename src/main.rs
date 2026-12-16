@@ -257,6 +257,10 @@ struct ModrinthHit {
     downloads: u64,
     #[serde(default = "default_project_type")]
     project_type: String,
+    #[serde(default)]
+    versions: Vec<String>,
+    #[serde(default)]
+    loaders: Vec<String>,
 }
 fn default_project_type() -> String { "mod".to_string() }
 
