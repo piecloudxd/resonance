@@ -1,34 +1,155 @@
 {% extends "base.html" %}
-{% block title %}Resonance — Modpacks{% endblock %}
+{% block title %}Resonance — Discover Minecraft mods{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">YOUR MODPACK WORKSPACE</p>
-  <h1>Build a world<br><span>of your own.</span></h1>
-  <p class="muted">Create and organize Minecraft modpacks in one place.</p>
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> THE MODDING SPACE</p>
+    <h1>Your next world<br>starts <span>here.</span></h1>
+    <p class="hero-subtitle">Find the mods you love. Build the modpacks you imagine. Make Minecraft yours.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#discover">Explore mods <span>↗</span></a>
+      <a class="button button-quiet" href="#create">Build a modpack</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="orb-core">◈</div><div class="orb-chip chip-one">MODS</div><div class="orb-chip chip-two">CREATE</div><div class="orb-chip chip-three">PLAY</div>
+  </div>
 </section>
-<section class="panel">
-  <h2>Create a modpack</h2>
-  <form action="/packs" method="post" class="create-form">
-    <input name="name" maxlength="80" placeholder="My adventure pack" required>
-    <input name="minecraft_version" placeholder="Minecraft version (e.g. 1.20.1)">
-    <select name="loader">
-      <option value="fabric">Fabric</option><option value="forge">Forge</option>
-      <option value="neoforge">NeoForge</option><option value="quilt">Quilt</option>
-    </select>
-    <button>Create pack</button>
+
+<section class="discover-section" id="discover">
+  <div class="section-heading">
+    <div><p class="eyebrow">EXPLORE THE COMMUNITY</p><h2>Find your next favorite</h2><p class="section-subtitle">Discover projects from Modrinth, right here in Resonance.</p></div>
+    <span class="source-pill"><span></span> Modrinth</span>
+  </div>
+  <form id="discover-form" class="discover-search" autocomplete="off">
+    <span class="search-icon">⌕</span>
+    <input id="discover-query" name="q" placeholder="Search mods, performance, shaders, world generation..." aria-label="Search mods">
+    <button type="submit">Search <span>↗</span></button>
+  </form>
+  <div class="filter-row">
+    <span class="filter-label">POPULAR SEARCHES</span>
+    <button class="search-chip" type="button" data-query="optimization">Optimization</button>
+    <button class="search-chip" type="button" data-query="technology">Technology</button>
+    <button class="search-chip" type="button" data-query="world generation">World generation</button>
+    <button class="search-chip" type="button" data-query="shaders">Shaders</button>
+  </div>
+  <div class="results-heading"><h3 id="results-title">Popular mods</h3><span id="results-status" class="muted">Loading projects…</span></div>
+  <div id="mod-results" class="mod-grid" aria-live="polite">
+    <div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div>
+    <div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div>
+    <div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div>
+  </div>
+</section>
+
+<section class="packs-section" id="packs">
+  <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Your modpacks</h2><p class="section-subtitle">Pick up where you left off, or start something new.</p></div><span class="count-pill">{{ packs.len() }} packs</span></div>
+  <div class="pack-grid">
+  {% for pack in packs %}
+    <a class="pack-card" href="/packs/{{ pack.id }}">
+      <div class="pack-cover"><span class="cover-symbol">◈</span><span class="tag">{{ pack.loader }}</span></div>
+      <div class="pack-card-body"><h3>{{ pack.name }}</h3><p class="muted">{{ pack.minecraft_version }}</p><span class="card-link">Open workspace <span>↗</span></span></div>
+    </a>
+  {% else %}
+    <div class="empty-pack"><div class="empty-icon">＋</div><strong>Your next adventure is waiting.</strong><p>Create a modpack and start adding your favorite projects.</p><a href="#create">Create your first pack ↗</a></div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="create-section" id="create">
+  <div class="create-intro"><p class="eyebrow">MAKE IT YOURS</p><h2>Build something<br><span>you’ll love playing.</span></h2><p>Choose a Minecraft version, pick a loader, and bring your mod list together in one place.</p></div>
+  <form action="/packs" method="post" class="create-card">
+    <label for="pack-name">Modpack name</label>
+    <input id="pack-name" name="name" maxlength="80" placeholder="My next adventure" required>
+    <div class="form-row">
+      <div><label for="mc-version">Minecraft version</label><input id="mc-version" name="minecraft_version" placeholder="1.21.1" value="1.21.1" required></div>
+      <div><label for="loader">Mod loader</label><select id="loader" name="loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></div>
+    </div>
+    <button class="button button-primary create-submit" type="submit">Create modpack <span>↗</span></button>
   </form>
 </section>
-<section class="section-head"><h2>Your modpacks</h2><span class="muted">{{ packs.len() }} packs</span></section>
-<div class="pack-grid">
-{% for pack in packs %}
-  <a class="pack-card" href="/packs/{{ pack.id }}">
-    <span class="tag">{{ pack.loader }}</span>
-    <h3>{{ pack.name }}</h3>
-    <p class="muted">{{ pack.minecraft_version }}</p>
-    <span class="card-arrow">Open pack ↗</span>
-  </a>
-{% else %}
-  <div class="empty">No modpacks yet. Create your first one above.</div>
-{% endfor %}
-</div>
+
+<script>
+(() => {
+  const input = document.getElementById('discover-query');
+  const form = document.getElementById('discover-form');
+  const results = document.getElementById('mod-results');
+  const status = document.getElementById('results-status');
+  const title = document.getElementById('results-title');
+  let activeController;
+
+  function makeCard(project) {
+    const card = document.createElement('article');
+    card.className = 'mod-card';
+    const top = document.createElement('div');
+    top.className = 'mod-card-top';
+    const icon = document.createElement('div');
+    icon.className = 'mod-icon';
+    if (project.icon_url && project.icon_url.startsWith('https://')) {
+      const img = document.createElement('img');
+      img.src = project.icon_url; img.alt = ''; img.loading = 'lazy';
+      img.onerror = () => { icon.textContent = '◈'; };
+      icon.append(img);
+    } else { icon.textContent = '◈'; }
+    const source = document.createElement('span');
+    source.className = 'mod-source';
+    source.textContent = 'MODRINTH';
+    top.append(icon, source);
+    const name = document.createElement('h4');
+    name.textContent = project.title;
+    const description = document.createElement('p');
+    description.className = 'mod-description';
+    description.textContent = project.description || 'A community Minecraft project.';
+    const meta = document.createElement('div');
+    meta.className = 'mod-meta';
+    const downloads = document.createElement('span');
+    downloads.textContent = '↓ ' + Number(project.downloads || 0).toLocaleString();
+    const kind = document.createElement('span');
+    kind.textContent = project.project_type || 'mod';
+    meta.append(downloads, kind);
+    const link = document.createElement('a');
+    link.className = 'mod-open';
+    link.href = 'https://modrinth.com/' + encodeURIComponent(project.project_type || 'mod') + '/' + encodeURIComponent(project.slug || project.project_id);
+    link.target = '_blank'; link.rel = 'noopener noreferrer';
+    link.textContent = 'View project ↗';
+    card.append(top, name, description, meta, link);
+    return card;
+  }
+
+  async function search(query) {
+    const q = query.trim();
+    if (activeController) activeController.abort();
+    activeController = new AbortController();
+    status.textContent = 'Searching…';
+    title.textContent = q ? 'Search results' : 'Popular mods';
+    results.replaceChildren();
+    const loading = document.createElement('div');
+    loading.className = 'loading-card'; loading.textContent = 'Searching Modrinth…';
+    results.append(loading);
+    try {
+      const response = await fetch('/api/search/modrinth?q=' + encodeURIComponent(q || 'minecraft'), {signal: activeController.signal});
+      if (!response.ok) throw new Error('Search request failed');
+      const projects = await response.json();
+      results.replaceChildren();
+      if (!projects.length) {
+        const empty = document.createElement('div'); empty.className = 'empty-pack'; empty.textContent = 'No projects found. Try another search.';
+        results.append(empty);
+      } else {
+        projects.forEach(project => results.append(makeCard(project)));
+      }
+      status.textContent = projects.length + ' projects · Modrinth';
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      results.replaceChildren();
+      const message = document.createElement('div'); message.className = 'empty-pack';
+      message.textContent = 'Could not load projects right now. Please try again in a moment.';
+      results.append(message); status.textContent = 'Search unavailable';
+    }
+  }
+
+  form.addEventListener('submit', event => { event.preventDefault(); search(input.value); });
+  document.querySelectorAll('.search-chip').forEach(button => button.addEventListener('click', () => { input.value = button.dataset.query; search(input.value); }));
+  search('');
+})();
+</script>
 {% endblock %}

@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <meta name="description" content="Discover Minecraft mods and build your next modpack with Resonance.">
   <title>{% block title %}Resonance{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
-  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/">◈ RESONANCE</a>
-  <span class="muted">Minecraft modpack studio</span>
+  <a class="brand" href="/"><span class="brand-mark">◈</span><span>resonance</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="/#discover">Discover</a>
+    <a href="/#packs">Modpacks</a>
+    <a href="/#create">Create</a>
+  </nav>
+  <a class="top-cta" href="/#create">Create a pack <span>↗</span></a>
 </header>
 <main class="container">
 {% block content %}{% endblock %}
 </main>
-<footer>Resonance · Built with Rust</footer>
+<footer class="site-footer"><span class="brand small-brand"><span class="brand-mark">◈</span> resonance</span><span>Made for your next Minecraft adventure.</span></footer>
 </body>
 </html>
