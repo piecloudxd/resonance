@@ -133,3 +133,42 @@ h2{font-size:clamp(19px,2.4vw,27px);line-height:1.55}
 @media(max-width:900px){.app-shell{margin-right:0!important}.right-rail{display:none}.discover-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}.container{padding-left:20px;padding-right:20px}}
 @media(max-width:680px){.discover-layout{display:block}.discover-filters{position:static;margin:20px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.filters-heading{grid-column:1/-1}.filter-note{grid-column:1/-1}.discover-intro{padding-top:20px}.mod-grid{grid-template-columns:1fr 1fr}.discover-main .section-heading{align-items:flex-start}.discover-main .source-pill{display:none}}
 @media(max-width:430px){.discover-filters{grid-template-columns:1fr}.filters-heading,.filter-note{grid-column:auto}.mod-grid{grid-template-columns:1fr}}
+
+
+/* UI consistency pass: shared compact project rows and modpack rows */
+.discover-main .mod-list,.editor-panel .mod-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mod-list .mod-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto;grid-template-rows:auto auto auto auto;column-gap:14px;row-gap:4px;align-items:center;padding:12px 15px;min-width:0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(100deg,#1b1726,#17131f);transition:border-color .16s,background .16s}
+.mod-list .mod-card:hover{transform:none;border-color:#665084;background:linear-gradient(100deg,#211a30,#191523);box-shadow:0 0 20px rgba(151,96,220,.08)}
+.mod-list .mod-card-top{grid-column:1;grid-row:1 / span 4;display:flex;flex-direction:column;align-items:center;gap:5px}
+.mod-list .mod-icon{width:44px;height:44px;border-radius:9px}
+.mod-list .mod-source{font-size:7px;letter-spacing:.08em}
+.mod-list .mod-card h4{grid-column:2;grid-row:1;margin:0;font:700 14px "DM Sans",sans-serif;letter-spacing:-.02em;line-height:1.35}
+.mod-list .mod-description{grid-column:2;grid-row:2;margin:0;min-height:0;display:-webkit-box;-webkit-line-clamp:2;font:11px/1.45 "DM Sans",sans-serif}
+.mod-list .project-tags{grid-column:2;grid-row:3;margin:2px 0 0}
+.mod-list .mod-meta{grid-column:2;grid-row:4;justify-content:flex-start;gap:14px;margin:0;padding:4px 0 0;border:0;font:9px "DM Sans",sans-serif}
+.mod-list .mod-open{grid-column:3;grid-row:1 / span 4;align-self:center;white-space:nowrap;margin:0;padding:8px 10px;border:1px solid #4d3b65;border-radius:7px;background:rgba(157,107,224,.09);font:700 10px "DM Sans",sans-serif}
+.pack-search-list .pack-search-card{grid-template-columns:54px minmax(0,1fr) auto}
+.pack-search-list .pack-search-card .add-project-form{grid-column:3;grid-row:1 / span 4;margin:0}
+.pack-search-list .pack-search-card .add-button{white-space:nowrap}
+.pack-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pack-list .pack-card{display:flex;align-items:stretch;min-height:84px;border-radius:10px;background:linear-gradient(100deg,#1b1726,#17131f)}
+.pack-list .pack-card:hover{transform:none;border-color:#665084;box-shadow:0 0 20px rgba(151,96,220,.08)}
+.pack-list .pack-cover{width:78px;height:auto;min-height:84px;flex:0 0 78px}
+.pack-list .cover-symbol{font-size:30px}
+.pack-list .pack-card-body{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;padding:12px 15px}
+.pack-list .pack-card h3{font:700 14px "DM Sans",sans-serif;letter-spacing:-.02em;margin:0 0 5px}
+.pack-list .pack-card p{font:10px "DM Sans",sans-serif}
+.pack-list .card-link{margin-top:6px;font:700 10px "DM Sans",sans-serif}
+.pack-list .tag{font-size:7px;right:5px;top:5px;padding:3px 5px}
+.pack-list .empty-pack{grid-column:1}
+@media(max-width:680px){
+ .mod-list .mod-card{grid-template-columns:44px minmax(0,1fr);padding:10px;column-gap:10px}
+ .mod-list .mod-card-top{grid-row:1 / span 4}
+ .mod-list .mod-open,.pack-search-list .pack-search-card .add-project-form{grid-column:2;grid-row:5;justify-self:start}
+ .mod-list .mod-card h4,.mod-list .mod-description,.mod-list .project-tags,.mod-list .mod-meta{grid-column:2}
+ .mod-list .mod-card h4{grid-row:1}
+ .mod-list .mod-description{grid-row:2}
+ .mod-list .project-tags{grid-row:3}
+ .mod-list .mod-meta{grid-row:4}
+ .pack-list .pack-cover{width:62px;flex-basis:62px}
+}
