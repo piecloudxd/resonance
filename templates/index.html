@@ -1,7 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Resonance — Discover Minecraft mods{% endblock %}
+
+{% block sidebar_featured %}
+<div class="rail-label">TOP MODPACKS</div>
+<div class="featured-packs">
+{% for pack in packs.iter().take(3) %}
+<a class="featured-pack" href="/packs/{{ pack.id }}"><span class="featured-pack-icon">◈</span><span class="featured-pack-info"><strong>{{ pack.name }}</strong><small>{{ pack.minecraft_version }} · {{ pack.loader }}</small></span></a>
+{% else %}
+<p class="rail-empty">No modpacks yet. Create the first one!</p>
+{% endfor %}
+</div>
+{% endblock %}
 {% block content %}
-<section class="hero">
+<div class="discover-intro"><p class="eyebrow">THE MODDING SPACE</p><h1>Discover <span>something new.</span></h1><p class="hero-subtitle">Explore mods and modpacks from the Minecraft community.</p></div>
+<section class="hero compact-hero">
   <div class="hero-copy">
     <p class="eyebrow"><span class="eyebrow-dot"></span> THE MODDING SPACE</p>
     <h1>Your next world<br>starts <span>here.</span></h1>
