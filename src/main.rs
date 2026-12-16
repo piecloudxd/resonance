@@ -89,6 +89,11 @@ struct PublishRelease {
 #[derive(Deserialize)]
 struct SearchQuery {
     q: String,
+    project_type: Option<String>,
+    category: Option<String>,
+    version: Option<String>,
+    loader: Option<String>,
+    sort: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -101,6 +106,10 @@ struct SearchResult {
     downloads: u64,
     project_type: String,
     source: String,
+    #[serde(default)]
+    versions: Vec<String>,
+    #[serde(default)]
+    loaders: Vec<String>,
 }
 
 #[tokio::main]
@@ -256,9 +265,22 @@ struct ModrinthResponse { hits: Vec<ModrinthHit> }
 
 async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>) -> Result<Json<Vec<SearchResult>>, AppError> {
     let query = q.q.trim();
-    if query.is_empty() { return Ok(Json(vec![])); }
+    let project_type = q.project_type.as_deref().filter(|v| ["mod","modpack","resourcepack","shader"].contains(v)).unwrap_or("mod");
+    let sort = q.sort.as_deref().filter(|v| ["downloads","follows","updated","relevance"].contains(v)).unwrap_or("downloads");
+    let mut facet_groups: Vec<Vec<String>> = vec![vec![format!("project_type:{project_type}")]];
+    if let Some(category) = q.category.as_deref().filter(|v| ["adventure","decoration","economy","equipment","food","magic","management","minigame","mobs","optimization","social","storage","technology","transportation","utility","worldgen"].contains(v)) {
+        facet_groups.push(vec![format!("categories:{category}")]);
+    }
+    if let Some(version) = q.version.as_deref().filter(|v| !v.is_empty() && v.len() <= 16 && v.chars().all(|c| c.is_ascii_digit() || c == '.')) {
+        facet_groups.push(vec![format!("versions:{version}")]);
+    }
+    if let Some(loader) = q.loader.as_deref().filter(|v| ["fabric","forge","neoforge","quilt","liteloader"].contains(v)) {
+        facet_groups.push(vec![format!("loaders:{loader}")]);
+    }
+    let facets = serde_json::to_string(&facet_groups).map_err(|e| AppError::BadRequest(e.to_string()))?;
     let response = s.http.get("https://api.modrinth.com/v2/search")
-        .query(&[("query", query), ("limit", "12"), ("index", "downloads")])
+        .query(&[("query", if query.is_empty() { "minecraft" } else { query }), ("limit", "12"), ("index", sort)])
+        .query(&[("facets", facets.as_str())])
         .send().await?.error_for_status()?.json::<ModrinthResponse>().await?;
     Ok(Json(response.hits.into_iter().map(|h| SearchResult {
         project_id: h.project_id,
@@ -269,6 +291,8 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
         downloads: h.downloads,
         project_type: h.project_type,
         source: "modrinth".into(),
+        versions: h.versions,
+        loaders: h.loaders,
     }).collect()))
 }
 
