@@ -307,14 +307,10 @@ async fn minecraft_versions(
 ) -> Result<Json<Vec<MinecraftVersion>>, AppError> {
     // Prism Launcher refreshes this same Mojang v2 manifest for its Minecraft metadata.
     const MANIFEST_URL: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
-    let body = match cache_get(&s, MANIFEST_URL) {
-        Some(body) => body,
-        None => {
-            let body = s.http.get(MANIFEST_URL).send().await?.error_for_status()?.text().await?;
-            cache_put(&s, MANIFEST_URL, &body);
-            body
-        }
-    };
+    let body = s.http.get(MANIFEST_URL)
+        .send().await?
+        .error_for_status()?
+        .text().await?;
     let manifest: MinecraftManifest = serde_json::from_str(&body)
         .map_err(|e| AppError::Upstream(e.to_string()))?;
     let include_beta = q.include_beta.unwrap_or(false);
