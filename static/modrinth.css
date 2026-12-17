@@ -453,3 +453,19 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   .discover-page .project-meta{grid-column:2!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
   .discover-page .project-meta .tile-add-form{align-self:flex-end;margin-left:0}
 }
+
+
+/* Compact the project-card Add control and keep it tucked into the footer corner. */
+.discover-page .project-meta .tile-add-form{align-self:flex-end;margin:0 0 0 auto}
+.discover-page .tile-add-button{
+  min-height:0;
+  min-width:0;
+  height:26px;
+  padding:3px 8px;
+  font-size:10px;
+  line-height:1.2;
+}
+@media(max-width:800px){
+  .discover-page .project-meta .tile-add-form{align-self:flex-end;margin-left:auto}
+  .discover-page .tile-add-button{height:25px;padding:2px 7px;font-size:10px}
+}
