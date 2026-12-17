@@ -427,15 +427,17 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 
 
 /* Mobile project-card metadata: keep metrics, update date, and Add action distinct. */
-.project-meta-stats{display:flex;align-items:center;gap:9px}
-.project-meta-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.project-meta-stats{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .project-updated-date{display:inline-flex;align-items:center;gap:4px;color:var(--color-secondary);font-size:11px}
+.project-heading .tile-add-form{margin-left:auto;flex:0 0 auto}
+.project-heading .tile-add-button{white-space:nowrap}
 .version-loading{padding:10px;color:var(--color-secondary);font-size:12px;text-align:center}
+.version-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid var(--surface-4);border-radius:6px;background:var(--surface-3);color:var(--color-primary);cursor:pointer}
 @media(max-width:800px){
-  .project-meta{grid-column:2!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:100%;white-space:normal!important}
-  .project-meta-stats{justify-content:flex-start;gap:12px}
-  .project-meta-actions{width:100%;justify-content:space-between;gap:10px}
-  .project-updated-date{min-width:0;white-space:nowrap;font-size:11px}
-  .tile-add-form{margin-left:auto}
-  .tile-add-button{min-height:40px;min-width:76px;padding:9px 15px;font-size:12px}
+  .project-meta{grid-column:2!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%;white-space:normal!important}
+  .project-meta-stats{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+  .project-updated-date{white-space:nowrap;font-size:11px}
+  .project-heading{align-items:center;gap:6px}
+  .project-heading .tile-add-form{margin-left:auto}
+  .tile-add-button{min-height:34px;min-width:64px;padding:7px 10px;font-size:11px}
 }
