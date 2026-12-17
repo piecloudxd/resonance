@@ -9,15 +9,19 @@ use axum::{
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::{postgres::PgPoolOptions, PgPool};
-use std::{env, net::SocketAddr};
+use std::{collections::HashMap, env, net::SocketAddr, sync::{Arc, Mutex}, time::Instant};
 use tower_http::{services::ServeDir, trace::TraceLayer};
 use uuid::Uuid;
+
+mod project;
 
 #[derive(Clone)]
 struct AppState {
     db: PgPool,
     http: reqwest::Client,
     curseforge_key: Option<String>,
+    cache: Arc<Mutex<HashMap<String, (Instant, String)>>>,
+    api: String,
 }
 
 #[derive(sqlx::FromRow, Clone)]
@@ -35,6 +39,8 @@ struct PackProject {
     project_id: String,
     title: String,
     source: String,
+    slug: Option<String>,
+    icon_url: Option<String>,
 }
 
 #[derive(sqlx::FromRow, Clone)]
@@ -76,6 +82,10 @@ struct AddProject {
     project_id: String,
     title: String,
     source: String,
+    #[serde(default)]
+    slug: Option<String>,
+    #[serde(default)]
+    icon_url: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -95,6 +105,7 @@ struct SearchQuery {
     loader: Option<String>,
     sort: Option<String>,
     offset: Option<u32>,
+    limit: Option<u32>,
 }
 
 #[derive(Serialize)]
@@ -132,6 +143,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let db = PgPoolOptions::new().max_connections(10).connect(&database_url).await?;
     sqlx::raw_sql(include_str!("../migrations/0001_init.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0002_releases.sql")).execute(&db).await?;
+    sqlx::raw_sql(include_str!("../migrations/0003_project_meta.sql")).execute(&db).await?;
 
     let state = AppState {
         db,
@@ -139,6 +151,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .user_agent("Resonance/0.2 (mod discovery)")
             .build()?,
         curseforge_key: env::var("CURSEFORGE_API_KEY").ok().filter(|s| !s.trim().is_empty()),
+        cache: Arc::new(Mutex::new(HashMap::new())),
+        api: env::var("MODRINTH_API_BASE").unwrap_or_else(|_| project::API.to_string()),
     };
 
     let app = Router::new()
@@ -148,7 +162,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/packs/:id/projects", post(add_project))
         .route("/packs/:id/projects/:project_id", post(remove_project))
         .route("/packs/:id/releases", post(publish_release))
+        .route("/project/:slug", get(project::project_page))
+        .route("/project/:slug/gallery", get(project::gallery_page))
+        .route("/project/:slug/versions", get(project::versions_page))
+        .route("/project/:slug/version/:version", get(project::version_page))
+        .route("/project/:slug/add", post(project::add_from_project))
+        .route("/api/packs", get(sidebar_packs))
         .route("/api/search/modrinth", get(search_modrinth))
+        .route("/api/minecraft/versions", get(minecraft_versions))
         .route("/api/search/curseforge", get(search_curseforge))
         .route("/health", get(|| async { "ok" }))
         .nest_service("/static", ServeDir::new("static"))
@@ -162,6 +183,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing::info!("Resonance listening on {addr}");
     axum::serve(listener, app).await?;
     Ok(())
+}
+
+#[derive(Serialize)] struct SidebarPack { id: Uuid, name: String, minecraft_version: String, loader: String }
+async fn sidebar_packs(State(s): State<AppState>) -> Result<Json<Vec<SidebarPack>>, AppError> {
+let rows=sqlx::query_as::<_,Modpack>("SELECT id,name,minecraft_version,loader,created_at FROM modpacks ORDER BY created_at DESC").fetch_all(&s.db).await?;
+Ok(Json(rows.into_iter().map(|p|SidebarPack{id:p.id,name:p.name,minecraft_version:p.minecraft_version,loader:p.loader}).collect()))
 }
 
 async fn index(State(s): State<AppState>) -> Result<Html<String>, AppError> {
@@ -194,7 +221,7 @@ async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Ht
         "SELECT id, name, minecraft_version, loader, created_at FROM modpacks WHERE id=$1"
     ).bind(id).fetch_optional(&s.db).await?.ok_or(AppError::NotFound)?;
     let projects = sqlx::query_as::<_, PackProject>(
-        "SELECT id, project_id, title, source FROM pack_projects WHERE modpack_id=$1 ORDER BY title"
+        "SELECT id, project_id, title, source, slug, icon_url FROM pack_projects WHERE modpack_id=$1 ORDER BY title"
     ).bind(id).fetch_all(&s.db).await?;
     let releases = sqlx::query_as::<_, PackRelease>(
         "SELECT r.id, r.version, r.minecraft_version, r.loader, r.changelog, r.created_at, COUNT(rp.id)::BIGINT AS project_count, COALESCE(STRING_AGG(rp.title, ', ' ORDER BY rp.title), '') AS project_titles FROM pack_releases r LEFT JOIN release_projects rp ON rp.release_id=r.id WHERE r.modpack_id=$1 GROUP BY r.id ORDER BY r.created_at DESC"
@@ -219,8 +246,10 @@ async fn add_project(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): F
     let pack_exists: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM modpacks WHERE id=$1)")
         .bind(id).fetch_one(&s.db).await?;
     if !pack_exists { return Err(AppError::NotFound); }
-    sqlx::query("INSERT INTO pack_projects (id, modpack_id, project_id, title, source) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING")
-        .bind(Uuid::new_v4()).bind(id).bind(project_id).bind(title).bind(source)
+    let slug = f.slug.filter(|v| project::valid_slug(v));
+    let icon_url = project::safe_icon(f.icon_url);
+    sqlx::query("INSERT INTO pack_projects (id, modpack_id, project_id, title, source, slug, icon_url) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT DO NOTHING")
+        .bind(Uuid::new_v4()).bind(id).bind(project_id).bind(title).bind(source).bind(slug).bind(icon_url)
         .execute(&s.db).await?;
     Ok(Redirect::to(&format!("/packs/{id}")))
 }
@@ -256,6 +285,42 @@ async fn remove_project(State(s): State<AppState>, Path((id, project_row_id)): P
 }
 
 #[derive(Deserialize)]
+struct MinecraftVersionQuery { include_beta: Option<bool> }
+
+#[derive(Deserialize, Serialize, Clone)]
+struct MinecraftVersion {
+    id: String,
+    #[serde(rename = "type")]
+    kind: String,
+    #[serde(rename = "releaseTime", default)]
+    release_time: String,
+}
+
+#[derive(Deserialize)]
+struct MinecraftManifest {
+    versions: Vec<MinecraftVersion>,
+}
+
+async fn minecraft_versions(
+    State(s): State<AppState>,
+    Query(q): Query<MinecraftVersionQuery>,
+) -> Result<Json<Vec<MinecraftVersion>>, AppError> {
+    // Prism Launcher refreshes this same Mojang v2 manifest for its Minecraft metadata.
+    const MANIFEST_URL: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+    let body = s.http.get(MANIFEST_URL)
+        .send().await?
+        .error_for_status()?
+        .text().await?;
+    let manifest: MinecraftManifest = serde_json::from_str(&body)
+        .map_err(|e| AppError::Upstream(e.to_string()))?;
+    let include_beta = q.include_beta.unwrap_or(false);
+    let versions = manifest.versions.into_iter()
+        .filter(|v| include_beta || v.kind == "release")
+        .collect();
+    Ok(Json(versions))
+}
+
+#[derive(Deserialize)]
 struct ModrinthHit {
     project_id: String,
     slug: Option<String>,
@@ -286,9 +351,9 @@ struct ModrinthHit {
 fn default_project_type() -> String { "mod".to_string() }
 
 #[derive(Deserialize)]
-struct ModrinthResponse { hits: Vec<ModrinthHit> }
+struct ModrinthResponse { hits: Vec<ModrinthHit>, total_hits: u64 }
 
-async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>) -> Result<Json<Vec<SearchResult>>, AppError> {
+async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>) -> Result<([(&'static str, String); 1], Json<Vec<SearchResult>>), AppError> {
     let query = q.q.trim();
     let project_type = q.project_type.as_deref().filter(|v| ["mod","modpack","resourcepack","datapack","shader"].contains(v)).unwrap_or("mod");
     let sort = q.sort.as_deref().filter(|v| ["downloads","follows","updated","newest","relevance"].contains(v)).unwrap_or("relevance");
@@ -305,13 +370,14 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
     }
     let facets = serde_json::to_string(&facet_groups).map_err(|e| AppError::BadRequest(e.to_string()))?;
     let offset = q.offset.unwrap_or(0).min(10000).to_string();
+    let limit = q.limit.unwrap_or(25).clamp(1, 100).to_string();
     let mut request = s.http.get("https://api.modrinth.com/v2/search")
-        .query(&[("limit", "25"), ("offset", offset.as_str()), ("index", sort)])
+        .query(&[("limit", limit.as_str()), ("offset", offset.as_str()), ("index", sort)])
         .query(&[("facets", facets.as_str())]);
     if !query.is_empty() { request = request.query(&[("query", query)]); }
     let response = request
         .send().await?.error_for_status()?.json::<ModrinthResponse>().await?;
-    Ok(Json(response.hits.into_iter().map(|h| SearchResult {
+    Ok(([("x-total-hits", response.total_hits.to_string())], Json(response.hits.into_iter().map(|h| SearchResult {
         project_id: h.project_id,
         slug: h.slug,
         title: h.title,
@@ -328,7 +394,7 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
         follows: h.follows,
         date_modified: h.date_modified,
         banner_url: h.banner_url,
-    }).collect()))
+    }).collect())))
 }
 
 async fn search_curseforge(State(s): State<AppState>, Query(_q): Query<SearchQuery>) -> Result<Response, AppError> {
@@ -338,7 +404,7 @@ async fn search_curseforge(State(s): State<AppState>, Query(_q): Query<SearchQue
     Ok((StatusCode::NOT_IMPLEMENTED, "CurseForge API adapter is not implemented yet.").into_response())
 }
 
-enum AppError { Db(sqlx::Error), Http(reqwest::Error), Template(askama::Error), NotFound, BadRequest(String) }
+enum AppError { Db(sqlx::Error), Http(reqwest::Error), Template(askama::Error), Upstream(String), NotFound, BadRequest(String) }
 impl From<sqlx::Error> for AppError { fn from(e: sqlx::Error) -> Self { Self::Db(e) } }
 impl From<reqwest::Error> for AppError { fn from(e: reqwest::Error) -> Self { Self::Http(e) } }
 impl From<askama::Error> for AppError { fn from(e: askama::Error) -> Self { Self::Template(e) } }
@@ -348,6 +414,7 @@ impl IntoResponse for AppError {
             Self::Db(e) => { tracing::error!("database error: {e}"); (StatusCode::INTERNAL_SERVER_ERROR, "Database error".to_string()) },
             Self::Http(e) => { tracing::error!("upstream error: {e}"); (StatusCode::BAD_GATEWAY, "Mod source request failed".to_string()) },
             Self::Template(e) => { tracing::error!("template error: {e}"); (StatusCode::INTERNAL_SERVER_ERROR, "Page rendering error".to_string()) },
+            Self::Upstream(e) => { tracing::error!("unexpected upstream data: {e}"); (StatusCode::BAD_GATEWAY, "Mod source returned unexpected data".to_string()) },
             Self::NotFound => (StatusCode::NOT_FOUND, "Not found".into()),
             Self::BadRequest(m) => (StatusCode::BAD_REQUEST, m),
         };
