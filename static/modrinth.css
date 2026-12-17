@@ -573,3 +573,17 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   border:1px solid rgba(199,138,255,.2)!important;
   border-style:solid!important;
 }
+
+
+/* Mod detail polish: give the project icon breathing room and make the biography outline unmistakable. */
+.pj-header{
+  padding:1rem!important;
+}
+.pj-header .pj-icon{
+  margin:.15rem 0 0 .15rem!important;
+}
+.pj-main .pj-card.markdown-body{
+  border:1px solid rgba(199,138,255,.42)!important;
+  box-shadow:inset 0 0 0 1px rgba(199,138,255,.08),0 0 14px rgba(172,81,251,.08)!important;
+  padding:1rem!important;
+}
