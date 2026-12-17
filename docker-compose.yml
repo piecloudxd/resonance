@@ -14,6 +14,7 @@ services:
       - "3000"
     networks:
       - resonance
+      - pangolin-frontend
 
   db:
     image: postgres:16-alpine
