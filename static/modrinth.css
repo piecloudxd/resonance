@@ -404,3 +404,8 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 @media(max-width:1250px) and (min-width:801px){.discover-page .discovery-grid{grid-template-columns:13rem minmax(0,1fr) 13rem;gap:.4rem}.discover-page .container{padding-right:1rem}}
 @media(max-width:1000px) and (min-width:801px){.discover-page .discovery-grid{grid-template-columns:13rem minmax(0,1fr);grid-template-areas:"filters results"}.discover-page .discover-right-sidebar{display:none}.discover-page .container{padding-right:210px}.discover-page .resonance-global-sidebar{display:flex}}
 @media(max-width:800px){.discover-page .discover-right-sidebar{display:none}.discover-page .resonance-global-sidebar{display:flex!important}}
+
+
+/* Keep shared sidebar navigation icons visible on every page. */
+.global-side-section>a{display:flex;align-items:center;gap:9px}
+.global-side-section>a .icon{display:block;width:15px;height:15px;flex:0 0 15px;stroke:currentColor;fill:none;opacity:.85}
