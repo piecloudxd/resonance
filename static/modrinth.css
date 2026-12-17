@@ -511,3 +511,12 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
  .discover-page .project-meta{grid-column:2!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important}
  .discover-page .project-meta-stats{flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important}
 }
+
+
+/* Hard-enforce vertical metric stacking on tablet cards (grid avoids flex overrides). */
+@media(min-width:801px) and (max-width:1100px){
+ .discover-page .project-meta-stats{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:start!important;justify-items:start!important;flex-direction:initial!important;flex-wrap:initial!important;gap:4px!important;min-width:0!important;white-space:normal!important}
+ .discover-page .project-meta-stats>span{display:flex!important;grid-column:1!important;width:max-content!important;max-width:100%!important;white-space:nowrap!important}
+ .discover-page .project-meta{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+ .discover-page .project-meta .tile-add-form{flex:0 0 auto!important}
+}
