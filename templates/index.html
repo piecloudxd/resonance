@@ -38,7 +38,8 @@
  const input=document.getElementById('discover-query'),form=document.getElementById('discover-form'),results=document.getElementById('mod-results'),status=document.getElementById('results-status'),title=document.getElementById('results-title');
  const typeTabs=[...document.querySelectorAll('.category-tab[data-type]')];let type='mod',version='26.4',offset=0,controller;
  const selectedLoaders=()=>[...document.querySelectorAll('.loader-filter:checked')].map(x=>x.value);
- function compactNumber(n){n=Number(n)||0;if(n>=1e9)return (n/1e9).toFixed(1).replace(/\\.0$/,'')+'B';if(n>=1e6)return (n/1e6).toFixed(1).replace(/\\.0$/,'')+'M';if(n>=1e3)return (n/1e3).toFixed(1).replace(/\\.0$/,'')+'K';return n.toLocaleString()}\n function projectCard(p){
+ function compactNumber(n){n=Number(n)||0;if(n>=1e9)return (n/1e9).toFixed(1).replace(/\.0$/,'')+'B';if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(n>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K';return n.toLocaleString()}
+ function projectCard(p){
   const card=document.createElement('article');card.className='project-row';
   const icon=document.createElement('div');icon.className='project-icon';if(p.icon_url&&p.icon_url.startsWith('https://')){const img=document.createElement('img');img.src=p.icon_url;img.alt='';img.loading='lazy';img.onerror=()=>icon.textContent='◈';icon.append(img)}else icon.textContent='◈';
   const body=document.createElement('div');body.className='project-main';const heading=document.createElement('div');heading.className='project-heading';const name=document.createElement('a');name.className='project-name';name.textContent=p.title;name.href='https://modrinth.com/'+encodeURIComponent(p.project_type||type)+'/'+encodeURIComponent(p.slug||p.project_id);name.target='_blank';name.rel='noopener noreferrer';const author=document.createElement('span');author.className='project-author';author.textContent=p.author?'by '+p.author:'';heading.append(name,author);
