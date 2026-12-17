@@ -552,3 +552,10 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
  .discover-page .project-meta-stats{order:1!important}
  .discover-page .project-meta{justify-content:flex-start!important;gap:14px!important}
 }
+
+
+/* Explicitly reverse sibling placement: Add/Install on the right, metrics on the left (desktop/tablet/foldable). */
+@media(min-width:600px){
+ .discover-page .project-meta{flex-direction:row-reverse!important;justify-content:flex-start!important}
+ .discover-page .project-meta .tile-add-form,.discover-page .project-meta-stats{order:0!important}
+}
