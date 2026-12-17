@@ -344,3 +344,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var
 .pj-layout{grid-template-columns:minmax(0,1fr) minmax(14rem,15.5rem);gap:.75rem}.pj-side{top:84px}
 .container{padding-right:250px}
 @media(max-width:1200px){.resonance-global-sidebar{display:none}.container{padding-right:clamp(18px,3vw,44px)}}
+
+/* With the rail now shared by the base layout, Discover returns to its two content columns. */
+.discovery-grid{grid-template-columns:15.5rem minmax(0,1fr);grid-template-areas:"filters results"}
+.discovery-grid>.filter-sidebar{grid-area:filters}.discovery-grid>.results-column{grid-area:results}
+.pj-card select,.pj-card input,.pj-card textarea,.pk-search input,.pk-publish select,.pk-publish input,.pk-publish textarea{border-radius:2px!important;background:rgba(35,37,42,.58)!important;border-color:rgba(199,138,255,.15)!important}
+.pj-card button,.pk-publish button{border-radius:2px!important}
+.pj-side .pj-card{background:rgba(29,31,35,.48)!important;border-color:rgba(199,138,255,.14)!important;backdrop-filter:blur(9px)}
