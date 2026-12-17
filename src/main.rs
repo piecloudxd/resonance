@@ -269,7 +269,7 @@ struct ModrinthResponse { hits: Vec<ModrinthHit> }
 
 async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>) -> Result<Json<Vec<SearchResult>>, AppError> {
     let query = q.q.trim();
-    let project_type = q.project_type.as_deref().filter(|v| ["mod","modpack","resourcepack","shader"].contains(v)).unwrap_or("mod");
+    let project_type = q.project_type.as_deref().filter(|v| ["mod","modpack","resourcepack","datapack","shader"].contains(v)).unwrap_or("mod");
     let sort = q.sort.as_deref().filter(|v| ["downloads","follows","updated","relevance"].contains(v)).unwrap_or("downloads");
     let mut facet_groups: Vec<Vec<String>> = vec![vec![format!("project_type:{project_type}")]];
     if let Some(category) = q.category.as_deref().filter(|v| ["adventure","decoration","economy","equipment","food","magic","management","minigame","mobs","optimization","social","storage","technology","transportation","utility","worldgen"].contains(v)) {
