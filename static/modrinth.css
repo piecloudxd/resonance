@@ -559,3 +559,11 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
  .discover-page .project-meta{flex-direction:row-reverse!important;justify-content:flex-start!important}
  .discover-page .project-meta .tile-add-form,.discover-page .project-meta-stats{order:0!important}
 }
+
+
+/* Computer, iPad/tablet, and foldable cards: place Add/Install below stacked metrics. */
+@media(min-width:600px){
+ .discover-page .project-meta{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important}
+ .discover-page .project-meta-stats{order:0!important;align-self:flex-start!important}
+ .discover-page .project-meta .tile-add-form{order:1!important;align-self:flex-start!important;margin:0!important}
+}
