@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ pack.name }} — Resonance{% endblock %}
+{% block content %}
+<nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/#packs">Library</a><span>›</span><span>{{ pack.name }}</span></nav>
+<header class="pj-card pk-header">
+  <div class="pj-icon pk-icon"><svg class="icon"><use href="#i-boxes"/></svg></div>
+  <div class="pj-heading">
+    <h1>{{ pack.name }}</h1>
+    <div class="pj-chips"><span class="pj-chip">Minecraft {{ pack.minecraft_version }}</span><span class="pj-chip pj-platform" style="--c: var(--color-platform-{{ pack.loader }}, var(--color-gray))"><i></i>{{ pack.loader }}</span></div>
+    <div class="pj-stats"><span><svg class="icon"><use href="#i-package"/></svg> <strong>{{ projects.len() }}</strong> projects</span><span><svg class="icon"><use href="#i-tag"/></svg> <strong>{{ releases.len() }}</strong> releases</span></div>
+  </div>
+</header>
+
+<section class="pj-card pk-section">
+  <div class="pj-card-head"><div><h2>Add content</h2><p class="mr-muted">Search Modrinth and add projects to this pack.</p></div></div>
+  <form id="pack-search-form" class="pk-search" autocomplete="off">
+    <svg class="icon"><use href="#i-search"/></svg><input id="pack-search" placeholder="Search for a mod…" aria-label="Search mods"><button class="pj-btn primary" type="submit">Search</button>
+  </form>
+  <div id="pack-search-status" class="mr-muted pk-status"></div>
+  <div id="pack-search-results" class="pk-results"></div>
+</section>
+
+<section class="pj-card pk-section">
+  <div class="pj-card-head"><h2>Content</h2><span class="pj-count">{{ projects.len() }}</span></div>
+  <div class="pk-list">
+  {% for project in projects %}
+    <div class="pk-row">
+      <div class="pk-row-icon">{% if let Some(icon) = project.icon_url %}<img src="{{ icon }}" alt="" width="44" height="44" loading="lazy">{% else %}<svg class="icon"><use href="#i-package"/></svg>{% endif %}</div>
+      <div class="pk-row-body">{% if let Some(slug) = project.slug %}<a href="/project/{{ slug }}"><strong>{{ project.title }}</strong></a>{% else %}<strong>{{ project.title }}</strong>{% endif %}<small>{{ project.source }}</small></div>
+      <form action="/packs/{{ pack.id }}/projects/{{ project.id }}" method="post"><button class="pj-btn danger" type="submit"><svg class="icon"><use href="#i-trash"/></svg> Remove</button></form>
+    </div>
+  {% else %}
+    <div class="pk-empty"><svg class="icon"><use href="#i-package"/></svg><strong>No content yet</strong><p>Search above to add your first project.</p></div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="pj-card pk-section">
+  <div class="pj-card-head"><div><h2>Releases</h2><p class="mr-muted">Each release keeps its own snapshot of the mod list.</p></div><span class="pj-count">{{ releases.len() }}</span></div>
+  <div class="pk-releases">
+  {% for release in releases %}
+    <article class="pk-release">
+      <div class="pk-release-top"><strong>{{ release.version }}</strong><span class="mr-muted">{{ release.created_at.format("%b %d, %Y") }}</span></div>
+      <div class="pj-chips"><span class="pj-chip">Minecraft {{ release.minecraft_version }}</span><span class="pj-chip pj-platform" style="--c: var(--color-platform-{{ release.loader }}, var(--color-gray))"><i></i>{{ release.loader }}</span><span class="pj-chip">{{ release.project_count }} projects</span></div>
+      <p class="pk-notes">{{ release.changelog }}</p>
+      {% if release.project_titles != "" %}<details class="pj-more"><summary>Included projects</summary><p class="mr-muted">{{ release.project_titles }}</p></details>{% else %}<p class="mr-muted">No projects in this release.</p>{% endif %}
+    </article>
+  {% else %}
+    <div class="pk-empty"><strong>No releases yet</strong><p>Publish your first version below.</p></div>
+  {% endfor %}
+  </div>
+  <form action="/packs/{{ pack.id }}/releases" method="post" class="pk-publish">
+    <h3>Publish a release</h3><p class="mr-muted">Snapshots the current content list. Existing releases never change.</p>
+    <div class="pk-form-row">
+      <label>Pack version<input id="release-version" name="version" value="{{ next_version }}" placeholder="1.1.0" required></label>
+      <label>Minecraft version<input id="release-mc" name="minecraft_version" value="{{ pack.minecraft_version }}" required></label>
+      <label>Loader<select id="release-loader" name="loader"><option value="fabric" {% if pack.loader == "fabric" %}selected{% endif %}>Fabric</option><option value="forge" {% if pack.loader == "forge" %}selected{% endif %}>Forge</option><option value="neoforge" {% if pack.loader == "neoforge" %}selected{% endif %}>NeoForge</option><option value="quilt" {% if pack.loader == "quilt" %}selected{% endif %}>Quilt</option></select></label>
+    </div>
+    <label>Release notes<textarea id="release-notes" name="changelog" rows="3" maxlength="2000" placeholder="What changed in this update?"></textarea></label>
+    <button class="pj-btn primary" type="submit">Publish {{ next_version }}</button>
+  </form>
+</section>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const ico = n => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'icon'); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
+  const form = document.getElementById('pack-search-form');
+  const input = document.getElementById('pack-search');
+  const results = document.getElementById('pack-search-results');
+  const status = document.getElementById('pack-search-status');
+  const packId = '{{ pack.id }}';
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!input.value.trim()) return;
+    status.textContent = 'Searching Modrinth…';
+    results.replaceChildren();
+    try {
+      const response = await fetch('/api/search/modrinth?q=' + encodeURIComponent(input.value.trim()));
+      if (!response.ok) throw new Error('Search failed');
+      const projects = await response.json();
+      status.textContent = projects.length + ' projects found';
+      projects.forEach(project => {
+        const row = document.createElement('div'); row.className = 'pk-row';
+        const icon = document.createElement('div'); icon.className = 'pk-row-icon';
+        if (project.icon_url && project.icon_url.startsWith('https://')) { const img = document.createElement('img'); img.src = project.icon_url; img.alt = ''; img.width = 44; img.height = 44; img.loading = 'lazy'; icon.append(img); } else { icon.append(ico('package')); }
+        const body = document.createElement('div'); body.className = 'pk-row-body';
+        const name = document.createElement('a'); name.href = '/project/' + encodeURIComponent(project.slug || project.project_id); const strong = document.createElement('strong'); strong.textContent = project.title; name.append(strong);
+        const desc = document.createElement('small'); desc.textContent = project.description || 'A community Minecraft project.';
+        body.append(name, desc);
+        const addForm = document.createElement('form'); addForm.method = 'post'; addForm.action = '/packs/' + encodeURIComponent(packId) + '/projects';
+        [['project_id', project.project_id], ['title', project.title], ['source', 'modrinth'], ['slug', project.slug || ''], ['icon_url', project.icon_url || '']].forEach(([key, value]) => { const hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = key; hidden.value = value; addForm.append(hidden); });
+        const button = document.createElement('button'); button.type = 'submit'; button.className = 'pj-btn primary'; button.append(ico('plus'), ' Add'); addForm.append(button);
+        row.append(icon, body, addForm); results.append(row);
+      });
+      if (!projects.length) { const empty = document.createElement('div'); empty.className = 'pk-empty'; empty.textContent = 'No projects found. Try another search.'; results.append(empty); }
+    } catch (_) { status.textContent = 'Could not reach Modrinth. Try again.'; }
+  });
+})();
+</script>
+{% endblock %}
