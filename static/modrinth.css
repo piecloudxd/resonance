@@ -520,3 +520,27 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
  .discover-page .project-meta{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
  .discover-page .project-meta .tile-add-form{flex:0 0 auto!important}
 }
+
+
+/* Foldables and tablets: explicitly stack all card metrics across common viewport widths. */
+@media (min-width:600px) and (max-width:1200px){
+ .discover-page .project-meta-stats{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  align-items:start!important;
+  justify-items:start!important;
+  gap:4px!important;
+  min-width:0!important;
+  white-space:normal!important;
+ }
+ .discover-page .project-meta-stats>span{
+  display:flex!important;
+  grid-column:1!important;
+  width:max-content!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+ }
+ .discover-page .project-meta{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+ .discover-page .project-meta .tile-add-form{flex:0 0 auto!important}
+}
