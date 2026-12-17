@@ -3,11 +3,11 @@
 {% block content %}
 <a class="back-link" href="/#packs">← Back to your modpacks</a>
 <section class="pack-hero">
-  <div><p class="eyebrow">MODPACK WORKSPACE</p><h1>{{ pack.name }}</h1><p class="section-subtitle"><span class="compat-tag">{{ pack.minecraft_version }}</span> <span class="compat-tag loader-tag">{{ pack.loader }}</span> · Draft workspace</p></div>
+  <div><p class="eyebrow">PROJECT · MODPACK</p><h1>{{ pack.name }}</h1><p class="section-subtitle"><span class="compat-tag">{{ pack.minecraft_version }}</span> <span class="compat-tag loader-tag">{{ pack.loader }}</span> · Workspace</p></div>
   <span class="workspace-mark">◈</span>
 </section>
 <section class="editor-panel">
-  <div class="section-heading"><div><p class="eyebrow">BUILD YOUR COLLECTION</p><h2>Add mods</h2><p class="section-subtitle">Search Modrinth and add projects to this modpack.</p></div><span class="source-pill"><span></span> Modrinth</span></div>
+  <div class="section-heading"><div><p class="eyebrow">BROWSE CONTENT</p><h2>Add projects</h2><p class="section-subtitle">Search Modrinth, then add compatible mods to this pack.</p></div><span class="source-pill"><span></span> Modrinth</span></div>
   <form id="pack-search-form" class="discover-search" autocomplete="off">
     <span class="search-icon">⌕</span><input id="pack-search" placeholder="Search for a mod..." aria-label="Search mods"><button type="submit">Search</button>
   </form>
@@ -15,7 +15,7 @@
   <div id="pack-search-results" class="mod-list pack-search-list"></div>
 </section>
 <section class="installed-section">
-  <div class="section-heading"><div><p class="eyebrow">YOUR MOD LIST</p><h2>Installed projects</h2></div><span class="count-pill">{{ projects.len() }} projects</span></div>
+  <div class="section-heading"><div><p class="eyebrow">CONTENT</p><h2>Pack contents</h2></div><span class="count-pill">{{ projects.len() }} projects</span></div>
   <div class="project-list">
   {% for project in projects %}
     <div class="project-row"><div class="project-row-main"><span class="project-row-icon">◈</span><div><strong>{{ project.title }}</strong><p class="muted small">{{ project.source }} · {{ project.project_id }}</p></div></div>
@@ -27,7 +27,7 @@
   </div>
 </section>
 <section class="release-panel">
-  <div class="section-heading"><div><p class="eyebrow">VERSION HISTORY</p><h2>Published releases</h2><p class="section-subtitle">Every release keeps its own saved mod list and Minecraft compatibility.</p></div><span class="count-pill">{{ releases.len() }} releases</span></div>
+  <div class="section-heading"><div><p class="eyebrow">VERSIONS</p><h2>Release history</h2><p class="section-subtitle">Every release keeps its own saved mod list and Minecraft compatibility.</p></div><span class="count-pill">{{ releases.len() }} releases</span></div>
   <div class="release-list">
   {% for release in releases %}
     <article class="release-card">
