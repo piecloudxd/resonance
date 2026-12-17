@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — Resonance{% endblock %}
+{% block content %}
+<nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/">Discover</a><span>›</span><a href="/discover?project_type={{ project.project_type }}">{{ project.project_type }}</a><span>›</span><span>{{ project.title }}</span></nav>
+<header class="mr-project-hero">
+  {% if project.banner_url.is_some() %}<div class="mr-project-banner" style="background-image:url('{{ project.banner_url.as_ref().unwrap() }}')"></div>{% endif %}
+  <div class="mr-project-identity">
+    <img class="mr-project-icon" src="{{ project.icon_url }}" alt="" loading="lazy">
+    <div class="mr-project-heading"><div class="mr-project-type">{{ project.project_type }} · {{ project.author }}</div><h1>{{ project.title }}</h1><p>{{ project.description }}</p></div>
+    <div class="mr-project-actions"><a class="mr-primary-action" href="#versions">View versions</a><button class="mr-secondary-action" type="button">Follow</button></div>
+  </div>
+  <div class="mr-project-stats"><span><strong>{{ project.downloads }}</strong> downloads</span><span><strong>{{ project.follows }}</strong> followers</span><span>Updated <strong>{{ project.date_modified }}</strong></span></div>
+</header>
+<nav class="mr-project-tabs" aria-label="Project sections"><a class="active" href="#description">Description</a><a href="#gallery">Gallery</a><a href="#versions">Versions</a></nav>
+<div class="mr-project-layout">
+  <main class="mr-project-content"><section id="description" class="mr-panel"><h2>About this project</h2><p class="mr-description">{{ project.description }}</p></section><section id="gallery" class="mr-panel"><h2>Gallery</h2><p class="mr-muted">Project screenshots and media will appear here.</p></section><section id="versions" class="mr-panel"><div class="mr-panel-heading"><h2>Recent versions</h2><a href="/project/{{ project.slug }}/versions">View all versions →</a></div>{% for version in versions %}<article class="mr-version-row"><div><strong>{{ version.name }}</strong><p>{{ version.game_versions }} · {{ version.loaders }}</p></div><span>{{ version.date_published }}</span><a href="/project/{{ project.slug }}/version/{{ version.id }}">Details</a></article>{% else %}<p class="mr-muted">No versions available.</p>{% endfor %}</section></main>
+<aside class="mr-project-sidebar"><section class="mr-panel"><h3>Categories</h3><div class="mr-tag-list">{% for category in project.categories %}<span class="mr-tag">{{ category }}</span>{% endfor %}</div></section><section class="mr-panel"><h3>Supported</h3><p class="mr-muted">Game versions and loaders are sourced from each published version.</p><a href="/project/{{ project.slug }}/versions">Browse compatibility →</a></section><section class="mr-panel"><h3>Links</h3><a href="https://modrinth.com/project/{{ project.slug }}" rel="noopener noreferrer">Original Modrinth project ↗</a></section></aside>
+</div>
+{% endblock %}
