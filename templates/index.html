@@ -45,7 +45,7 @@
   const desc=document.createElement('p');desc.className='project-description';desc.textContent=p.description||'A community Minecraft project.';
   const chips=document.createElement('div');chips.className='project-chips';(p.versions||[]).slice(0,2).forEach(v=>{const c=document.createElement('span');c.className='chip';c.textContent=v;chips.append(c)});(p.loaders||[]).slice(0,3).forEach(v=>{const c=document.createElement('span');c.className='chip loader-chip';c.textContent=v;chips.append(c)});
   body.append(name,desc,chips);
-  const meta=document.createElement('div');meta.className='project-meta';const dl=document.createElement('span');dl.textContent='↓ '+Number(p.downloads||0).toLocaleString();const follows=document.createElement('span');follows.textContent='♡ '+Number(p.follows||0).toLocaleString();const date=document.createElement('span');date.textContent='◷ recently';meta.append(dl,follows,date);card.append(icon,body,meta);return card;
+  const meta=document.createElement('div');meta.className='project-meta';const dl=document.createElement('span');dl.textContent='↓ '+Number(p.downloads||0).toLocaleString();const kind=document.createElement('span');kind.textContent=p.project_type||type;meta.append(dl,kind);card.append(icon,body,meta);return card;
  }
  async function search(){
   if(controller)controller.abort();controller=new AbortController();status.textContent='Searching…';title.textContent=input.value.trim()?'Search results':'Popular '+(type==='mod'?'mods':type+'s');results.replaceChildren();const loading=document.createElement('div');loading.className='loading-state';loading.textContent='Searching Modrinth…';results.append(loading);
