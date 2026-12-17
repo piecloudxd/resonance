@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} — Resonance{% endblock %}
+{% block content %}
+<nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/">Discover</a><span>›</span><span>{{ p.type_plural }}</span><span>›</span><span>{{ p.title }}</span></nav>
+<header class="pj-card pj-header">
+  <div class="pj-icon">{% if let Some(icon) = p.icon_url %}<img src="{{ icon }}" alt="" width="96" height="96">{% else %}<svg class="icon"><use href="#i-package"/></svg>{% endif %}</div>
+  <div class="pj-heading">
+    <h1>{{ p.title }}</h1>
+    <p>{{ p.description }}</p>
+    <div class="pj-stats">
+      <span title="{{ p.downloads_full }} downloads"><svg class="icon"><use href="#i-download"/></svg> <strong>{{ p.downloads }}</strong> downloads</span>
+      <span><svg class="icon"><use href="#i-heart"/></svg> <strong>{{ p.followers }}</strong> followers</span>
+      <span><svg class="icon"><use href="#i-history"/></svg> Updated {{ p.updated }}</span>
+    </div>
+    {% if !p.categories.is_empty() %}<div class="pj-tags">{% for c in p.categories %}<span class="pj-tag">{{ c }}</span>{% endfor %}</div>{% endif %}
+  </div>
+</header>
+<nav class="pj-tabs" aria-label="Project sections">
+  <a class="{% if tab == "description" %}active{% endif %}" href="/project/{{ p.slug }}">Description</a>
+  {% if !p.gallery.is_empty() %}<a class="{% if tab == "gallery" %}active{% endif %}" href="/project/{{ p.slug }}/gallery">Gallery <span class="pj-count">{{ p.gallery.len() }}</span></a>{% endif %}
+  <a class="{% if tab == "versions" %}active{% endif %}" href="/project/{{ p.slug }}/versions">Versions</a>
+</nav>
+<div class="pj-layout">
+  <div class="pj-main">{% block tab %}{% endblock %}</div>
+  <aside class="pj-side">
+    <section class="pj-card pj-add">
+      <h3>Add to modpack</h3>
+      {% if packs.is_empty() %}
+        <p class="mr-muted">You don't have a modpack yet.</p><a class="pj-btn" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a>
+      {% else %}
+        <form method="post" action="/project/{{ p.slug }}/add"><select name="pack_id" aria-label="Modpack">{% for pk in packs %}<option value="{{ pk.id }}">{{ pk.name }}</option>{% endfor %}</select><button class="pj-btn primary" type="submit"><svg class="icon"><use href="#i-plus"/></svg> Add</button></form>
+      {% endif %}
+    </section>
+    <section class="pj-card">
+      <h3>Compatibility</h3>
+      <h4>Minecraft</h4>
+      <div class="pj-chips">{% for g in p.gv_head %}<span class="pj-chip">{{ g }}</span>{% endfor %}</div>
+      {% if !p.gv_tail.is_empty() %}<details class="pj-more"><summary>Show {{ p.gv_tail.len() }} older versions</summary><div class="pj-chips">{% for g in p.gv_tail %}<span class="pj-chip">{{ g }}</span>{% endfor %}</div></details>{% endif %}
+      {% if !p.loaders.is_empty() %}<h4>Platforms</h4><div class="pj-chips">{% for l in p.loaders %}<span class="pj-chip pj-platform" style="--c: {{ l.color }}"><i></i>{{ l.name }}</span>{% endfor %}</div>{% endif %}
+      <h4>Environments</h4>
+      <ul class="pj-kv"><li><svg class="icon"><use href="#i-monitor"/></svg> Client <b>{{ p.client }}</b></li><li><svg class="icon"><use href="#i-server"/></svg> Server <b>{{ p.server }}</b></li></ul>
+    </section>
+    <section class="pj-card">
+      <h3>Links</h3>
+      <ul class="pj-links">{% for l in p.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer nofollow"><svg class="icon"><use href="#i-{{ l.icon }}"/></svg> {{ l.label }}</a></li>{% endfor %}</ul>
+    </section>
+    {% if !p.members.is_empty() %}<section class="pj-card">
+      <h3>Creators</h3>
+      <ul class="pj-members">{% for m in p.members %}<li>{% if let Some(a) = m.avatar %}<img src="{{ a }}" alt="" width="36" height="36" loading="lazy">{% else %}<span class="pj-avatar"><svg class="icon"><use href="#i-user-round"/></svg></span>{% endif %}<div><strong>{{ m.name }}</strong><small>{{ m.role }}</small></div></li>{% endfor %}</ul>
+    </section>{% endif %}
+    <section class="pj-card">
+      <h3>Details</h3>
+      <ul class="pj-kv">
+        <li><svg class="icon"><use href="#i-scale"/></svg> Licensed {% if let Some(u) = p.license_url %}<a href="{{ u }}" target="_blank" rel="noopener noreferrer nofollow">{{ p.license }}</a>{% else %}<b>{{ p.license }}</b>{% endif %}</li>
+        <li><svg class="icon"><use href="#i-calendar"/></svg> Published <b>{{ p.published }}</b></li>
+        <li><svg class="icon"><use href="#i-history"/></svg> Updated <b>{{ p.updated }}</b></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}
