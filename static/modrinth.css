@@ -383,6 +383,7 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 
 
 /* Persistent Discover right rail restored from the right-rail discovery layout. */
+.discover-page .container{padding-right:1rem}
 .discover-page .resonance-global-sidebar{display:none}
 .discover-page .discovery-grid{grid-template-columns:15.5rem minmax(0,1fr) 15.5rem;grid-template-areas:"filters results right";align-items:start}
 .discover-page .discovery-grid>.filter-sidebar{grid-area:filters}
