@@ -1,3 +1,4 @@
+# Dockhand webhook test: push trigger 2026-12-17
 # Dockhand webhook smoke-test: compose-file change to trigger Git sync
 services:
   app:
