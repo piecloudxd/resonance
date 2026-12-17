@@ -343,7 +343,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var
 .pj-platform{background:rgba(39,41,46,.55)!important;color:var(--dark-color-base)!important}.pj-tabs{background:rgba(29,31,35,.45)!important}
 .pj-layout{grid-template-columns:minmax(0,1fr) minmax(14rem,15.5rem);gap:.75rem}.pj-side{top:84px}
 .container{padding-right:250px}
-@media(max-width:1200px){.resonance-global-sidebar{display:none}.container{padding-right:clamp(18px,3vw,44px)}}
+@media(min-width:801px) and (max-width:1200px){.resonance-global-sidebar{display:flex;width:190px;right:10px;top:76px;max-height:calc(100vh - 86px)}.container{padding-right:210px}.discovery-grid{grid-template-columns:12rem minmax(0,1fr);grid-template-areas:"filters results"}.pj-layout{grid-template-columns:minmax(0,1fr) 12rem;gap:.5rem}}
 
 /* With the rail now shared by the base layout, Discover returns to its two content columns. */
 .discovery-grid{grid-template-columns:15.5rem minmax(0,1fr);grid-template-areas:"filters results"}
