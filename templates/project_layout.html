@@ -13,6 +13,7 @@
       <span><svg class="icon"><use href="#i-history"/></svg> Updated {{ p.updated }}</span>
     </div>
     {% if !p.categories.is_empty() %}<div class="pj-tags">{% for c in p.categories %}<span class="pj-tag">{{ c }}</span>{% endfor %}</div>{% endif %}
+    <div class="pj-header-actions"><a class="pj-btn primary" href="/project/{{ p.slug }}/versions"><svg class="icon"><use href="#i-package"/></svg> View versions</a><a class="pj-btn" href="#add-to-modpack"><svg class="icon"><use href="#i-plus"/></svg> Add to modpack</a></div>
   </div>
 </header>
 <nav class="pj-tabs" aria-label="Project sections">
@@ -23,7 +24,7 @@
 <div class="pj-layout">
   <div class="pj-main">{% block tab %}{% endblock %}</div>
   <aside class="pj-side">
-    <section class="pj-card pj-add">
+    <section class="pj-card pj-add" id="add-to-modpack">
       <h3>Add to modpack</h3>
       {% if packs.is_empty() %}
         <p class="mr-muted">You don't have a modpack yet.</p><a class="pj-btn" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a>
