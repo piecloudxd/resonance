@@ -169,6 +169,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/project/:slug/add", post(project::add_from_project))
         .route("/api/packs", get(sidebar_packs))
         .route("/api/search/modrinth", get(search_modrinth))
+        .route("/api/minecraft/versions", get(minecraft_versions))
         .route("/api/search/curseforge", get(search_curseforge))
         .route("/health", get(|| async { "ok" }))
         .nest_service("/static", ServeDir::new("static"))
@@ -281,6 +282,46 @@ async fn remove_project(State(s): State<AppState>, Path((id, project_row_id)): P
     sqlx::query("DELETE FROM pack_projects WHERE id=$1 AND modpack_id=$2")
         .bind(project_row_id).bind(id).execute(&s.db).await?;
     Ok(Redirect::to(&format!("/packs/{id}")))
+}
+
+#[derive(Deserialize)]
+struct MinecraftVersionQuery { include_beta: Option<bool> }
+
+#[derive(Deserialize, Serialize, Clone)]
+struct MinecraftVersion {
+    id: String,
+    #[serde(rename = "type")]
+    kind: String,
+    #[serde(rename = "releaseTime", default)]
+    release_time: String,
+}
+
+#[derive(Deserialize)]
+struct MinecraftManifest {
+    versions: Vec<MinecraftVersion>,
+}
+
+async fn minecraft_versions(
+    State(s): State<AppState>,
+    Query(q): Query<MinecraftVersionQuery>,
+) -> Result<Json<Vec<MinecraftVersion>>, AppError> {
+    // Prism Launcher refreshes this same Mojang v2 manifest for its Minecraft metadata.
+    const MANIFEST_URL: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+    let body = match cache_get(&s, MANIFEST_URL) {
+        Some(body) => body,
+        None => {
+            let body = s.http.get(MANIFEST_URL).send().await?.error_for_status()?.text().await?;
+            cache_put(&s, MANIFEST_URL, &body);
+            body
+        }
+    };
+    let manifest: MinecraftManifest = serde_json::from_str(&body)
+        .map_err(|e| AppError::Upstream(e.to_string()))?;
+    let include_beta = q.include_beta.unwrap_or(false);
+    let versions = manifest.versions.into_iter()
+        .filter(|v| include_beta || v.kind == "release")
+        .collect();
+    Ok(Json(versions))
 }
 
 #[derive(Deserialize)]
