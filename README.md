@@ -36,3 +36,5 @@ The app runs on `http://localhost:3000` by default. SQL migrations run automatic
 - CurseForge requires an API key. The starter returns a clear not-configured response until the integration is completed.
 - Modpack records are currently shared; add authentication and ownership checks before a public launch.
 - Webhook smoke-test marker: this README update is intended to test Dockhand's GitHub push webhook.
+
+<!-- webhook-test: push event check 2026-12-17 -->
