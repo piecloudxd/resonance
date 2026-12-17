@@ -1,2 +1,0 @@
-ALTER TABLE pack_projects ADD COLUMN IF NOT EXISTS slug TEXT;
-ALTER TABLE pack_projects ADD COLUMN IF NOT EXISTS icon_url TEXT;
