@@ -481,3 +481,18 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   .discover-page .project-meta-stats{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:8px}
   .discover-page .project-meta .tile-add-form{align-self:center;margin-left:auto}
 }
+
+
+/* Desktop/tablet project metrics stay in one readable line beside the action. */
+@media(min-width:801px){
+  .discover-page .project-meta-stats{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;white-space:nowrap!important;gap:9px!important;min-width:max-content}
+  .discover-page .project-updated-date{display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+  .discover-page .project-meta{align-items:center!important}
+}
+@media(min-width:801px) and (max-width:1050px){
+  .discover-page .project-row{grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:.5rem!important}
+  .discover-page .project-icon{width:56px!important;height:56px!important}
+  .discover-page .project-main{grid-column:2!important;grid-row:1!important}
+  .discover-page .project-meta{grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important}
+  .discover-page .project-meta .tile-add-form{margin:0!important;align-self:center!important;flex:0 0 auto!important}
+}
