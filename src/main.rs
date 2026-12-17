@@ -167,7 +167,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/project/:slug/versions", get(project::versions_page))
         .route("/project/:slug/version/:version", get(project::version_page))
         .route("/project/:slug/add", post(project::add_from_project))
-        .route("/api/search/modrinth", get(search_modrinth))
+        .route("/api/packs", get(sidebar_packs))\n        .route("/api/search/modrinth", get(search_modrinth))
         .route("/api/search/curseforge", get(search_curseforge))
         .route("/health", get(|| async { "ok" }))
         .nest_service("/static", ServeDir::new("static"))
@@ -181,6 +181,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing::info!("Resonance listening on {addr}");
     axum::serve(listener, app).await?;
     Ok(())
+}
+
+#[derive(Serialize)] struct SidebarPack { id: Uuid, name: String, minecraft_version: String, loader: String }
+async fn sidebar_packs(State(s): State<AppState>) -> Result<Json<Vec<SidebarPack>>, AppError> {
+let rows=sqlx::query_as::<_,Modpack>("SELECT id,name,minecraft_version,loader,created_at FROM modpacks ORDER BY created_at DESC").fetch_all(&s.db).await?;
+Ok(Json(rows.into_iter().map(|p|SidebarPack{id:p.id,name:p.name,minecraft_version:p.minecraft_version,loader:p.loader}).collect()))
 }
 
 async fn index(State(s): State<AppState>) -> Result<Html<String>, AppError> {
