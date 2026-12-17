@@ -94,6 +94,7 @@ struct SearchQuery {
     version: Option<String>,
     loader: Option<String>,
     sort: Option<String>,
+    offset: Option<u32>,
 }
 
 #[derive(Serialize)]
@@ -270,7 +271,7 @@ struct ModrinthResponse { hits: Vec<ModrinthHit> }
 async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>) -> Result<Json<Vec<SearchResult>>, AppError> {
     let query = q.q.trim();
     let project_type = q.project_type.as_deref().filter(|v| ["mod","modpack","resourcepack","datapack","shader"].contains(v)).unwrap_or("mod");
-    let sort = q.sort.as_deref().filter(|v| ["downloads","follows","updated","relevance"].contains(v)).unwrap_or("downloads");
+    let sort = q.sort.as_deref().filter(|v| ["downloads","follows","updated","newest","relevance"].contains(v)).unwrap_or("relevance");
     let mut facet_groups: Vec<Vec<String>> = vec![vec![format!("project_type:{project_type}")]];
     if let Some(category) = q.category.as_deref().filter(|v| ["adventure","decoration","economy","equipment","food","magic","management","minigame","mobs","optimization","social","storage","technology","transportation","utility","worldgen"].contains(v)) {
         facet_groups.push(vec![format!("categories:{category}")]);
@@ -278,13 +279,17 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
     if let Some(version) = q.version.as_deref().filter(|v| !v.is_empty() && v.len() <= 16 && v.chars().all(|c| c.is_ascii_digit() || c == '.')) {
         facet_groups.push(vec![format!("versions:{version}")]);
     }
-    if let Some(loader) = q.loader.as_deref().filter(|v| ["fabric","forge","neoforge","quilt","liteloader"].contains(v)) {
-        facet_groups.push(vec![format!("loaders:{loader}")]);
+    if let Some(loaders) = q.loader.as_deref() {
+        let loader_facets: Vec<String> = loaders.split(',').map(str::trim).filter(|v| ["fabric","forge","neoforge","quilt","liteloader"].contains(v)).map(|v| format!("categories:{v}")).collect();
+        if !loader_facets.is_empty() { facet_groups.push(loader_facets); }
     }
     let facets = serde_json::to_string(&facet_groups).map_err(|e| AppError::BadRequest(e.to_string()))?;
-    let response = s.http.get("https://api.modrinth.com/v2/search")
-        .query(&[("query", if query.is_empty() { "minecraft" } else { query }), ("limit", "12"), ("index", sort)])
-        .query(&[("facets", facets.as_str())])
+    let offset = q.offset.unwrap_or(0).min(10000).to_string();
+    let mut request = s.http.get("https://api.modrinth.com/v2/search")
+        .query(&[("limit", "25"), ("offset", offset.as_str()), ("index", sort)])
+        .query(&[("facets", facets.as_str())]);
+    if !query.is_empty() { request = request.query(&[("query", query)]); }
+    let response = request
         .send().await?.error_for_status()?.json::<ModrinthResponse>().await?;
     Ok(Json(response.hits.into_iter().map(|h| SearchResult {
         project_id: h.project_id,
