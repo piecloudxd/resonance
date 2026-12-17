@@ -33,19 +33,12 @@
     </section>
     <section class="discover-recent-panel">
       <div class="discover-side-heading"><h2>Recent modpacks</h2><a href="/#packs">View all</a></div>
-      <div class="discover-recent-list">
+      <div class="discover-recent-list" id="discover-recent-list"><p class="discover-recent-empty">Your recent modpacks will appear here.</p></div>
+      <div id="discover-pack-data" hidden>
       {% for pack in packs %}
-        {% if loop.index <= 3 %}
-        <a class="discover-recent-pack" href="/packs/{{ pack.id }}">
-          <span class="discover-pack-mark"><svg class="icon"><use href="#i-boxes"/></svg></span>
-          <span class="discover-pack-info"><strong>{{ pack.name }}</strong><small>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</small></span>
-        </a>
-        {% endif %}
-      {% else %}
-        <p class="discover-recent-empty">Your recent modpacks will appear here.</p>
+        <span data-pack-id="{{ pack.id }}" data-pack-name="{{ pack.name }}" data-pack-version="{{ pack.minecraft_version }}" data-pack-loader="{{ pack.loader }}" data-pack-url="/packs/{{ pack.id }}"></span>
       {% endfor %}
-      </div>
-    </section>
+      </div>    </section>
   </aside>
 </div>
 <section class="library-section" id="packs"><div class="section-heading"><div><p class="section-kicker">YOUR LIBRARY</p><h2>My modpacks</h2><p class="section-subtitle">Your Minecraft pack workspaces.</p></div><a class="action-button" href="#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
@@ -82,6 +75,14 @@
  document.getElementById('show-all-versions').addEventListener('change',e=>{document.querySelectorAll('.extra-version').forEach(b=>b.hidden=!e.target.checked)});document.querySelectorAll('.extra-version').forEach(b=>b.hidden=true);
  document.getElementById('show-more-loaders').addEventListener('click',()=>{document.querySelectorAll('.loader-option').forEach(x=>x.style.display='flex');document.getElementById('show-more-loaders').hidden=true});
  document.getElementById('clear-filters').addEventListener('click',()=>{version='';document.querySelectorAll('.version-option').forEach(x=>x.classList.remove('selected'));document.querySelectorAll('.loader-filter,.environment-filter').forEach(x=>x.checked=false);document.getElementById('filter-category').value='';document.getElementById('filter-sort').value='relevance';search()});
+ const recentContainer=document.getElementById('discover-recent-list');
+ const packNodes=[...document.querySelectorAll('#discover-pack-data [data-pack-id]')];
+ const packMap=new Map(packNodes.map(node=>[node.dataset.packId,node.dataset]));
+ let viewed=[];try{viewed=JSON.parse(localStorage.getItem('resonance-recent-packs')||'[]')}catch(_){}
+ const recentIds=[...viewed.filter(id=>packMap.has(id)),...packNodes.map(node=>node.dataset.packId).filter(id=>!viewed.includes(id))].slice(0,3);
+ recentContainer.replaceChildren();
+ if(!recentIds.length){const empty=document.createElement('p');empty.className='discover-recent-empty';empty.textContent='Your recent modpacks will appear here.';recentContainer.append(empty)}
+ recentIds.forEach(id=>{const p=packMap.get(id);const link=document.createElement('a');link.className='discover-recent-pack';link.href=p.packUrl;const mark=document.createElement('span');mark.className='discover-pack-mark';mark.append(ico('boxes'));const info=document.createElement('span');info.className='discover-pack-info';const name=document.createElement('strong');name.textContent=p.packName;const meta=document.createElement('small');meta.textContent='Minecraft '+p.packVersion+' · '+p.packLoader;info.append(name,meta);link.append(mark,info);recentContainer.append(link)});
  const wanted=new URLSearchParams(location.search).get('type');if(typeTabs.some(t=>t.dataset.type===wanted))type=wanted;
  search();
 })();
