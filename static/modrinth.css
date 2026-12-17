@@ -469,3 +469,15 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   .discover-page .project-meta .tile-add-form{align-self:flex-end;margin-left:auto}
   .discover-page .tile-add-button{height:25px;padding:2px 7px;font-size:10px}
 }
+
+
+/* Put Add inline with downloads/follows/update date in the card's bottom metadata row. */
+.discover-page .project-meta{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px}
+.discover-page .project-meta-stats{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.discover-page .project-meta .tile-add-form{align-self:center;margin:0;flex:0 0 auto}
+.discover-page .tile-add-button{height:25px;padding:2px 7px;font-size:10px;line-height:1.2}
+@media(max-width:800px){
+  .discover-page .project-meta{grid-column:2!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+  .discover-page .project-meta-stats{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:8px}
+  .discover-page .project-meta .tile-add-form{align-self:center;margin-left:auto}
+}
