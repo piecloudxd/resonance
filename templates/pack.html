@@ -90,7 +90,7 @@
         body.append(name, desc);
         const addForm = document.createElement('form'); addForm.method = 'post'; addForm.action = '/packs/' + encodeURIComponent(packId) + '/projects';
         [['project_id', project.project_id], ['title', project.title], ['source', 'modrinth'], ['slug', project.slug || ''], ['icon_url', project.icon_url || '']].forEach(([key, value]) => { const hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = key; hidden.value = value; addForm.append(hidden); });
-        const button = document.createElement('button'); button.type = 'submit'; button.className = 'pj-btn primary'; button.append(ico('plus'), ' Add'); addForm.append(button);
+        const button = document.createElement('button'); button.type = 'submit'; button.className = 'pj-btn primary'; button.append(ico('plus'), ' Install'); addForm.append(button);
         row.append(icon, body, addForm); results.append(row);
       });
       if (!projects.length) { const empty = document.createElement('div'); empty.className = 'pk-empty'; empty.textContent = 'No projects found. Try another search.'; results.append(empty); }
