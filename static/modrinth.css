@@ -376,3 +376,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var
   .tile-add-form{position:relative;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){.filter-sidebar,.resonance-global-sidebar{transition:none!important}}
+
+/* Bring back the recognizable icon-led category rail from the earlier Resonance sidebar. */
+.global-side-section>a{display:flex;align-items:center;gap:9px}.rail-category-icon{width:15px;height:15px;flex:0 0 15px;color:var(--color-purple-300);stroke:currentColor;fill:none;stroke-width:1.8}
