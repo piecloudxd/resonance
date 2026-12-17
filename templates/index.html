@@ -22,6 +22,31 @@
     <div class="results-heading"><h1 id="results-title">Popular mods</h1><span id="results-status">Loading…</span></div>
     <div id="mod-results" class="project-results" aria-live="polite"><div class="loading-state">Loading projects from Modrinth…</div></div>
   </main>
+  <aside class="discover-right-sidebar" aria-label="Discover and recent modpacks">
+    <section class="discover-nav-panel">
+      <h2>Browse projects</h2>
+      <a href="/?type=mod" class="discover-side-link"><span class="side-link-icon">▦</span> Mods</a>
+      <a href="/?type=datapack" class="discover-side-link"><span class="side-link-icon">◇</span> Data Packs</a>
+      <a href="/?type=resourcepack" class="discover-side-link"><span class="side-link-icon">▧</span> Resource Packs</a>
+      <a href="/?type=shader" class="discover-side-link"><span class="side-link-icon">✧</span> Shaders</a>
+      <a href="/?type=modpack" class="discover-side-link"><span class="side-link-icon">▣</span> Modpacks</a>
+    </section>
+    <section class="discover-recent-panel">
+      <div class="discover-side-heading"><h2>Recent modpacks</h2><a href="/#packs">View all</a></div>
+      <div class="discover-recent-list">
+      {% for pack in packs %}
+        {% if loop.index <= 3 %}
+        <a class="discover-recent-pack" href="/packs/{{ pack.id }}">
+          <span class="discover-pack-mark"><svg class="icon"><use href="#i-boxes"/></svg></span>
+          <span class="discover-pack-info"><strong>{{ pack.name }}</strong><small>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</small></span>
+        </a>
+        {% endif %}
+      {% else %}
+        <p class="discover-recent-empty">Your recent modpacks will appear here.</p>
+      {% endfor %}
+      </div>
+    </section>
+  </aside>
 </div>
 <section class="library-section" id="packs"><div class="section-heading"><div><p class="section-kicker">YOUR LIBRARY</p><h2>My modpacks</h2><p class="section-subtitle">Your Minecraft pack workspaces.</p></div><a class="action-button" href="#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
 <div class="pack-list">{% for pack in packs %}<a class="pack-card" href="/packs/{{ pack.id }}"><div class="pack-cover"><svg class="icon"><use href="#i-boxes"/></svg></div><div class="pack-card-body"><h3>{{ pack.name }}</h3><p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p><span>Open workspace</span></div></a>{% else %}<div class="empty-pack"><strong>No modpacks yet</strong><p>Create a pack to start building your own setup.</p></div>{% endfor %}</div></section>
