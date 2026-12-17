@@ -38,6 +38,5 @@ volumes:
 networks:
   resonance:
     driver: bridge
-  pangolin:
+  pangolin_frontend:
     external: true
-    name: pangolin_frontend
