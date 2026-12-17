@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Discover projects — Resonance{% endblock %}
+{% block body_class %}discover-page{% endblock %}
 {% block content %}
 <div class="discovery-grid" id="discover">
   <aside class="filter-sidebar" aria-label="Search filters">
@@ -22,7 +23,17 @@
     <div class="results-heading"><h1 id="results-title">Popular mods</h1><span id="results-status">Loading…</span></div>
     <div id="mod-results" class="project-results" aria-live="polite"><div class="loading-state">Loading projects from Modrinth…</div></div>
   </main>
-
+  <aside class="discover-right-sidebar" aria-label="Discovery navigation and modpacks">
+    <section class="discover-nav-panel"><h2>Browse projects</h2>
+      <a class="discover-side-link" href="/?type=mod"><span class="side-link-icon">▧</span> Mods</a>
+      <a class="discover-side-link" href="/?type=datapack"><span class="side-link-icon">▦</span> Data Packs</a>
+      <a class="discover-side-link" href="/?type=resourcepack"><span class="side-link-icon">▤</span> Resource Packs</a>
+      <a class="discover-side-link" href="/?type=shader"><span class="side-link-icon">✧</span> Shaders</a>
+      <a class="discover-side-link" href="/?type=modpack"><span class="side-link-icon">◈</span> Modpacks</a>
+    </section>
+    <section class="discover-recent-panel"><h2>Default modpack</h2><select id="default-pack-select" aria-label="Default modpack"><option value="">Choose a modpack…</option></select><p class="global-side-note" id="default-pack-note">Choose where tile Add buttons send projects.</p></section>
+    <section class="discover-recent-panel"><div class="discover-side-heading"><h2>Recent modpacks</h2><a href="/#packs">View all</a></div><div id="global-recent-packs" class="discover-recent-list"><p class="discover-recent-empty">Loading modpacks…</p></div></section>
+  </aside>
 </div>
 <section class="library-section" id="packs"><div class="section-heading"><div><p class="section-kicker">YOUR LIBRARY</p><h2>My modpacks</h2><p class="section-subtitle">Your Minecraft pack workspaces.</p></div><a class="action-button" href="#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
 <div class="pack-list">{% for pack in packs %}<a class="pack-card" href="/packs/{{ pack.id }}"><div class="pack-cover"><svg class="icon"><use href="#i-boxes"/></svg></div><div class="pack-card-body"><h3>{{ pack.name }}</h3><p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p><span>Open workspace</span></div></a>{% else %}<div class="empty-pack"><strong>No modpacks yet</strong><p>Create a pack to start building your own setup.</p></div>{% endfor %}</div></section>
