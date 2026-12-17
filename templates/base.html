@@ -3,49 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d18">
-  <meta name="description" content="Discover Minecraft mods and build your next modpack with Resonance.">
+  <meta name="theme-color" content="#17131f">
+  <meta name="description" content="Discover Minecraft projects and build modpacks with Resonance.">
   <link rel="icon" type="image/svg+xml" href="/static/resonance-mark.svg">
-  <link rel="apple-touch-icon" href="/static/resonance-mark.svg">
   <title>{% block title %}Resonance{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-<aside class="app-sidebar">
-  <a class="sidebar-brand" href="/" aria-label="Resonance home">
-    <img class="sidebar-logo" src="/static/resonance-mark.svg" alt="">
-    <span class="sidebar-wordmark">RESONANCE</span>
-  </a>
-  <div class="sidebar-label">DISCOVER</div>
-  <nav class="sidebar-nav" aria-label="Main navigation">
-    <a class="sidebar-link active" href="/#discover"><span class="nav-icon">⌕</span><span>Discover</span></a>
-    <a class="sidebar-link" href="/#packs"><span class="nav-icon">▦</span><span>Modpacks</span></a>
-    <a class="sidebar-link" href="/#create"><span class="nav-icon">＋</span><span>Create a pack</span></a>
-  </nav>
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-label">SOURCES</div>
-  <div class="sidebar-source"><span class="source-dot modrinth-dot"></span> Modrinth <span class="source-state">LIVE</span></div>
-  <div class="sidebar-source disabled-source"><span class="source-dot curse-dot"></span> CurseForge <span class="source-state">SOON</span></div>
-  <div class="sidebar-spacer"></div>
-  <div class="sidebar-footer">
-    <div class="sidebar-footer-mark">✦</div>
-    <div><strong>Your world. Your rules.</strong><span>Built for Minecraft players.</span></div>
+<body class="resonance-app">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="header-brand" href="/" aria-label="Resonance home"><img src="/static/resonance-mark.svg" alt=""><span>resonance</span></a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a class="nav-current" href="/#discover">Discover</a>
+      <a href="/#packs">Modpacks</a>
+      <a href="/#create">Create</a>
+    </nav>
+    <div class="header-actions"><span class="header-source"><i></i> Modrinth index</span><a class="header-create" href="/#create">＋ New modpack</a></div>
   </div>
-  <div class="sidebar-version">RESONANCE · COMMUNITY EDITION</div>
-</aside>
+</header>
 <div class="app-shell">
-  <header class="mobile-topbar">
-    <a class="sidebar-brand" href="/"><img class="sidebar-logo" src="/static/resonance-mark.svg" alt=""><span class="sidebar-wordmark">RESONANCE</span></a>
-    <a class="mobile-create" href="/#create">＋ Create</a>
-  </header>
-  <main class="container">
-  {% block content %}{% endblock %}
-  </main>
-  <aside class="right-rail"><div class="rail-label">BROWSE</div><a class="rail-link" href="/#discover">⌕ <span>Discover</span></a><a class="rail-link" href="/#mods">▧ <span>Mods</span></a><a class="rail-link" href="/#packs">▦ <span>Modpacks</span></a><a class="rail-link" href="/#create">＋ <span>Create a pack</span></a><div class="rail-divider"></div>{% block sidebar_featured %}{% endblock %}<div class="rail-bottom"><span class="rail-glow"></span><strong>Make Minecraft yours.</strong><small>Resonance community</small></div></aside>
-  <footer class="site-footer"><span>✦ RESONANCE</span><span>Made for your next Minecraft adventure.</span></footer>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span class="footer-brand">◈ RESONANCE</span><span>Community-powered Minecraft discovery</span><a href="/#discover">Back to top ↑</a></footer>
 </div>
 </body>
 </html>

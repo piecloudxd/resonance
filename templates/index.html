@@ -1,40 +1,36 @@
 {% extends "base.html" %}
-{% block title %}Resonance — Discover Minecraft mods{% endblock %}
-{% block sidebar_featured %}
-<div class="rail-label">TOP MODPACKS</div>
-<div class="featured-packs">
-{% for pack in packs.iter().take(3) %}
-<a class="featured-pack" href="/packs/{{ pack.id }}"><span class="featured-pack-icon">◈</span><span class="featured-pack-info"><strong>{{ pack.name }}</strong><small>{{ pack.minecraft_version }} · {{ pack.loader }}</small></span></a>
-{% else %}
-<p class="rail-empty">No modpacks yet. Create the first one!</p>
-{% endfor %}
-</div>
-{% endblock %}
+{% block title %}Discover Minecraft projects — Resonance{% endblock %}
 {% block content %}
+<section class="browse-hero">
+  <div class="browse-hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span>MINECRAFT PROJECTS</p><h1>Find your next<br><span>favorite project.</span></h1><p class="hero-subtitle">Explore mods, modpacks, resource packs and shaders from the Minecraft community.</p></div>
+  <div class="browse-hero-aside"><div class="hero-stat"><strong>Explore</strong><span>community creations</span></div><div class="hero-stat"><strong>Build</strong><span>your own modpack</span></div></div>
+</section>
+<div class="browse-tabs" aria-label="Project categories">
+  <a class="browse-tab active" href="#discover"><span>▧</span> Mods</a><a class="browse-tab" href="#discover" data-type="modpack"><span>▦</span> Modpacks</a><a class="browse-tab" href="#discover" data-type="resourcepack"><span>▤</span> Resource packs</a><a class="browse-tab" href="#discover" data-type="shader"><span>✧</span> Shaders</a>
+</div>
 <div class="discover-layout">
   <aside class="discover-filters" aria-label="Project filters">
-    <div class="filters-heading"><span class="eyebrow">REFINE RESULTS</span><h2>Filters</h2><button type="button" id="clear-filters" class="clear-filters">Clear all</button></div>
+    <div class="filters-heading"><div><span class="eyebrow">NARROW IT DOWN</span><h2>Filters</h2></div><button type="button" id="clear-filters" class="clear-filters">Reset</button></div>
     <div class="filter-group"><label for="filter-type">Project type</label><select id="filter-type"><option value="mod">Mods</option><option value="modpack">Modpacks</option><option value="resourcepack">Resource packs</option><option value="shader">Shaders</option></select></div>
-    <div class="filter-group"><label for="filter-category">Categories</label><select id="filter-category"><option value="">All categories</option><option value="adventure">Adventure</option><option value="decoration">Decoration</option><option value="economy">Economy</option><option value="equipment">Equipment</option><option value="food">Food</option><option value="magic">Magic</option><option value="management">Management</option><option value="minigame">Minigame</option><option value="mobs">Mobs</option><option value="optimization">Optimization</option><option value="social">Social</option><option value="storage">Storage</option><option value="technology">Technology</option><option value="transportation">Transportation</option><option value="utility">Utility</option><option value="worldgen">World generation</option></select></div>
-    <div class="filter-group"><label for="filter-version">Minecraft version</label><select id="filter-version"><option value="">Any version</option><option>1.21.1</option><option>1.21</option><option>1.20.6</option><option>1.20.4</option><option>1.20.1</option><option>1.19.4</option><option>1.19.2</option><option>1.18.2</option><option>1.16.5</option></select></div>
-    <div class="filter-group"><label for="filter-loader">Mod loader</label><select id="filter-loader"><option value="">Any loader</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="liteloader">LiteLoader</option></select></div>
-    <div class="filter-group"><label for="filter-sort">Sort by</label><select id="filter-sort"><option value="downloads">Downloads</option><option value="follows">Followers</option><option value="updated">Recently updated</option><option value="relevance">Relevance</option></select></div>
-    <div class="filter-note"><span>✦</span><p>Filters are applied directly to Modrinth's project index.</p></div>
+    <div class="filter-group"><label for="filter-category">Category</label><select id="filter-category"><option value="">All categories</option><option value="adventure">Adventure</option><option value="decoration">Decoration</option><option value="economy">Economy</option><option value="equipment">Equipment</option><option value="food">Food</option><option value="magic">Magic</option><option value="management">Management</option><option value="minigame">Minigame</option><option value="mobs">Mobs</option><option value="optimization">Optimization</option><option value="social">Social</option><option value="storage">Storage</option><option value="technology">Technology</option><option value="transportation">Transportation</option><option value="utility">Utility</option><option value="worldgen">World generation</option></select></div>
+    <div class="filter-group"><label for="filter-version">Game version</label><select id="filter-version"><option value="">Any version</option><option>1.21.1</option><option>1.21</option><option>1.20.6</option><option>1.20.4</option><option>1.20.1</option><option>1.19.4</option><option>1.19.2</option><option>1.18.2</option><option>1.16.5</option></select></div>
+    <div class="filter-group"><label for="filter-loader">Loader</label><select id="filter-loader"><option value="">Any loader</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option><option value="liteloader">LiteLoader</option></select></div>
+    <div class="filter-group"><label for="filter-sort">Sort results</label><select id="filter-sort"><option value="downloads">Most downloaded</option><option value="follows">Most followed</option><option value="updated">Recently updated</option><option value="relevance">Relevance</option></select></div>
+    <div class="filter-source"><span class="source-pill"><span></span> Modrinth</span><p>Search and filters are powered by the Modrinth project index.</p></div>
   </aside>
   <main class="discover-main">
-    <div class="discover-intro"><p class="eyebrow">RESONANCE PROJECT BROWSER</p><h1>Discover projects</h1><p class="hero-subtitle">Browse Minecraft mods and modpacks. Filter by game version, loader, and category.</p></div>
-    <section class="discover-section" id="discover"><span id="mods"></span>
-      <div class="section-heading"><div><p class="eyebrow">COMMUNITY PROJECTS</p><h2>Mods and modpacks</h2><p class="section-subtitle">Live search results from Modrinth.</p></div><span class="source-pill"><span></span> Modrinth</span></div>
-      <form id="discover-form" class="discover-search" autocomplete="off"><span class="search-icon">⌕</span><input id="discover-query" name="q" placeholder="Search mods, performance, shaders, world generation..." aria-label="Search projects"><button type="submit">Search <span>↗</span></button></form>
-      <div class="filter-row"><span class="filter-label">POPULAR SEARCHES</span><button class="search-chip" type="button" data-query="optimization">Optimization</button><button class="search-chip" type="button" data-query="technology">Technology</button><button class="search-chip" type="button" data-query="world generation">World generation</button><button class="search-chip" type="button" data-query="shaders">Shaders</button></div>
+    <section class="discover-section" id="discover">
+      <div class="section-heading browse-results-heading"><div><p class="eyebrow">PROJECT INDEX</p><h2>Browse projects</h2><p class="section-subtitle">Community projects, ready to explore.</p></div><span class="source-pill"><span></span> Live index</span></div>
+      <form id="discover-form" class="discover-search" autocomplete="off"><span class="search-icon">⌕</span><input id="discover-query" name="q" placeholder="Search projects by name, category, or feature…" aria-label="Search projects"><button type="submit">Search <span>↗</span></button></form>
+      <div class="filter-row"><span class="filter-label">TRENDING SEARCHES</span><button class="search-chip" type="button" data-query="optimization">Optimization</button><button class="search-chip" type="button" data-query="technology">Technology</button><button class="search-chip" type="button" data-query="world generation">World generation</button><button class="search-chip" type="button" data-query="shaders">Shaders</button></div>
       <div class="results-heading"><h3 id="results-title">Popular mods</h3><span id="results-status" class="muted">Loading projects…</span></div>
       <div id="mod-results" class="mod-list" aria-live="polite"><div class="loading-card"><span class="loader"></span><span>Finding projects…</span></div></div>
     </section>
     <section class="packs-section" id="packs">
-      <div class="section-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2>My modpacks</h2><p class="section-subtitle">Your Resonance workspaces and saved pack releases.</p></div><span class="count-pill">{{ packs.len() }} packs</span></div>
-      <div class="pack-list">{% for pack in packs %}<a class="pack-card" href="/packs/{{ pack.id }}"><div class="pack-cover"><span class="cover-symbol">◈</span><span class="tag">{{ pack.loader }}</span></div><div class="pack-card-body"><h3>{{ pack.name }}</h3><p class="muted">{{ pack.minecraft_version }}</p><span class="card-link">Open workspace <span>↗</span></span></div></a>{% else %}<div class="empty-pack"><div class="empty-icon">＋</div><strong>Your next adventure is waiting.</strong><p>Create a modpack and start adding your favorite projects.</p><a href="#create">Create your first pack ↗</a></div>{% endfor %}</div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>My modpacks</h2><p class="section-subtitle">Manage your personal packs and keep your builds organized.</p></div><a class="section-action" href="#create">＋ Create pack</a></div>
+      <div class="pack-list">{% for pack in packs %}<a class="pack-card" href="/packs/{{ pack.id }}"><div class="pack-cover"><span class="cover-symbol">◈</span><span class="tag">{{ pack.loader }}</span></div><div class="pack-card-body"><h3>{{ pack.name }}</h3><p class="muted">Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p><span class="card-link">Open workspace <span>↗</span></span></div></a>{% else %}<div class="empty-pack"><div class="empty-icon">＋</div><strong>No modpacks in your library yet</strong><p>Create a pack, add projects, and publish versioned releases.</p><a href="#create">Create your first pack ↗</a></div>{% endfor %}</div>
     </section>
-    <section class="create-section" id="create"><div class="create-intro"><p class="eyebrow">MAKE IT YOURS</p><h2>Build something<br><span>you’ll love playing.</span></h2><p>Choose a Minecraft version, pick a loader, and bring your mod list together in one place.</p></div><form action="/packs" method="post" class="create-card"><label for="pack-name">Modpack name</label><input id="pack-name" name="name" maxlength="80" placeholder="My next adventure" required><div class="form-row"><div><label for="mc-version">Minecraft version</label><input id="mc-version" name="minecraft_version" placeholder="1.21.1" value="1.21.1" required></div><div><label for="loader">Mod loader</label><select id="loader" name="loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></div></div><button class="button button-primary create-submit" type="submit">Create modpack <span>↗</span></button></form></section>
+    <section class="create-section" id="create"><div class="create-intro"><p class="eyebrow">PACK BUILDER</p><h2>Start a new<br><span>modpack project.</span></h2><p>Choose your Minecraft version and loader to create a workspace for your next build.</p></div><form action="/packs" method="post" class="create-card"><label for="pack-name">Project name</label><input id="pack-name" name="name" maxlength="80" placeholder="My next adventure" required><div class="form-row"><div><label for="mc-version">Minecraft version</label><input id="mc-version" name="minecraft_version" placeholder="1.21.1" value="1.21.1" required></div><div><label for="loader">Mod loader</label><select id="loader" name="loader"><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option><option value="quilt">Quilt</option></select></div></div><button class="button button-primary create-submit" type="submit">Create workspace <span>↗</span></button></form></section>
   </main>
 </div>
 <script>
@@ -61,7 +57,9 @@
   }catch(e){if(e.name==='AbortError')return;results.replaceChildren();const msg=document.createElement('div');msg.className='empty-pack';msg.textContent='Could not load projects right now. Please try again.';results.append(msg);status.textContent='Search unavailable'}
  }
  form.addEventListener('submit',e=>{e.preventDefault();search()});filters.forEach(f=>f.addEventListener('change',search));document.getElementById('clear-filters').addEventListener('click',()=>{filters.forEach((f,i)=>f.value=i===0?'mod':i===4?'downloads':'');search()});
- document.querySelectorAll('.search-chip').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.query;search()}));search();
+ document.querySelectorAll('.search-chip').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.query;search()}));
+ document.querySelectorAll('.browse-tab[data-type]').forEach(tab=>tab.addEventListener('click',e=>{e.preventDefault();filters[0].value=tab.dataset.type;document.querySelectorAll('.browse-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');search()}));
+ search();
 })();
 </script>
 {% endblock %}
