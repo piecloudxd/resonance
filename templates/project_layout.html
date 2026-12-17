@@ -13,8 +13,9 @@
       <span><svg class="icon"><use href="#i-history"/></svg> Updated {{ p.updated }}</span>
     </div>
     {% if !p.categories.is_empty() %}<div class="pj-tags">{% for c in p.categories %}<span class="pj-tag">{{ c }}</span>{% endfor %}</div>{% endif %}
-    <div class="pj-header-actions"><a class="pj-btn primary" href="/project/{{ p.slug }}/versions"><svg class="icon"><use href="#i-package"/></svg> View versions</a><a class="pj-btn" href="#add-to-modpack"><svg class="icon"><use href="#i-plus"/></svg> Add to modpack</a></div>
+
   </div>
+  <div class="pj-header-actions"><div class="pj-header-actions"><a class="pj-btn primary" href="/project/{{ p.slug }}/versions"><svg class="icon"><use href="#i-package"/></svg> View versions</a><a class="pj-btn" href="#add-to-modpack"><svg class="icon"><use href="#i-plus"/></svg> Add to modpack</a></div></div>
 </header>
 <nav class="pj-tabs" aria-label="Project sections">
   <a class="{% if tab == "description" %}active{% endif %}" href="/project/{{ p.slug }}">Description</a>
