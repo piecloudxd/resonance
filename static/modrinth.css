@@ -412,3 +412,15 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 
 /* Match Discover rail SVG navigation icons to the persistent shared sidebar. */
 .discover-page .discover-side-link .icon{display:block;width:15px;height:15px;flex:0 0 15px;stroke:currentColor;fill:none;opacity:.85}
+
+
+/* Loader filter labels and result chips use their own platform colors and marks. */
+.loader-option{display:flex;align-items:center;gap:.55rem;color:var(--loader-color);font-size:.875rem}
+.loader-option input{accent-color:var(--loader-color);margin:0}
+.loader-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.loader-chip{display:inline-flex;align-items:center;gap:.3rem;border:1px solid color-mix(in srgb,var(--loader-color) 38%,transparent);background:color-mix(in srgb,var(--loader-color) 12%,transparent);color:var(--loader-color);font-weight:600}
+.loader-chip-icon{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.loader-fabric,.loader-chip.loader-fabric{--loader-color:var(--color-platform-fabric)}
+.loader-forge,.loader-chip.loader-forge{--loader-color:var(--color-platform-forge)}
+.loader-neoforge,.loader-chip.loader-neoforge{--loader-color:var(--color-platform-neoforge)}
+.loader-quilt,.loader-chip.loader-quilt{--loader-color:var(--color-platform-quilt)}
