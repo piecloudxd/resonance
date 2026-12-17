@@ -111,6 +111,10 @@ struct SearchResult {
     versions: Vec<String>,
     #[serde(default)]
     loaders: Vec<String>,
+    #[serde(default)]
+    categories: Vec<String>,
+    #[serde(default)]
+    display_categories: Vec<String>,
 }
 
 #[tokio::main]
@@ -262,6 +266,10 @@ struct ModrinthHit {
     versions: Vec<String>,
     #[serde(default)]
     loaders: Vec<String>,
+    #[serde(default)]
+    categories: Vec<String>,
+    #[serde(default)]
+    display_categories: Vec<String>,
 }
 fn default_project_type() -> String { "mod".to_string() }
 
@@ -302,6 +310,8 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
         source: "modrinth".into(),
         versions: h.versions,
         loaders: h.loaders,
+        categories: h.categories,
+        display_categories: h.display_categories,
     }).collect()))
 }
 
