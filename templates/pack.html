@@ -69,6 +69,7 @@
   const results = document.getElementById('pack-search-results');
   const status = document.getElementById('pack-search-status');
   const packId = '{{ pack.id }}';
+  try { const recent=JSON.parse(localStorage.getItem('resonance-recent-packs')||'[]').filter(id=>id!==packId); recent.unshift(packId); localStorage.setItem('resonance-recent-packs',JSON.stringify(recent.slice(0,3))); } catch (_) {}
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!input.value.trim()) return;
