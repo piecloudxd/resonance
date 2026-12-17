@@ -567,3 +567,9 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
  .discover-page .project-meta-stats{order:0!important;align-self:flex-start!important}
  .discover-page .project-meta .tile-add-form{order:1!important;align-self:flex-start!important;margin:0!important}
 }
+
+/* Keep the biography/description panel's full outline visible on mod pages. */
+.pj-main > .pj-card.markdown-body{
+  border:1px solid rgba(199,138,255,.2)!important;
+  border-style:solid!important;
+}
