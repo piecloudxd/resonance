@@ -424,3 +424,18 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 .loader-forge,.loader-chip.loader-forge{--loader-color:var(--color-platform-forge)}
 .loader-neoforge,.loader-chip.loader-neoforge{--loader-color:var(--color-platform-neoforge)}
 .loader-quilt,.loader-chip.loader-quilt{--loader-color:var(--color-platform-quilt)}
+
+
+/* Mobile project-card metadata: keep metrics, update date, and Add action distinct. */
+.project-meta-stats{display:flex;align-items:center;gap:9px}
+.project-meta-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.project-updated-date{display:inline-flex;align-items:center;gap:4px;color:var(--color-secondary);font-size:11px}
+.version-loading{padding:10px;color:var(--color-secondary);font-size:12px;text-align:center}
+@media(max-width:800px){
+  .project-meta{grid-column:2!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:100%;white-space:normal!important}
+  .project-meta-stats{justify-content:flex-start;gap:12px}
+  .project-meta-actions{width:100%;justify-content:space-between;gap:10px}
+  .project-updated-date{min-width:0;white-space:nowrap;font-size:11px}
+  .tile-add-form{margin-left:auto}
+  .tile-add-button{min-height:40px;min-width:76px;padding:9px 15px;font-size:12px}
+}
