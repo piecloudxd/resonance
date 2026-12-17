@@ -22,24 +22,7 @@
     <div class="results-heading"><h1 id="results-title">Popular mods</h1><span id="results-status">Loading…</span></div>
     <div id="mod-results" class="project-results" aria-live="polite"><div class="loading-state">Loading projects from Modrinth…</div></div>
   </main>
-  <aside class="discover-right-sidebar" aria-label="Discover and recent modpacks">
-    <section class="discover-nav-panel">
-      <h2>Browse projects</h2>
-      <a href="/?type=mod" class="discover-side-link"><span class="side-link-icon">▦</span> Mods</a>
-      <a href="/?type=datapack" class="discover-side-link"><span class="side-link-icon">◇</span> Data Packs</a>
-      <a href="/?type=resourcepack" class="discover-side-link"><span class="side-link-icon">▧</span> Resource Packs</a>
-      <a href="/?type=shader" class="discover-side-link"><span class="side-link-icon">✧</span> Shaders</a>
-      <a href="/?type=modpack" class="discover-side-link"><span class="side-link-icon">▣</span> Modpacks</a>
-    </section>
-    <section class="discover-recent-panel">
-      <div class="discover-side-heading"><h2>Recent modpacks</h2><a href="/#packs">View all</a></div>
-      <div class="discover-recent-list" id="discover-recent-list"><p class="discover-recent-empty">Your recent modpacks will appear here.</p></div>
-      <div id="discover-pack-data" hidden>
-      {% for pack in packs %}
-        <span data-pack-id="{{ pack.id }}" data-pack-name="{{ pack.name }}" data-pack-version="{{ pack.minecraft_version }}" data-pack-loader="{{ pack.loader }}" data-pack-url="/packs/{{ pack.id }}"></span>
-      {% endfor %}
-      </div>    </section>
-  </aside>
+
 </div>
 <section class="library-section" id="packs"><div class="section-heading"><div><p class="section-kicker">YOUR LIBRARY</p><h2>My modpacks</h2><p class="section-subtitle">Your Minecraft pack workspaces.</p></div><a class="action-button" href="#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
 <div class="pack-list">{% for pack in packs %}<a class="pack-card" href="/packs/{{ pack.id }}"><div class="pack-cover"><svg class="icon"><use href="#i-boxes"/></svg></div><div class="pack-card-body"><h3>{{ pack.name }}</h3><p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p><span>Open workspace</span></div></a>{% else %}<div class="empty-pack"><strong>No modpacks yet</strong><p>Create a pack to start building your own setup.</p></div>{% endfor %}</div></section>
@@ -58,7 +41,7 @@
   const desc=document.createElement('p');desc.className='project-description';desc.textContent=p.description||'A community Minecraft project.';
   const chips=document.createElement('div');chips.className='project-chips';const supported=[...new Set(p.versions||[])];supported.slice(0,3).forEach(v=>{const c=document.createElement('span');c.className='chip version-chip';c.textContent=v;c.title='Supports Minecraft '+v;chips.append(c)});if(supported.length>3){const more=document.createElement('span');more.className='chip overflow-chip';more.textContent='+'+(supported.length-3);more.title='Also supports '+supported.slice(3).join(', ');chips.append(more)}const loaderNames=new Set(['fabric','forge','neoforge','quilt','liteloader','legacy-fabric','rift']);const actualLoaders=[...new Set([...(p.loaders||[]),...(p.categories||[]).filter(v=>loaderNames.has(v))])];actualLoaders.slice(0,2).forEach(v=>{const c=document.createElement('span');c.className='chip loader-chip';c.textContent=v;c.title='Loader: '+v;chips.append(c)});const tags=[...new Set((p.display_categories&&p.display_categories.length?p.display_categories:(p.categories||[])).filter(v=>!loaderNames.has(v)))];tags.slice(0,2).forEach(v=>{const c=document.createElement('span');c.className='chip category-chip';c.textContent=v.replace(/-/g,' ');c.title='Category: '+v;chips.append(c)});if(actualLoaders.length>2||tags.length>2){const more=document.createElement('span');more.className='chip overflow-chip';more.textContent='+'+(Math.max(0,actualLoaders.length-2)+Math.max(0,tags.length-2));more.title=[...actualLoaders.slice(2),...tags.slice(2)].join(', ');chips.append(more)}
   body.append(heading,desc,chips);
-  const meta=document.createElement('div');meta.className='project-meta';const dl=document.createElement('span');dl.append(ico('download'),' '+compactNumber(p.downloads||0));dl.title=Number(p.downloads||0).toLocaleString()+' downloads';const follows=document.createElement('span');follows.append(ico('heart'),' '+compactNumber(p.follows||0));follows.title=Number(p.follows||0).toLocaleString()+' followers';meta.append(dl,follows);if(p.date_modified){const date=document.createElement('span');const d=new Date(p.date_modified);date.append(ico('history'),' '+(Number.isNaN(d.getTime())?'':d.toLocaleDateString()));date.title='Updated '+p.date_modified;meta.append(date)}card.append(icon,body,meta);return card;
+  const meta=document.createElement('div');meta.className='project-meta';const dl=document.createElement('span');dl.append(ico('download'),' '+compactNumber(p.downloads||0));dl.title=Number(p.downloads||0).toLocaleString()+' downloads';const follows=document.createElement('span');follows.append(ico('heart'),' '+compactNumber(p.follows||0));follows.title=Number(p.follows||0).toLocaleString()+' followers';meta.append(dl,follows);const addForm=document.createElement('form');addForm.className='tile-add-form';addForm.method='post';const defaultPack=localStorage.getItem('resonance-default-pack')||'';addForm.action='/packs/'+encodeURIComponent(defaultPack)+'/projects';[['project_id',p.project_id],['title',p.title],['source','modrinth'],['slug',p.slug||''],['icon_url',p.icon_url||'']].forEach(([k,v])=>{const h=document.createElement('input');h.type='hidden';h.name=k;h.value=v;addForm.append(h)});const addBtn=document.createElement('button');addBtn.type='submit';addBtn.className='tile-add-button';addBtn.textContent=defaultPack?'Add':'Set pack';addBtn.disabled=!defaultPack;addForm.append(addBtn);meta.append(addForm);if(p.date_modified){const date=document.createElement('span');const d=new Date(p.date_modified);date.append(ico('history'),' '+(Number.isNaN(d.getTime())?'':d.toLocaleDateString()));date.title='Updated '+p.date_modified;meta.append(date)}card.append(icon,body,meta);return card;
  }
  const size=()=>Number(document.getElementById('page-size').value);
  function pager(total){const nav=document.getElementById('pager');nav.replaceChildren();const n=size(),last=Math.min(Math.ceil(total/n),Math.floor(10000/n)+1),now=offset/n+1;let prev=0;for(let i=1;i<=last;i++){if(i>1&&i<last&&Math.abs(i-now)>1)continue;if(i-prev>1){const gap=document.createElement('span');gap.textContent='…';nav.append(gap)}const b=document.createElement('button');b.type='button';b.textContent=i;if(i===now)b.setAttribute('aria-current','page');b.onclick=()=>{offset=(i-1)*n;search(false);scrollTo(0,0)};nav.append(b);prev=i}}
@@ -75,14 +58,6 @@
  document.getElementById('show-all-versions').addEventListener('change',e=>{document.querySelectorAll('.extra-version').forEach(b=>b.hidden=!e.target.checked)});document.querySelectorAll('.extra-version').forEach(b=>b.hidden=true);
  document.getElementById('show-more-loaders').addEventListener('click',()=>{document.querySelectorAll('.loader-option').forEach(x=>x.style.display='flex');document.getElementById('show-more-loaders').hidden=true});
  document.getElementById('clear-filters').addEventListener('click',()=>{version='';document.querySelectorAll('.version-option').forEach(x=>x.classList.remove('selected'));document.querySelectorAll('.loader-filter,.environment-filter').forEach(x=>x.checked=false);document.getElementById('filter-category').value='';document.getElementById('filter-sort').value='relevance';search()});
- const recentContainer=document.getElementById('discover-recent-list');
- const packNodes=[...document.querySelectorAll('#discover-pack-data [data-pack-id]')];
- const packMap=new Map(packNodes.map(node=>[node.dataset.packId,node.dataset]));
- let viewed=[];try{viewed=JSON.parse(localStorage.getItem('resonance-recent-packs')||'[]')}catch(_){}
- const recentIds=[...viewed.filter(id=>packMap.has(id)),...packNodes.map(node=>node.dataset.packId).filter(id=>!viewed.includes(id))].slice(0,3);
- recentContainer.replaceChildren();
- if(!recentIds.length){const empty=document.createElement('p');empty.className='discover-recent-empty';empty.textContent='Your recent modpacks will appear here.';recentContainer.append(empty)}
- recentIds.forEach(id=>{const p=packMap.get(id);const link=document.createElement('a');link.className='discover-recent-pack';link.href=p.packUrl;const mark=document.createElement('span');mark.className='discover-pack-mark';mark.append(ico('boxes'));const info=document.createElement('span');info.className='discover-pack-info';const name=document.createElement('strong');name.textContent=p.packName;const meta=document.createElement('small');meta.textContent='Minecraft '+p.packVersion+' · '+p.packLoader;info.append(name,meta);link.append(mark,info);recentContainer.append(link)});
  const wanted=new URLSearchParams(location.search).get('type');if(typeTabs.some(t=>t.dataset.type===wanted))type=wanted;
  search();
 })();
