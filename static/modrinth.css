@@ -643,3 +643,27 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 @media(min-width:1201px){
   .discover-page .discovery-grid{grid-template-columns:16rem minmax(0,1fr) 16rem!important}
 }
+
+
+/* Force Discover result list and each tile to consume the full center-column width. */
+.discover-page #mod-results,
+.discover-page .project-results{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+}
+.discover-page #mod-results>.project-row,
+.discover-page .project-results>.project-row{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.discover-page .results-column{
+  justify-self:stretch!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:none!important;
+}
