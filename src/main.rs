@@ -51,8 +51,26 @@ struct PackRelease {
     loader: String,
     changelog: String,
     created_at: DateTime<Utc>,
-    project_count: i64,
-    project_titles: String,
+}
+
+#[derive(sqlx::FromRow, Clone)]
+struct ReleaseProject {
+    project_id: String,
+    title: String,
+    source: String,
+    slug: Option<String>,
+    icon_url: Option<String>,
+}
+
+#[derive(Clone)]
+struct PackReleaseView {
+    id: Uuid,
+    version: String,
+    minecraft_version: String,
+    loader: String,
+    changelog: String,
+    created_at: DateTime<Utc>,
+    projects: Vec<ReleaseProject>,
 }
 
 #[derive(Template)]
@@ -66,7 +84,7 @@ struct IndexTemplate {
 struct PackTemplate {
     pack: Modpack,
     projects: Vec<PackProject>,
-    releases: Vec<PackRelease>,
+    releases: Vec<PackReleaseView>,
     next_version: String,
 }
 
@@ -225,9 +243,24 @@ async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Ht
     let projects = sqlx::query_as::<_, PackProject>(
         "SELECT id, project_id, title, source, slug, icon_url FROM pack_projects WHERE modpack_id=$1 ORDER BY title"
     ).bind(id).fetch_all(&s.db).await?;
-    let releases = sqlx::query_as::<_, PackRelease>(
-        "SELECT r.id, r.version, r.minecraft_version, r.loader, r.changelog, r.created_at, COUNT(rp.id)::BIGINT AS project_count, COALESCE(STRING_AGG(rp.title, E'\n' ORDER BY rp.title), '') AS project_titles FROM pack_releases r LEFT JOIN release_projects rp ON rp.release_id=r.id WHERE r.modpack_id=$1 GROUP BY r.id ORDER BY r.created_at DESC"
+    let release_rows = sqlx::query_as::<_, PackRelease>(
+        "SELECT id, version, minecraft_version, loader, changelog, created_at FROM pack_releases WHERE modpack_id=$1 ORDER BY created_at DESC"
     ).bind(id).fetch_all(&s.db).await?;
+    let mut releases = Vec::with_capacity(release_rows.len());
+    for release in release_rows {
+        let release_projects = sqlx::query_as::<_, ReleaseProject>(
+            "SELECT project_id, title, source, slug, icon_url FROM release_projects WHERE release_id=$1 ORDER BY title"
+        ).bind(release.id).fetch_all(&s.db).await?;
+        releases.push(PackReleaseView {
+            id: release.id,
+            version: release.version,
+            minecraft_version: release.minecraft_version,
+            loader: release.loader,
+            changelog: release.changelog,
+            created_at: release.created_at,
+            projects: release_projects,
+        });
+    }
     let next_version = releases.first().and_then(|r| {
         let mut parts = r.version.split('.').map(str::parse::<u64>);
         let major = parts.next()?.ok()?;
@@ -273,7 +306,7 @@ async fn publish_release(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f
     let release_id = Uuid::new_v4();
     sqlx::query("INSERT INTO pack_releases (id, modpack_id, version, minecraft_version, loader, changelog) VALUES ($1,$2,$3,$4,$5,$6)")
         .bind(release_id).bind(id).bind(version).bind(minecraft_version).bind(&loader).bind(if changelog.is_empty() { "No release notes provided." } else { changelog }).execute(&mut *tx).await?;
-    sqlx::query("INSERT INTO release_projects (id, release_id, project_id, title, source) SELECT gen_random_uuid(), $1, project_id, title, source FROM pack_projects WHERE modpack_id=$2")
+    sqlx::query("INSERT INTO release_projects (id, release_id, project_id, title, source, slug, icon_url) SELECT gen_random_uuid(), $1, project_id, title, source, slug, icon_url FROM pack_projects WHERE modpack_id=$2")
         .bind(release_id).bind(id).execute(&mut *tx).await?;
     sqlx::query("UPDATE modpacks SET minecraft_version=$2, loader=$3 WHERE id=$1").bind(id).bind(minecraft_version).bind(loader).execute(&mut *tx).await?;
     tx.commit().await?;
