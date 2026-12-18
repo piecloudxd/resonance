@@ -80,6 +80,12 @@ struct IndexTemplate {
 }
 
 #[derive(Template)]
+#[template(path = "library.html")]
+struct LibraryTemplate {
+    packs: Vec<Modpack>,
+}
+
+#[derive(Template)]
 #[template(path = "pack.html")]
 struct PackTemplate {
     pack: Modpack,
@@ -178,6 +184,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let app = Router::new()
         .route("/", get(index))
+        .route("/library", get(library))
         .route("/packs", post(create_pack))
         .route("/packs/:id", get(show_pack))
         .route("/packs/:id/projects", post(add_project))
@@ -217,6 +224,13 @@ async fn index(State(s): State<AppState>) -> Result<Html<String>, AppError> {
         "SELECT id, name, minecraft_version, loader, created_at FROM modpacks ORDER BY created_at DESC"
     ).fetch_all(&s.db).await?;
     Ok(Html(IndexTemplate { packs }.render()?))
+}
+
+async fn library(State(s): State<AppState>) -> Result<Html<String>, AppError> {
+    let packs = sqlx::query_as::<_, Modpack>(
+        "SELECT id, name, minecraft_version, loader, created_at FROM modpacks ORDER BY created_at DESC"
+    ).fetch_all(&s.db).await?;
+    Ok(Html(LibraryTemplate { packs }.render()?))
 }
 
 async fn create_pack(State(s): State<AppState>, Form(f): Form<NewPack>) -> Result<Redirect, AppError> {
