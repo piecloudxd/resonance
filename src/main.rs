@@ -176,6 +176,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     sqlx::raw_sql(include_str!("../migrations/0003_project_meta.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0004_release_project_meta.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0005_pack_appearance.sql")).execute(&db).await?;
+    sqlx::raw_sql(include_str!("../migrations/0006_modrinth_icon_catalog.sql")).execute(&db).await?;
 
     let state = AppState {
         db,
@@ -296,8 +297,6 @@ async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Ht
 struct PackAppearance {
     icon_symbol: String,
     icon_background: String,
-    background_url: String,
-    background_overlay: i32,
 }
 
 async fn update_pack_appearance(
@@ -305,27 +304,17 @@ async fn update_pack_appearance(
     Path(id): Path<Uuid>,
     Form(f): Form<PackAppearance>,
 ) -> Result<Redirect, AppError> {
-    const SYMBOLS: &[&str] = &["⬡", "✦", "⚒", "🌿", "🔥", "💎", "🌙", "⚙", "🧭", "🐉", "🌸", "🪄", "⛏", "🧪", "🌊", "☀"];
-    const COLORS: &[&str] = &["#7c3aed", "#2563eb", "#0891b2", "#059669", "#65a30d", "#ca8a04", "#ea580c", "#dc2626", "#db2777", "#64748b", "#1f2937", "#f8fafc"];
-    if !SYMBOLS.contains(&f.icon_symbol.as_str()) || !COLORS.contains(&f.icon_background.as_str()) {
-        return Err(AppError::BadRequest("Choose one of the available icon symbols and backgrounds.".into()));
+    const SYMBOLS: &[&str] = &["backpack", "beacon", "blue-shark", "bookshelf", "brown-bear", "cake", "campfire", "chest", "cogwheel", "command-block", "cooking-pot", "couch", "crafting-table", "creeper", "enchanting-table", "ender-chest", "ender-dragon", "engine", "fabric", "forge", "furnace", "gizmo", "globe", "grass-block", "lantern", "moobloom", "mr-pack", "neoforge", "orb", "oxygen-distributor", "pancakes", "pickaxe", "poke-ball", "quilt", "redstone-block", "sculk-sensor", "skeleton", "skillet", "slime-block", "space-helmet", "sticky-piston", "terminal", "tiny-potato", "tire", "wrench", "wrench-rinth", "zombie"];
+    const BACKGROUNDS: &[&str] = &["rose", "orange", "yellow", "lime", "green", "purple", "blue", "lavender", "pink", "light_gray", "gray", "dark_gray"];
+    if !SYMBOLS.contains(&f.icon_symbol.as_str()) || !BACKGROUNDS.contains(&f.icon_background.as_str()) {
+        return Err(AppError::BadRequest("Choose an icon and background from the available Modrinth collection.".into()));
     }
-    let background = f.background_url.trim();
-    if background.len() > 2048 || (!background.is_empty() && (
-        !background.starts_with("https://")
-        || !background.chars().all(|c| c.is_ascii_alphanumeric() || ":/?#[]@!$&*+,;=%._~-".contains(c))
-    )) {
-        return Err(AppError::BadRequest("Background must be a valid HTTPS image URL.".into()));
-    }
-    let overlay = f.background_overlay.clamp(0, 90);
     let result = sqlx::query(
-        "UPDATE modpacks SET icon_symbol=$2, icon_background=$3, background_url=$4, background_overlay=$5 WHERE id=$1"
+        "UPDATE modpacks SET icon_symbol=$2, icon_background=$3 WHERE id=$1"
     )
         .bind(id)
         .bind(f.icon_symbol)
         .bind(f.icon_background)
-        .bind(if background.is_empty() { None::<String> } else { Some(background.to_string()) })
-        .bind(overlay)
         .execute(&s.db).await?;
     if result.rows_affected() == 0 { return Err(AppError::NotFound); }
     Ok(Redirect::to(&format!("/packs/{id}")))
