@@ -784,9 +784,40 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 /* Project detail pages: keep the information panel in the layout flow.
    A fixed-position child was detached from the project grid and could be clipped
    by containing layout contexts; sticky positioning keeps it visible and scrollable. */
-body.project-detail-page .resonance-global-sidebar{display:none!important}
-body.project-detail-page .app-shell{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-body.project-detail-page .container{width:100%!important;max-width:1480px!important;margin:0 auto!important;padding:0 clamp(18px,3vw,44px) 60px!important;box-sizing:border-box!important}
+/* Keep the global navigation rail visible; the project info rail is separate. */
+@media(min-width:1201px){
+  body.project-detail-page .app-shell{
+    box-sizing:border-box!important;
+    width:calc(100% - var(--resonance-right-rail) - 2.5rem)!important;
+    max-width:none!important;
+    margin:0 0 0 1.25rem!important;
+    padding:0!important;
+  }
+  body.project-detail-page .container{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 0 60px!important;
+  }
+}
+@media(min-width:801px) and (max-width:1200px){
+  body.project-detail-page{--resonance-right-rail:13rem}
+  body.project-detail-page .app-shell{
+    box-sizing:border-box!important;
+    width:calc(100% - var(--resonance-right-rail) - 2.5rem)!important;
+    max-width:none!important;
+    margin:0 0 0 1.25rem!important;
+    padding:0!important;
+  }
+  body.project-detail-page .container{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 0 60px!important;
+  }
+}
 body.project-detail-page .pj-layout{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) minmax(14rem,18rem)!important;
