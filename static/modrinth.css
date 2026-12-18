@@ -736,3 +736,28 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   body.resonance-app .pj-layout{grid-template-columns:minmax(0,1fr)!important}
   body.resonance-app .pj-layout .pj-side{width:100%!important;min-width:0!important;max-width:none!important}
 }
+
+
+/* Match project/mod detail rail panels to the Discover right-rail panels. */
+@media(min-width:801px){
+ body.resonance-app .pj-side{
+  top:84px!important;
+  max-height:calc(100vh - 100px)!important;
+  overflow:auto!important;
+ }
+ body.resonance-app .pj-side>.pj-card{
+  padding:.65rem!important;
+  background:rgba(29,31,35,.55)!important;
+  border:1px solid rgba(199,138,255,.16)!important;
+  border-left:1px solid rgba(199,138,255,.16)!important;
+  backdrop-filter:blur(9px)!important;
+  box-shadow:none!important;
+  border-radius:2px!important;
+ }
+ body.resonance-app .pj-side>.pj-card h2,
+ body.resonance-app .pj-side>.pj-card h3{
+  margin:0 0 .45rem!important;
+  font-size:13px!important;
+  font-weight:600!important;
+ }
+}
