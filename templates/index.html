@@ -63,7 +63,7 @@
  document.getElementById('show-all-versions').addEventListener('change',renderMinecraftVersions);
  document.getElementById('include-beta-versions').addEventListener('change',e=>{includeBetaVersions=e.target.checked;loadMinecraftVersions()});
  document.getElementById('show-more-loaders').addEventListener('click',()=>{document.querySelectorAll('.loader-option').forEach(x=>x.style.display='flex');document.getElementById('show-more-loaders').hidden=true});
- document.getElementById('clear-filters').addEventListener('click',()=>{version='';document.querySelectorAll('.version-option').forEach(x=>x.classList.remove('selected'));document.querySelectorAll('.loader-filter,.environment-filter').forEach(x=>x.checked=false);document.getElementById('filter-category').value='';document.getElementById('filter-sort').value='relevance';document.getElementById('include-beta-versions').checked=false;includeBetaVersions=false;document.getElementById('show-all-versions').checked=false;loadMinecraftVersions();search()});
+ document.getElementById('clear-filters').addEventListener('click',async()=>{version='';document.querySelectorAll('.version-option').forEach(x=>x.classList.remove('selected'));document.querySelectorAll('.loader-filter,.environment-filter').forEach(x=>x.checked=false);document.getElementById('filter-category').value='';document.getElementById('filter-sort').value='relevance';document.getElementById('include-beta-versions').checked=false;includeBetaVersions=false;document.getElementById('show-all-versions').checked=false;await loadMinecraftVersions();search()});
  const wanted=new URLSearchParams(location.search).get('type');if(typeTabs.some(t=>t.dataset.type===wanted))type=wanted;
  loadMinecraftVersions();search();
 })();
