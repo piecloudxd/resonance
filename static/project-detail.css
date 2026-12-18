@@ -90,3 +90,11 @@ select:focus,input:focus,textarea:focus{border-color:var(--brand)}
 .pk-form-row{display:flex;flex-wrap:wrap;gap:12px}.pk-publish .pj-btn{align-self:flex-start}
 
 @media(max-width:900px){.pj-layout{grid-template-columns:1fr}.pj-side{position:static}.pj-header{flex-direction:column}}
+
+/* Keep the project-page persistent rail aligned with Discover's right rail. */
+@media(min-width:801px){
+  body.resonance-app .app-shell{width:100%!important;max-width:none!important;padding-left:1.25rem!important;padding-right:1.25rem!important}
+  body.resonance-app .container{width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+  body.resonance-app .pj-layout{grid-template-columns:minmax(0,1fr) 16rem!important;gap:1rem!important}
+  body.resonance-app .pj-side{position:sticky!important;top:84px!important;align-self:start!important}
+}
