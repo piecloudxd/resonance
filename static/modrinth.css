@@ -949,8 +949,8 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
 
 
 
-/* Project info sits beside the project description and stays viewport-fixed.
-   The Discover sidebar is a separate element and is not affected. */
+/* Project info stays in normal document flow beside the description.
+   It has no fixed/sticky positioning and no independent scroll container. */
 @media(min-width:801px){
   body.project-detail-page .pj-top-layout{
     display:grid!important;
@@ -961,27 +961,32 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
   body.project-detail-page .pj-top-layout>.pj-header{min-width:0!important;margin-bottom:0!important}
   body.project-detail-page .pj-top-layout>.pj-side{
     display:flex!important;
-    position:fixed!important;
-    top:112px!important;
-    right:calc(var(--resonance-right-rail,16rem) + 1.75rem)!important;
-    width:var(--resonance-right-rail,16rem)!important;
-    min-width:var(--resonance-right-rail,16rem)!important;
-    max-width:var(--resonance-right-rail,16rem)!important;
-    max-height:calc(100vh - 128px)!important;
-    overflow-y:auto!important;
-    overflow-x:hidden!important;
+    position:static!important;
+    top:auto!important;
+    right:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    overflow:visible!important;
     flex-direction:column!important;
     gap:.5rem!important;
     align-self:start!important;
-    z-index:3!important;
+    z-index:auto!important;
   }
   body.project-detail-page .pj-layout{grid-template-columns:minmax(0,1fr)!important}
 }
 @media(max-width:800px){
   body.project-detail-page .pj-top-layout{display:flex!important;flex-direction:column!important;gap:.5rem!important}
   body.project-detail-page .pj-top-layout>.pj-side{
-    position:static!important;width:100%!important;min-width:0!important;max-width:none!important;
-    max-height:none!important;overflow:visible!important;
+    position:static!important;
+    top:auto!important;
+    right:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    overflow:visible!important;
   }
   body.project-detail-page .pj-layout{grid-template-columns:minmax(0,1fr)!important}
 }
