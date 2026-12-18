@@ -226,7 +226,7 @@ async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Ht
         "SELECT id, project_id, title, source, slug, icon_url FROM pack_projects WHERE modpack_id=$1 ORDER BY title"
     ).bind(id).fetch_all(&s.db).await?;
     let releases = sqlx::query_as::<_, PackRelease>(
-        "SELECT r.id, r.version, r.minecraft_version, r.loader, r.changelog, r.created_at, COUNT(rp.id)::BIGINT AS project_count, COALESCE(STRING_AGG(rp.title, E'\\n' ORDER BY rp.title), '') AS project_titles FROM pack_releases r LEFT JOIN release_projects rp ON rp.release_id=r.id WHERE r.modpack_id=$1 GROUP BY r.id ORDER BY r.created_at DESC"
+        "SELECT r.id, r.version, r.minecraft_version, r.loader, r.changelog, r.created_at, COUNT(rp.id)::BIGINT AS project_count, COALESCE(STRING_AGG(rp.title, E'\n' ORDER BY rp.title), '') AS project_titles FROM pack_releases r LEFT JOIN release_projects rp ON rp.release_id=r.id WHERE r.modpack_id=$1 GROUP BY r.id ORDER BY r.created_at DESC"
     ).bind(id).fetch_all(&s.db).await?;
     let next_version = releases.first().and_then(|r| {
         let mut parts = r.version.split('.').map(str::parse::<u64>);
