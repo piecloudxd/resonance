@@ -598,3 +598,31 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 @media(max-width:800px){
  .discover-page .project-meta .tile-add-form{align-self:flex-end!important;margin-left:auto!important}
 }
+
+
+/* Wider Discover tiles on tablets, foldables, and computer displays. */
+@media (min-width:801px){
+  .discover-page .app-shell{
+    max-width:100%;
+    width:100%;
+    padding-left:1.25rem;
+    padding-right:1.25rem;
+  }
+  .discover-page .container{padding-right:1rem!important}
+  .discover-page .resonance-global-sidebar{display:none!important}
+}
+@media (min-width:801px) and (max-width:1200px){
+  .discover-page .discovery-grid{
+    grid-template-columns:12rem minmax(0,1fr)!important;
+    grid-template-areas:"filters results"!important;
+    gap:.75rem!important;
+  }
+}
+@media (min-width:1201px){
+  .discover-page .app-shell{max-width:96rem}
+  .discover-page .discovery-grid{
+    grid-template-columns:16rem minmax(0,1fr) 16rem!important;
+    grid-template-areas:"filters results right"!important;
+    gap:1rem!important;
+  }
+}
