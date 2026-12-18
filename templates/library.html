@@ -18,21 +18,20 @@
     <div><h2>Modpacks</h2><p class="mr-muted">Open a tile to manage its mods, releases, and appearance.</p></div>
     <span class="pj-count">{{ packs.len() }}</span>
   </div>
-  <div class="library-pack-grid">
+  <div class="pack-list">
   {% for pack in packs %}
-    <a class="library-pack-tile" href="/packs/{{ pack.id }}" style="--pack-icon-bg:{{ pack.icon_background }};--pack-overlay:{{ pack.background_overlay }}%">
-      <div class="library-pack-cover">
-        {% if let Some(background) = pack.background_url %}<img class="library-pack-background" src="{{ background }}" alt="" loading="lazy">{% endif %}
-        <div class="library-pack-shade"></div>
-        <div class="library-pack-icon">{{ pack.icon_symbol }}</div>
+    <a class="pack-card" href="/packs/{{ pack.id }}">
+      <div class="pack-cover pk-icon-art" data-background="{{ pack.icon_background }}">
+        <img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/{{ pack.icon_symbol }}.png" alt="" width="104" height="104" loading="lazy">
       </div>
-      <div class="library-pack-info">
-        <strong>{{ pack.name }}</strong>
-        <span>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</span>
+      <div class="pack-card-body">
+        <h3>{{ pack.name }}</h3>
+        <p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p>
+        <span>Open modpack</span>
       </div>
     </a>
   {% else %}
-    <div class="pk-empty library-empty"><svg class="icon"><use href="#i-library"/></svg><strong>Your library is empty</strong><p>Create your first modpack to start building your setup.</p><a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
+    <div class="pk-empty"><svg class="icon"><use href="#i-library"/></svg><strong>Your library is empty</strong><p>Create your first modpack to start building your setup.</p><a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
   {% endfor %}
   </div>
 </section>
