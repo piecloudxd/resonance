@@ -744,36 +744,38 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 }
 
 
-/* Keep the persistent global rail visible on project pages.
-   Reserve its own lane outside the project content instead of hiding it. */
+/* Project pages use the same full-width shell as Discover, with room reserved
+   for the fixed global rail. The project info rail stays inside .pj-layout. */
 @media(min-width:1201px){
   body.project-detail-page .app-shell{
     box-sizing:border-box!important;
-    width:calc(100vw - var(--resonance-right-rail) - 4rem)!important;
-    max-width:80rem!important;
-    margin-left:auto!important;
-    margin-right:calc(var(--resonance-right-rail) + 2rem)!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding-left:1.25rem!important;
+    padding-right:calc(var(--resonance-right-rail) + 2rem)!important;
   }
   body.project-detail-page .container{
     width:100%!important;
     max-width:none!important;
-    padding-left:0!important;
-    padding-right:0!important;
+    padding:0!important;
+    margin:0!important;
   }
 }
 @media(min-width:801px) and (max-width:1200px){
   body.project-detail-page{--resonance-right-rail:13rem}
   body.project-detail-page .app-shell{
     box-sizing:border-box!important;
-    width:calc(100vw - var(--resonance-right-rail) - 4rem)!important;
-    max-width:80rem!important;
-    margin-left:auto!important;
-    margin-right:calc(var(--resonance-right-rail) + 2rem)!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding-left:1.25rem!important;
+    padding-right:calc(var(--resonance-right-rail) + 2rem)!important;
   }
   body.project-detail-page .container{
     width:100%!important;
     max-width:none!important;
-    padding-left:0!important;
-    padding-right:0!important;
+    padding:0!important;
+    margin:0!important;
   }
 }
