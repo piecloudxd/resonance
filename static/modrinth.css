@@ -948,23 +948,40 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
 }
 
 
-/* Project information rail: tighter to the description and pinned to the viewport.
-   This is .pj-side only; the Discover/global sidebar remains untouched. */
+
+/* Project info sits beside the project description and stays viewport-fixed.
+   The Discover sidebar is a separate element and is not affected. */
 @media(min-width:801px){
-  body.project-detail-page .pj-layout{
+  body.project-detail-page .pj-top-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) var(--resonance-right-rail,16rem)!important;
     column-gap:.5rem!important;
+    align-items:start!important;
   }
-  body.project-detail-page .pj-layout>.pj-side{
+  body.project-detail-page .pj-top-layout>.pj-header{min-width:0!important;margin-bottom:0!important}
+  body.project-detail-page .pj-top-layout>.pj-side{
+    display:flex!important;
     position:fixed!important;
-    top:84px!important;
-    right:calc(var(--resonance-right-rail, 16rem) + 1.75rem)!important;
-    width:var(--resonance-right-rail, 16rem)!important;
-    min-width:var(--resonance-right-rail, 16rem)!important;
-    max-width:var(--resonance-right-rail, 16rem)!important;
-    max-height:calc(100vh - 100px)!important;
+    top:112px!important;
+    right:calc(var(--resonance-right-rail,16rem) + 1.75rem)!important;
+    width:var(--resonance-right-rail,16rem)!important;
+    min-width:var(--resonance-right-rail,16rem)!important;
+    max-width:var(--resonance-right-rail,16rem)!important;
+    max-height:calc(100vh - 128px)!important;
     overflow-y:auto!important;
     overflow-x:hidden!important;
-    align-self:auto!important;
+    flex-direction:column!important;
+    gap:.5rem!important;
+    align-self:start!important;
     z-index:3!important;
   }
+  body.project-detail-page .pj-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:800px){
+  body.project-detail-page .pj-top-layout{display:flex!important;flex-direction:column!important;gap:.5rem!important}
+  body.project-detail-page .pj-top-layout>.pj-side{
+    position:static!important;width:100%!important;min-width:0!important;max-width:none!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  body.project-detail-page .pj-layout{grid-template-columns:minmax(0,1fr)!important}
 }
