@@ -98,13 +98,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--brand)}
 }
 
 
-/* Library rows reuse the same compact workspace list used inside modpack pages. */
-.pk-library-row{color:inherit;text-decoration:none;transition:background .15s,outline-color .15s}
-.pk-library-row:hover{background:var(--surface-hover);outline:1px solid var(--surface-5)}
-.pk-library-open{display:inline-flex;align-items:center;gap:8px;color:var(--color-green);font-size:12px;font-weight:700;white-space:nowrap}
-@media(max-width:520px){.pk-library-open{font-size:0}.pk-library-open span{font-size:18px}}
-
-
 /* Modrinth App icon editor artwork and existing Resonance modpack tiles. */
 .pk-hero{display:flex;align-items:center;gap:1rem}
 .pk-icon-art{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:linear-gradient(to bottom,var(--icon-bg-top,#4739FF),var(--icon-bg-bottom,#6670FF))}
