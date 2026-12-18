@@ -781,7 +781,9 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 }
 
 
-/* Project detail pages: keep their information panel pinned to the viewport on desktop. */
+/* Project detail pages: keep the information panel in the layout flow.
+   A fixed-position child was detached from the project grid and could be clipped
+   by containing layout contexts; sticky positioning keeps it visible and scrollable. */
 body.project-detail-page .resonance-global-sidebar{display:none!important}
 body.project-detail-page .app-shell{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
 body.project-detail-page .container{width:100%!important;max-width:1480px!important;margin:0 auto!important;padding:0 clamp(18px,3vw,44px) 60px!important;box-sizing:border-box!important}
@@ -800,12 +802,12 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
     opacity:1!important;
     flex-direction:column!important;
     gap:.75rem!important;
-    position:fixed!important;
-    z-index:50!important;
+    position:sticky!important;
+    z-index:2!important;
     top:84px!important;
-    right:clamp(18px,3vw,44px)!important;
-    width:18rem!important;
-    min-width:14rem!important;
+    right:auto!important;
+    width:100%!important;
+    min-width:0!important;
     max-width:18rem!important;
     max-height:calc(100vh - 104px)!important;
     overflow-y:auto!important;
