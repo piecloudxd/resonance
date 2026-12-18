@@ -24,16 +24,38 @@
     <div class="pk-appearance-controls">
       <fieldset class="pk-choice-group"><legend>Icon symbol</legend>
         <div class="pk-symbol-options">
-        {% for symbol in ["⬡", "✦", "⚒", "🌿", "🔥", "💎", "🌙", "⚙", "🧭", "🐉", "🌸", "🪄", "⛏", "🧪", "🌊", "☀"] %}
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="{{ symbol }}" {% if pack.icon_symbol == *symbol %}checked{% endif %}><span>{{ symbol }}</span></label>
-        {% endfor %}
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⬡" {% if pack.icon_symbol == "⬡" %}checked{% endif %}><span>⬡</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="✦" {% if pack.icon_symbol == "✦" %}checked{% endif %}><span>✦</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⚒" {% if pack.icon_symbol == "⚒" %}checked{% endif %}><span>⚒</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌿" {% if pack.icon_symbol == "🌿" %}checked{% endif %}><span>🌿</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🔥" {% if pack.icon_symbol == "🔥" %}checked{% endif %}><span>🔥</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="💎" {% if pack.icon_symbol == "💎" %}checked{% endif %}><span>💎</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌙" {% if pack.icon_symbol == "🌙" %}checked{% endif %}><span>🌙</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⚙" {% if pack.icon_symbol == "⚙" %}checked{% endif %}><span>⚙</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🧭" {% if pack.icon_symbol == "🧭" %}checked{% endif %}><span>🧭</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🐉" {% if pack.icon_symbol == "🐉" %}checked{% endif %}><span>🐉</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌸" {% if pack.icon_symbol == "🌸" %}checked{% endif %}><span>🌸</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🪄" {% if pack.icon_symbol == "🪄" %}checked{% endif %}><span>🪄</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⛏" {% if pack.icon_symbol == "⛏" %}checked{% endif %}><span>⛏</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🧪" {% if pack.icon_symbol == "🧪" %}checked{% endif %}><span>🧪</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌊" {% if pack.icon_symbol == "🌊" %}checked{% endif %}><span>🌊</span></label>
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="☀" {% if pack.icon_symbol == "☀" %}checked{% endif %}><span>☀</span></label>
         </div>
       </fieldset>
       <fieldset class="pk-choice-group"><legend>Icon background</legend>
         <div class="pk-color-options">
-        {% for color in ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#65a30d", "#ca8a04", "#ea580c", "#dc2626", "#db2777", "#64748b", "#1f2937", "#f8fafc"] %}
-          <label class="pk-color-choice" style="--swatch:{{ color }}"><input type="radio" name="icon_background" value="{{ color }}" {% if pack.icon_background == *color %}checked{% endif %}><span aria-label="{{ color }}"></span></label>
-        {% endfor %}
+          <label class="pk-color-choice" style="--swatch:#7c3aed"><input type="radio" name="icon_background" value="#7c3aed" {% if pack.icon_background == "#7c3aed" %}checked{% endif %}><span aria-label="#7c3aed"></span></label>
+          <label class="pk-color-choice" style="--swatch:#2563eb"><input type="radio" name="icon_background" value="#2563eb" {% if pack.icon_background == "#2563eb" %}checked{% endif %}><span aria-label="#2563eb"></span></label>
+          <label class="pk-color-choice" style="--swatch:#0891b2"><input type="radio" name="icon_background" value="#0891b2" {% if pack.icon_background == "#0891b2" %}checked{% endif %}><span aria-label="#0891b2"></span></label>
+          <label class="pk-color-choice" style="--swatch:#059669"><input type="radio" name="icon_background" value="#059669" {% if pack.icon_background == "#059669" %}checked{% endif %}><span aria-label="#059669"></span></label>
+          <label class="pk-color-choice" style="--swatch:#65a30d"><input type="radio" name="icon_background" value="#65a30d" {% if pack.icon_background == "#65a30d" %}checked{% endif %}><span aria-label="#65a30d"></span></label>
+          <label class="pk-color-choice" style="--swatch:#ca8a04"><input type="radio" name="icon_background" value="#ca8a04" {% if pack.icon_background == "#ca8a04" %}checked{% endif %}><span aria-label="#ca8a04"></span></label>
+          <label class="pk-color-choice" style="--swatch:#ea580c"><input type="radio" name="icon_background" value="#ea580c" {% if pack.icon_background == "#ea580c" %}checked{% endif %}><span aria-label="#ea580c"></span></label>
+          <label class="pk-color-choice" style="--swatch:#dc2626"><input type="radio" name="icon_background" value="#dc2626" {% if pack.icon_background == "#dc2626" %}checked{% endif %}><span aria-label="#dc2626"></span></label>
+          <label class="pk-color-choice" style="--swatch:#db2777"><input type="radio" name="icon_background" value="#db2777" {% if pack.icon_background == "#db2777" %}checked{% endif %}><span aria-label="#db2777"></span></label>
+          <label class="pk-color-choice" style="--swatch:#64748b"><input type="radio" name="icon_background" value="#64748b" {% if pack.icon_background == "#64748b" %}checked{% endif %}><span aria-label="#64748b"></span></label>
+          <label class="pk-color-choice" style="--swatch:#1f2937"><input type="radio" name="icon_background" value="#1f2937" {% if pack.icon_background == "#1f2937" %}checked{% endif %}><span aria-label="#1f2937"></span></label>
+          <label class="pk-color-choice" style="--swatch:#f8fafc"><input type="radio" name="icon_background" value="#f8fafc" {% if pack.icon_background == "#f8fafc" %}checked{% endif %}><span aria-label="#f8fafc"></span></label>
         </div>
       </fieldset>
       <label class="pk-background-url">Library background image URL
