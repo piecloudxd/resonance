@@ -779,3 +779,59 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
     padding:0!important;
   }
 }
+
+
+/* Project pages own their information sidebar; the global app rail is Discover-only. */
+body.project-detail-page .resonance-global-sidebar{
+  display:none!important;
+}
+body.project-detail-page .app-shell{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+body.project-detail-page .container{
+  width:100%!important;
+  max-width:1480px!important;
+  margin:0 auto!important;
+  padding:0 clamp(18px,3vw,44px) 60px!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:801px){
+  body.project-detail-page .pj-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 18rem!important;
+    gap:1.25rem!important;
+    align-items:start!important;
+    width:100%!important;
+  }
+  body.project-detail-page .pj-main{min-width:0!important}
+  body.project-detail-page .pj-side{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:.75rem!important;
+    position:sticky!important;
+    top:84px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:calc(100vh - 100px)!important;
+    overflow:auto!important;
+    align-self:start!important;
+  }
+  body.project-detail-page .pj-side>.pj-card{
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:800px){
+  body.project-detail-page .container{padding:0 13px 38px!important}
+  body.project-detail-page .pj-layout{display:flex!important;flex-direction:column!important;gap:1rem!important}
+  body.project-detail-page .pj-main,
+  body.project-detail-page .pj-side{width:100%!important;min-width:0!important}
+  body.project-detail-page .pj-side{position:static!important;max-height:none!important;overflow:visible!important}
+}
