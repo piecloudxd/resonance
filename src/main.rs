@@ -313,7 +313,7 @@ async fn update_pack_appearance(
     let background = f.background_url.trim();
     if background.len() > 2048 || (!background.is_empty() && (
         !background.starts_with("https://")
-        || !background.chars().all(|c| c.is_ascii_alphanumeric() || ":/?#[]@!async fn add_project(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): Form<AddProject>) -> Result<Redirect, AppError> {'*+,;=%._~-".contains(c))
+        || !background.chars().all(|c| c.is_ascii_alphanumeric() || ":/?#[]@!$&*+,;=%._~-".contains(c))
     )) {
         return Err(AppError::BadRequest("Background must be a valid HTTPS image URL.".into()));
     }
