@@ -177,6 +177,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     sqlx::raw_sql(include_str!("../migrations/0004_release_project_meta.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0005_pack_appearance.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0006_modrinth_icon_catalog.sql")).execute(&db).await?;
+    sqlx::raw_sql(include_str!("../migrations/0007_modrinth_default_icon.sql")).execute(&db).await?;
 
     let state = AppState {
         db,
