@@ -626,3 +626,20 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
     gap:1rem!important;
   }
 }
+
+
+/* Remove the base container's 1480px cap that was leaving unused desktop space. */
+.discover-page .app-shell,
+.discover-page .container{
+  width:100%!important;
+  max-width:none!important;
+}
+@media(min-width:801px){
+  .discover-page .app-shell{padding-left:1.25rem!important;padding-right:1.25rem!important}
+  .discover-page .container{padding-left:0!important;padding-right:0!important}
+  .discover-page .discovery-grid{width:100%!important}
+  .discover-page .results-column{width:100%!important;min-width:0!important}
+}
+@media(min-width:1201px){
+  .discover-page .discovery-grid{grid-template-columns:16rem minmax(0,1fr) 16rem!important}
+}
