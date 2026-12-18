@@ -29,7 +29,7 @@
       {% if packs.is_empty() %}
         <p class="mr-muted">You don't have a modpack yet.</p><a class="pj-btn" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a>
       {% else %}
-        <form method="post" action="/project/{{ p.slug }}/add"><select name="pack_id" aria-label="Modpack">{% for pk in packs %}<option value="{{ pk.id }}">{{ pk.name }}</option>{% endfor %}</select><button class="pj-btn primary" type="submit"><svg class="icon"><use href="#i-plus"/></svg> Add</button></form>
+        <form method="post" action="/project/{{ p.slug }}/add"><select id="project-default-pack-select" name="pack_id" aria-label="Default modpack">{% for pk in packs %}<option value="{{ pk.id }}">{{ pk.name }}</option>{% endfor %}</select><button class="pj-btn primary" type="submit"><svg class="icon"><use href="#i-plus"/></svg> Install</button></form>
       {% endif %}
     </section>
     <section class="pj-card">
