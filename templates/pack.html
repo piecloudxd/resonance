@@ -41,9 +41,24 @@
   {% for release in releases %}
     <article class="pk-release">
       <div class="pk-release-top"><strong>{{ release.version }}</strong><span class="mr-muted">{{ release.created_at.format("%b %d, %Y") }}</span></div>
-      <div class="pj-chips"><span class="pj-chip">Minecraft {{ release.minecraft_version }}</span><span class="pj-chip pj-platform" style="--c: var(--color-platform-{{ release.loader }}, var(--color-gray))"><i></i>{{ release.loader }}</span><span class="pj-chip">{{ release.project_count }} projects</span></div>
+      <div class="pj-chips"><span class="pj-chip">Minecraft {{ release.minecraft_version }}</span><span class="pj-chip pj-platform" style="--c: var(--color-platform-{{ release.loader }}, var(--color-gray))"><i></i>{{ release.loader }}</span><span class="pj-chip">{{ release.projects.len() }} mods</span></div>
       <p class="pk-notes">{{ release.changelog }}</p>
-      {% if release.project_titles != "" %}<details class="pj-more"><summary>View {{ release.project_count }} included mods</summary><ul class="pk-release-projects">{% for title in release.project_titles.split("\n") %}<li>{{ title }}</li>{% endfor %}</ul></details>{% else %}<p class="mr-muted">No mods in this version.</p>{% endif %}
+      {% if !release.projects.is_empty() %}
+      <details class="pj-more">
+        <summary>Browse {{ release.projects.len() }} included mods</summary>
+        <div class="pk-list pk-release-projects">
+        {% for project in release.projects %}
+          <div class="pk-row">
+            <div class="pk-row-icon">{% if let Some(icon) = project.icon_url %}<img src="{{ icon }}" alt="" width="44" height="44" loading="lazy">{% else %}<svg class="icon"><use href="#i-package"/></svg>{% endif %}</div>
+            <div class="pk-row-body">
+              {% if let Some(slug) = project.slug %}<a href="/project/{{ slug }}"><strong>{{ project.title }}</strong></a>{% else if project.source == "modrinth" %}<a href="https://modrinth.com/mod/{{ project.project_id }}" target="_blank" rel="noopener noreferrer"><strong>{{ project.title }}</strong></a>{% else %}<a href="https://www.curseforge.com/minecraft/mc-mods/{{ project.project_id }}" target="_blank" rel="noopener noreferrer"><strong>{{ project.title }}</strong></a>{% endif %}
+              <small>{{ project.source }}</small>
+            </div>
+          </div>
+        {% endfor %}
+        </div>
+      </details>
+      {% else %}<p class="mr-muted">No mods in this version.</p>{% endif %}
     </article>
   {% else %}
     <div class="pk-empty"><strong>No releases yet</strong><p>Publish your first version below.</p></div>
