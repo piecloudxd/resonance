@@ -162,7 +162,7 @@
   const preview = document.getElementById('appearance-preview');
   const previewIcon = document.getElementById('appearance-icon-image');
   const updatePreview = () => {
-    const symbol = appearanceForm.querySelector('input[name="icon_symbol"]:checked')?.value || 'mr-pack';
+    const symbol = appearanceForm.querySelector('input[name="icon_symbol"]:checked')?.value || 'grass-block';
     const background = appearanceForm.querySelector('input[name="icon_background"]:checked')?.value || 'purple';
     preview.dataset.background = background;
     previewIcon.src = 'https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/' + symbol + '.png';
