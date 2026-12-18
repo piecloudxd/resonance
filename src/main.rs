@@ -31,6 +31,10 @@ struct Modpack {
     minecraft_version: String,
     loader: String,
     created_at: DateTime<Utc>,
+    icon_symbol: String,
+    icon_background: String,
+    background_url: Option<String>,
+    background_overlay: i32,
 }
 
 #[derive(sqlx::FromRow, Clone)]
@@ -171,6 +175,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     sqlx::raw_sql(include_str!("../migrations/0002_releases.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0003_project_meta.sql")).execute(&db).await?;
     sqlx::raw_sql(include_str!("../migrations/0004_release_project_meta.sql")).execute(&db).await?;
+    sqlx::raw_sql(include_str!("../migrations/0005_pack_appearance.sql")).execute(&db).await?;
 
     let state = AppState {
         db,
@@ -187,6 +192,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/library", get(library))
         .route("/packs", post(create_pack))
         .route("/packs/:id", get(show_pack))
+        .route("/packs/:id/appearance", post(update_pack_appearance))
         .route("/packs/:id/projects", post(add_project))
         .route("/packs/:id/projects/:project_id", post(remove_project))
         .route("/packs/:id/releases", post(publish_release))
@@ -215,20 +221,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 #[derive(Serialize)] struct SidebarPack { id: Uuid, name: String, minecraft_version: String, loader: String }
 async fn sidebar_packs(State(s): State<AppState>) -> Result<Json<Vec<SidebarPack>>, AppError> {
-let rows=sqlx::query_as::<_,Modpack>("SELECT id,name,minecraft_version,loader,created_at FROM modpacks ORDER BY created_at DESC").fetch_all(&s.db).await?;
+let rows=sqlx::query_as::<_,Modpack>("SELECT id,name,minecraft_version,loader,created_at,icon_symbol,icon_background,background_url,background_overlay FROM modpacks ORDER BY created_at DESC").fetch_all(&s.db).await?;
 Ok(Json(rows.into_iter().map(|p|SidebarPack{id:p.id,name:p.name,minecraft_version:p.minecraft_version,loader:p.loader}).collect()))
 }
 
 async fn index(State(s): State<AppState>) -> Result<Html<String>, AppError> {
     let packs = sqlx::query_as::<_, Modpack>(
-        "SELECT id, name, minecraft_version, loader, created_at FROM modpacks ORDER BY created_at DESC"
+        "SELECT id, name, minecraft_version, loader, created_at, icon_symbol, icon_background, background_url, background_overlay FROM modpacks ORDER BY created_at DESC"
     ).fetch_all(&s.db).await?;
     Ok(Html(IndexTemplate { packs }.render()?))
 }
 
 async fn library(State(s): State<AppState>) -> Result<Html<String>, AppError> {
     let packs = sqlx::query_as::<_, Modpack>(
-        "SELECT id, name, minecraft_version, loader, created_at FROM modpacks ORDER BY created_at DESC"
+        "SELECT id, name, minecraft_version, loader, created_at, icon_symbol, icon_background, background_url, background_overlay FROM modpacks ORDER BY created_at DESC"
     ).fetch_all(&s.db).await?;
     Ok(Html(LibraryTemplate { packs }.render()?))
 }
@@ -253,7 +259,7 @@ async fn create_pack(State(s): State<AppState>, Form(f): Form<NewPack>) -> Resul
 
 async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Html<String>, AppError> {
     let pack = sqlx::query_as::<_, Modpack>(
-        "SELECT id, name, minecraft_version, loader, created_at FROM modpacks WHERE id=$1"
+        "SELECT id, name, minecraft_version, loader, created_at, icon_symbol, icon_background, background_url, background_overlay FROM modpacks WHERE id=$1"
     ).bind(id).fetch_optional(&s.db).await?.ok_or(AppError::NotFound)?;
     let projects = sqlx::query_as::<_, PackProject>(
         "SELECT id, project_id, title, source, slug, icon_url FROM pack_projects WHERE modpack_id=$1 ORDER BY title"
@@ -284,6 +290,45 @@ async fn show_pack(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Ht
         Some(format!("{major}.{minor}.{}", patch + 1))
     }).unwrap_or_else(|| "1.0.0".to_string());
     Ok(Html(PackTemplate { pack, projects, releases, next_version }.render()?))
+}
+
+#[derive(Deserialize)]
+struct PackAppearance {
+    icon_symbol: String,
+    icon_background: String,
+    background_url: String,
+    background_overlay: i32,
+}
+
+async fn update_pack_appearance(
+    State(s): State<AppState>,
+    Path(id): Path<Uuid>,
+    Form(f): Form<PackAppearance>,
+) -> Result<Redirect, AppError> {
+    const SYMBOLS: &[&str] = &["⬡", "✦", "⚒", "🌿", "🔥", "💎", "🌙", "⚙", "🧭", "🐉", "🌸", "🪄", "⛏", "🧪", "🌊", "☀"];
+    const COLORS: &[&str] = &["#7c3aed", "#2563eb", "#0891b2", "#059669", "#65a30d", "#ca8a04", "#ea580c", "#dc2626", "#db2777", "#64748b", "#1f2937", "#f8fafc"];
+    if !SYMBOLS.contains(&f.icon_symbol.as_str()) || !COLORS.contains(&f.icon_background.as_str()) {
+        return Err(AppError::BadRequest("Choose one of the available icon symbols and backgrounds.".into()));
+    }
+    let background = f.background_url.trim();
+    if background.len() > 2048 || (!background.is_empty() && (
+        !background.starts_with("https://")
+        || !background.chars().all(|c| c.is_ascii_alphanumeric() || ":/?#[]@!async fn add_project(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): Form<AddProject>) -> Result<Redirect, AppError> {'*+,;=%._~-".contains(c))
+    )) {
+        return Err(AppError::BadRequest("Background must be a valid HTTPS image URL.".into()));
+    }
+    let overlay = f.background_overlay.clamp(0, 90);
+    let result = sqlx::query(
+        "UPDATE modpacks SET icon_symbol=$2, icon_background=$3, background_url=$4, background_overlay=$5 WHERE id=$1"
+    )
+        .bind(id)
+        .bind(f.icon_symbol)
+        .bind(f.icon_background)
+        .bind(if background.is_empty() { None::<String> } else { Some(background.to_string()) })
+        .bind(overlay)
+        .execute(&s.db).await?;
+    if result.rows_affected() == 0 { return Err(AppError::NotFound); }
+    Ok(Redirect::to(&format!("/packs/{id}")))
 }
 
 async fn add_project(State(s): State<AppState>, Path(id): Path<Uuid>, Form(f): Form<AddProject>) -> Result<Redirect, AppError> {
