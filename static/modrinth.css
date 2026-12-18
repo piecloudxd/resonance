@@ -689,75 +689,56 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   body.discover-page #mod-results>.project-row{width:100%!important;max-width:none!important;min-width:0!important}
 }
 
-
-/* Normalize project/mod page sidebars across desktop and tablet widths. */
-@media(min-width:801px){
-  .pj-layout{grid-template-columns:minmax(0,1fr) 16rem!important;column-gap:1rem!important}
-  .pj-side{width:16rem!important;min-width:16rem!important;max-width:16rem!important;box-sizing:border-box!important}
-  .pj-side>.pj-card{width:100%!important;box-sizing:border-box!important}
-}
-
-
-/* One fixed rail sizing token for every project/mod detail sidebar. */
-:root{--detail-sidebar-width:16rem}
-@media(min-width:801px){
- body.resonance-app .pj-layout{grid-template-columns:minmax(0,1fr) var(--detail-sidebar-width)!important;column-gap:1rem!important;align-items:start!important}
- body.resonance-app .pj-side{display:flex!important;flex-direction:column!important;gap:.5rem!important;width:var(--detail-sidebar-width)!important;min-width:var(--detail-sidebar-width)!important;max-width:var(--detail-sidebar-width)!important;flex:0 0 var(--detail-sidebar-width)!important;justify-self:stretch!important;align-self:start!important;box-sizing:border-box!important}
- body.resonance-app .pj-side>.pj-card{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important}
-}
-@media(max-width:800px){body.resonance-app .pj-layout{grid-template-columns:minmax(0,1fr)!important}body.resonance-app .pj-side{width:100%!important;min-width:0!important;max-width:none!important;flex:initial!important}}
-
-
-/* Single source of truth for the right rail on Discover and project/mod detail pages. */
+/* Shared detail-page rail: one breakpoint and one sizing rule for every project type. */
 :root{--resonance-right-rail:16rem}
 @media(min-width:801px){
-  body.resonance-app .discover-page .discovery-grid{
-    grid-template-columns:12rem minmax(0,1fr) var(--resonance-right-rail)!important;
-    grid-template-areas:"filters results right"!important;
+  body.resonance-app .pj-layout{
+    grid-template-columns:minmax(0,1fr) var(--resonance-right-rail)!important;
     column-gap:1rem!important;
+    align-items:start!important;
   }
-  body.resonance-app .discover-page .discover-right-sidebar,
   body.resonance-app .pj-layout .pj-side{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:.5rem!important;
+    position:sticky!important;
+    top:84px!important;
     width:var(--resonance-right-rail)!important;
     min-width:var(--resonance-right-rail)!important;
     max-width:var(--resonance-right-rail)!important;
+    max-height:calc(100vh - 100px)!important;
+    overflow:auto!important;
+    align-self:start!important;
     box-sizing:border-box!important;
   }
-  body.resonance-app .discover-page .discover-right-sidebar>* ,
   body.resonance-app .pj-layout .pj-side>.pj-card{
     width:100%!important;
     min-width:0!important;
     max-width:100%!important;
+    margin:0!important;
+    padding:.65rem!important;
     box-sizing:border-box!important;
+    background:rgba(29,31,35,.55)!important;
+    border:1px solid rgba(199,138,255,.16)!important;
+    border-radius:2px!important;
+    backdrop-filter:blur(9px)!important;
+    box-shadow:none!important;
   }
-  body.resonance-app .pj-layout{grid-template-columns:minmax(0,1fr) var(--resonance-right-rail)!important;column-gap:1rem!important}
+  body.resonance-app .pj-layout .pj-side>.pj-card h2,
+  body.resonance-app .pj-layout .pj-side>.pj-card h3{
+    margin:0 0 .45rem!important;
+    font-size:13px!important;
+    font-weight:600!important;
+  }
 }
 @media(max-width:800px){
   body.resonance-app .pj-layout{grid-template-columns:minmax(0,1fr)!important}
-  body.resonance-app .pj-layout .pj-side{width:100%!important;min-width:0!important;max-width:none!important}
-}
-
-
-/* Match project/mod detail rail panels to the Discover right-rail panels. */
-@media(min-width:801px){
- body.resonance-app .pj-side{
-  top:84px!important;
-  max-height:calc(100vh - 100px)!important;
-  overflow:auto!important;
- }
- body.resonance-app .pj-side>.pj-card{
-  padding:.65rem!important;
-  background:rgba(29,31,35,.55)!important;
-  border:1px solid rgba(199,138,255,.16)!important;
-  border-left:1px solid rgba(199,138,255,.16)!important;
-  backdrop-filter:blur(9px)!important;
-  box-shadow:none!important;
-  border-radius:2px!important;
- }
- body.resonance-app .pj-side>.pj-card h2,
- body.resonance-app .pj-side>.pj-card h3{
-  margin:0 0 .45rem!important;
-  font-size:13px!important;
-  font-weight:600!important;
- }
+  body.resonance-app .pj-layout .pj-side{
+    position:static!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
 }
