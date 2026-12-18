@@ -744,38 +744,38 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 }
 
 
-/* Project pages use the same full-width shell as Discover, with room reserved
-   for the fixed global rail. The project info rail stays inside .pj-layout. */
+/* Keep the project content in a measured lane to the left of the fixed global rail.
+   The project-specific .pj-side remains a second column inside that lane. */
 @media(min-width:1201px){
   body.project-detail-page .app-shell{
+    box-sizing:border-box!important;
+    width:calc(100% - var(--resonance-right-rail) - 2.5rem)!important;
+    max-width:none!important;
+    margin:0 0 0 1.25rem!important;
+    padding:0!important;
+  }
+  body.project-detail-page .container{
     box-sizing:border-box!important;
     width:100%!important;
     max-width:none!important;
     margin:0!important;
-    padding-left:1.25rem!important;
-    padding-right:calc(var(--resonance-right-rail) + 2rem)!important;
-  }
-  body.project-detail-page .container{
-    width:100%!important;
-    max-width:none!important;
     padding:0!important;
-    margin:0!important;
   }
 }
 @media(min-width:801px) and (max-width:1200px){
   body.project-detail-page{--resonance-right-rail:13rem}
   body.project-detail-page .app-shell{
     box-sizing:border-box!important;
-    width:100%!important;
+    width:calc(100% - var(--resonance-right-rail) - 2.5rem)!important;
     max-width:none!important;
-    margin:0!important;
-    padding-left:1.25rem!important;
-    padding-right:calc(var(--resonance-right-rail) + 2rem)!important;
+    margin:0 0 0 1.25rem!important;
+    padding:0!important;
   }
   body.project-detail-page .container{
+    box-sizing:border-box!important;
     width:100%!important;
     max-width:none!important;
-    padding:0!important;
     margin:0!important;
+    padding:0!important;
   }
 }
