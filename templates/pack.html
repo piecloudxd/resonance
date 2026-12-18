@@ -2,14 +2,50 @@
 {% block title %}{{ pack.name }} — Resonance{% endblock %}
 {% block content %}
 <nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/library">Library</a><span>›</span><span>{{ pack.name }}</span></nav>
-<header class="pj-card pk-header">
-  <div class="pj-icon pk-icon"><svg class="icon"><use href="#i-boxes"/></svg></div>
+<header class="pj-card pk-header pk-hero" {% if let Some(background) = pack.background_url %}style="background-image:linear-gradient(rgba(10,10,14,{{ pack.background_overlay }}%),rgba(10,10,14,{{ pack.background_overlay }}%)),url('{{ background }}')"{% endif %}>
+  <div class="pj-icon pk-icon pk-custom-icon" style="--pack-icon-bg:{{ pack.icon_background }}">{{ pack.icon_symbol }}</div>
   <div class="pj-heading">
     <h1>{{ pack.name }}</h1>
     <div class="pj-chips"><span class="pj-chip">Minecraft {{ pack.minecraft_version }}</span><span class="pj-chip pj-platform" style="--c: var(--color-platform-{{ pack.loader }}, var(--color-gray))"><i></i>{{ pack.loader }}</span></div>
     <div class="pj-stats"><span><svg class="icon"><use href="#i-package"/></svg> <strong>{{ projects.len() }}</strong> projects</span><span><svg class="icon"><use href="#i-tag"/></svg> <strong>{{ releases.len() }}</strong> releases</span></div>
   </div>
 </header>
+
+<section class="pj-card pk-section pk-appearance">
+  <div class="pj-card-head"><div><h2>Instance appearance</h2><p class="mr-muted">Make this modpack easy to recognize in your Library.</p></div></div>
+  <form action="/packs/{{ pack.id }}/appearance" method="post" class="pk-appearance-form" id="pack-appearance-form">
+    <div class="pk-appearance-preview" id="appearance-preview" style="--pack-icon-bg:{{ pack.icon_background }};--pack-overlay:{{ pack.background_overlay }}%">
+      {% if let Some(background) = pack.background_url %}<img class="pk-preview-background" src="{{ background }}" alt="" />{% endif %}
+      <div class="pk-preview-shade"></div>
+      <div class="pk-preview-icon" id="appearance-icon">{{ pack.icon_symbol }}</div>
+      <strong>{{ pack.name }}</strong>
+      <small>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</small>
+    </div>
+    <div class="pk-appearance-controls">
+      <fieldset class="pk-choice-group"><legend>Icon symbol</legend>
+        <div class="pk-symbol-options">
+        {% for symbol in ["⬡", "✦", "⚒", "🌿", "🔥", "💎", "🌙", "⚙", "🧭", "🐉", "🌸", "🪄", "⛏", "🧪", "🌊", "☀"] %}
+          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="{{ symbol }}" {% if pack.icon_symbol == *symbol %}checked{% endif %}><span>{{ symbol }}</span></label>
+        {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="pk-choice-group"><legend>Icon background</legend>
+        <div class="pk-color-options">
+        {% for color in ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#65a30d", "#ca8a04", "#ea580c", "#dc2626", "#db2777", "#64748b", "#1f2937", "#f8fafc"] %}
+          <label class="pk-color-choice" style="--swatch:{{ color }}"><input type="radio" name="icon_background" value="{{ color }}" {% if pack.icon_background == *color %}checked{% endif %}><span aria-label="{{ color }}"></span></label>
+        {% endfor %}
+        </div>
+      </fieldset>
+      <label class="pk-background-url">Library background image URL
+        <input type="url" name="background_url" id="appearance-background-url" value="{% if let Some(background) = pack.background_url %}{{ background }}{% endif %}" placeholder="https://example.com/your-background.jpg">
+      </label>
+      <label class="pk-overlay-control">Background overlay <output id="overlay-value">{{ pack.background_overlay }}%</output>
+        <input type="range" name="background_overlay" id="appearance-overlay" min="0" max="90" step="5" value="{{ pack.background_overlay }}">
+      </label>
+      <button class="pj-btn primary" type="submit">Save appearance</button>
+    </div>
+  </form>
+</section>
 
 <section class="pj-card pk-section">
   <div class="pj-card-head"><div><h2>Add content</h2><p class="mr-muted">Search Modrinth and add projects to this pack.</p></div></div>
@@ -79,6 +115,27 @@
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const ico = n => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'icon'); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
+  const appearanceForm = document.getElementById('pack-appearance-form');
+  const preview = document.getElementById('appearance-preview');
+  const previewIcon = document.getElementById('appearance-icon');
+  const overlay = document.getElementById('appearance-overlay');
+  const overlayValue = document.getElementById('overlay-value');
+  const backgroundInput = document.getElementById('appearance-background-url');
+  const updatePreview = () => {
+    const color = appearanceForm.querySelector('input[name="icon_background"]:checked')?.value || '#7c3aed';
+    const symbol = appearanceForm.querySelector('input[name="icon_symbol"]:checked')?.value || '⬡';
+    preview.style.setProperty('--pack-icon-bg', color);
+    previewIcon.textContent = symbol;
+    preview.style.setProperty('--pack-overlay', overlay.value + '%');
+    overlayValue.value = overlay.value + '%';
+    let image = preview.querySelector('.pk-preview-background');
+    if (backgroundInput.value.trim()) {
+      if (!image) { image = document.createElement('img'); image.className = 'pk-preview-background'; image.alt = ''; preview.prepend(image); }
+      image.src = backgroundInput.value.trim();
+    } else if (image) image.remove();
+  };
+  appearanceForm.addEventListener('change', updatePreview);
+  appearanceForm.addEventListener('input', updatePreview);
   const form = document.getElementById('pack-search-form');
   const input = document.getElementById('pack-search');
   const results = document.getElementById('pack-search-results');
