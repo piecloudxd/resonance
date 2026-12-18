@@ -667,3 +667,22 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   width:100%!important;
   max-width:none!important;
 }
+
+
+/* Make Discover tiles genuinely wider by removing the extra right-hand column from the results row. */
+@media(min-width:801px){
+  body.discover-page .discovery-grid{
+    display:grid!important;
+    grid-template-columns:12rem minmax(0,1fr)!important;
+    grid-template-areas:"filters results" "filters right"!important;
+    column-gap:1rem!important;
+    row-gap:1rem!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+  body.discover-page .filter-sidebar{grid-area:filters!important;width:100%!important;min-width:0!important}
+  body.discover-page .results-column{grid-area:results!important;width:100%!important;min-width:0!important;max-width:none!important}
+  body.discover-page .discover-right-sidebar{grid-area:right!important;position:static!important;width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start!important}
+  body.discover-page #mod-results,
+  body.discover-page #mod-results>.project-row{width:100%!important;max-width:none!important;min-width:0!important}
+}
