@@ -7,6 +7,18 @@
   <h4>Minecraft</h4><div class="pj-chips">{% for g in v.gv_all %}<span class="pj-chip">{{ g }}</span>{% endfor %}</div>
   <h4>Platforms</h4><div class="pj-chips">{% for l in v.loaders %}<span class="pj-chip pj-platform" style="--c: {{ l.color }}"><i></i>{{ l.name }}</span>{% endfor %}</div>
 </section>
+<section class="pj-card"><div class="pj-card-head"><h2>Included mods</h2><span class="mr-muted">{{ v.included_mods.len() }} dependencies</span></div>
+  {% if !v.included_mods.is_empty() %}
+  <div class="pk-list">
+    {% for project in v.included_mods %}
+    <a class="pk-row" href="/project/{{ project.slug }}">
+      <div class="pk-row-icon">{% if let Some(icon) = project.icon_url %}<img src="{{ icon }}" alt="" width="44" height="44" loading="lazy">{% else %}<svg class="icon"><use href="#i-package"/></svg>{% endif %}</div>
+      <div class="pk-row-body"><strong>{{ project.title }}</strong><small>{{ project.dependency_type }}</small></div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<p class="mr-muted">Modrinth did not list any project dependencies for this version.</p>{% endif %}
+</section>
 <section class="pj-card"><div class="pj-card-head"><h2>Changelog</h2></div><div class="markdown-body">{{ v.changelog_html|safe }}</div></section>
 <section class="pj-card"><div class="pj-card-head"><h2>Files</h2></div>
   <ul class="pj-files">{% for f in v.files %}<li><div><strong>{{ f.filename }}</strong>{% if f.primary %} <span class="pj-badge release">primary</span>{% endif %}<small>{{ f.size }}</small></div><a class="pj-btn primary" href="{{ f.url }}" rel="noopener noreferrer"><svg class="icon"><use href="#i-download"/></svg> Download</a></li>{% else %}<li class="mr-muted">No downloadable files.</li>{% endfor %}</ul>
