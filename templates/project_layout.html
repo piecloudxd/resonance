@@ -3,6 +3,7 @@
 {% block title %}{{ p.title }} — Resonance{% endblock %}
 {% block content %}
 <nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/">Discover</a><span>›</span><span>{{ p.type_plural }}</span><span>›</span><span>{{ p.title }}</span></nav>
+<div class="pj-top-layout">
 <header class="pj-card pj-header">
   <div class="pj-icon">{% if let Some(icon) = p.icon_url %}<img src="{{ icon }}" alt="" width="96" height="96">{% else %}<svg class="icon"><use href="#i-package"/></svg>{% endif %}</div>
   <div class="pj-heading">
@@ -16,13 +17,6 @@
     {% if !p.categories.is_empty() %}<div class="pj-tags">{% for c in p.categories %}<span class="pj-tag">{{ c }}</span>{% endfor %}</div>{% endif %}
   </div>
 </header>
-<nav class="pj-tabs" aria-label="Project sections">
-  <a class="{% if tab == "description" %}active{% endif %}" href="/project/{{ p.slug }}">Description</a>
-  {% if !p.gallery.is_empty() %}<a class="{% if tab == "gallery" %}active{% endif %}" href="/project/{{ p.slug }}/gallery">Gallery <span class="pj-count">{{ p.gallery.len() }}</span></a>{% endif %}
-  <a class="{% if tab == "versions" %}active{% endif %}" href="/project/{{ p.slug }}/versions">Versions</a>
-</nav>
-<div class="pj-layout">
-  <div class="pj-main">{% block tab %}{% endblock %}</div>
   <aside class="pj-side">
     <section class="pj-card pj-add">
       <h3>Add to modpack</h3>
@@ -58,5 +52,14 @@
       </ul>
     </section>
   </aside>
+</div>
+<nav class="pj-tabs" aria-label="Project sections">
+  <a class="{% if tab == "description" %}active{% endif %}" href="/project/{{ p.slug }}">Description</a>
+  {% if !p.gallery.is_empty() %}<a class="{% if tab == "gallery" %}active{% endif %}" href="/project/{{ p.slug }}/gallery">Gallery <span class="pj-count">{{ p.gallery.len() }}</span></a>{% endif %}
+  <a class="{% if tab == "versions" %}active{% endif %}" href="/project/{{ p.slug }}/versions">Versions</a>
+</nav>
+<div class="pj-layout">
+  <div class="pj-main">{% block tab %}{% endblock %}</div>
+
 </div>
 {% endblock %}
