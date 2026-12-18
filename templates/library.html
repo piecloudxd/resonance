@@ -3,7 +3,7 @@
 {% block body_class %}library-page{% endblock %}
 {% block content %}
 <nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/">Discover</a><span>›</span><span>Library</span></nav>
-<header class="pj-card pk-header">
+<header class="pj-card pk-header library-heading">
   <div class="pj-icon pk-icon"><svg class="icon"><use href="#i-library"/></svg></div>
   <div class="pj-heading">
     <p class="section-kicker">YOUR LIBRARY</p>
@@ -13,23 +13,26 @@
   </div>
   <a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a>
 </header>
-<section class="pj-card pk-section library-workspaces">
+<section class="library-pack-section">
   <div class="pj-card-head">
-    <div><h2>Modpacks</h2><p class="mr-muted">Open a workspace to manage its mods and releases.</p></div>
+    <div><h2>Modpacks</h2><p class="mr-muted">Open a tile to manage its mods, releases, and appearance.</p></div>
     <span class="pj-count">{{ packs.len() }}</span>
   </div>
-  <div class="pk-list">
+  <div class="library-pack-grid">
   {% for pack in packs %}
-    <a class="pk-row pk-library-row" href="/packs/{{ pack.id }}">
-      <div class="pk-row-icon"><svg class="icon"><use href="#i-boxes"/></svg></div>
-      <div class="pk-row-body">
-        <strong>{{ pack.name }}</strong>
-        <small>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</small>
+    <a class="library-pack-tile" href="/packs/{{ pack.id }}" style="--pack-icon-bg:{{ pack.icon_background }};--pack-overlay:{{ pack.background_overlay }}%">
+      <div class="library-pack-cover">
+        {% if let Some(background) = pack.background_url %}<img class="library-pack-background" src="{{ background }}" alt="" loading="lazy">{% endif %}
+        <div class="library-pack-shade"></div>
+        <div class="library-pack-icon">{{ pack.icon_symbol }}</div>
       </div>
-      <span class="pk-library-open">Open workspace <span aria-hidden="true">›</span></span>
+      <div class="library-pack-info">
+        <strong>{{ pack.name }}</strong>
+        <span>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</span>
+      </div>
     </a>
   {% else %}
-    <div class="pk-empty"><svg class="icon"><use href="#i-library"/></svg><strong>Your library is empty</strong><p>Create your first modpack to start building your setup.</p><a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
+    <div class="pk-empty library-empty"><svg class="icon"><use href="#i-library"/></svg><strong>Your library is empty</strong><p>Create your first modpack to start building your setup.</p><a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
   {% endfor %}
   </div>
 </section>
