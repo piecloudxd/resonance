@@ -2,8 +2,8 @@
 {% block title %}{{ pack.name }} — Resonance{% endblock %}
 {% block content %}
 <nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/library">Library</a><span>›</span><span>{{ pack.name }}</span></nav>
-<header class="pj-card pk-header pk-hero" {% if let Some(background) = pack.background_url %}style="background-image:linear-gradient(rgba(10,10,14,{{ pack.background_overlay }}%),rgba(10,10,14,{{ pack.background_overlay }}%)),url('{{ background }}')"{% endif %}>
-  <div class="pj-icon pk-icon pk-custom-icon" style="--pack-icon-bg:{{ pack.icon_background }}">{{ pack.icon_symbol }}</div>
+<header class="pj-card pk-header pk-hero">
+  <div class="pj-icon pk-icon pk-icon-art" data-background="{{ pack.icon_background }}"><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/{{ pack.icon_symbol }}.png" alt="" width="80" height="80"></div>
   <div class="pj-heading">
     <h1>{{ pack.name }}</h1>
     <div class="pj-chips"><span class="pj-chip">Minecraft {{ pack.minecraft_version }}</span><span class="pj-chip pj-platform" style="--c: var(--color-platform-{{ pack.loader }}, var(--color-gray))"><i></i>{{ pack.loader }}</span></div>
@@ -12,63 +12,84 @@
 </header>
 
 <section class="pj-card pk-section pk-appearance">
-  <div class="pj-card-head"><div><h2>Instance appearance</h2><p class="mr-muted">Make this modpack easy to recognize in your Library.</p></div></div>
+  <div class="pj-card-head"><div><h2>Instance icon</h2><p class="mr-muted">Combine Modrinth’s illustrated symbols with one of its gradient backgrounds.</p></div></div>
   <form action="/packs/{{ pack.id }}/appearance" method="post" class="pk-appearance-form" id="pack-appearance-form">
-    <div class="pk-appearance-preview" id="appearance-preview" style="--pack-icon-bg:{{ pack.icon_background }};--pack-overlay:{{ pack.background_overlay }}%">
-      {% if let Some(background) = pack.background_url %}<img class="pk-preview-background" src="{{ background }}" alt="" />{% endif %}
-      <div class="pk-preview-shade"></div>
-      <div class="pk-preview-icon" id="appearance-icon">{{ pack.icon_symbol }}</div>
-      <strong>{{ pack.name }}</strong>
-      <small>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</small>
-    </div>
+    <aside class="pk-icon-editor-preview">
+      <div class="pk-icon-art pk-icon-editor-large" id="appearance-preview" data-background="{{ pack.icon_background }}">
+        <img id="appearance-icon-image" src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/{{ pack.icon_symbol }}.png" alt="" width="132" height="132">
+      </div>
+      <button type="button" class="pj-btn" id="randomize-appearance">Randomize</button>
+      <p class="mr-muted pk-icon-credit">Artwork from <a href="https://github.com/modrinth/code/tree/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons" target="_blank" rel="noopener noreferrer">Modrinth App</a> (GPL-3.0).</p>
+    </aside>
     <div class="pk-appearance-controls">
-      <fieldset class="pk-choice-group"><legend>Icon symbol</legend>
-        <div class="pk-symbol-options">
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⬡" {% if pack.icon_symbol == "⬡" %}checked{% endif %}><span>⬡</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="✦" {% if pack.icon_symbol == "✦" %}checked{% endif %}><span>✦</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⚒" {% if pack.icon_symbol == "⚒" %}checked{% endif %}><span>⚒</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌿" {% if pack.icon_symbol == "🌿" %}checked{% endif %}><span>🌿</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🔥" {% if pack.icon_symbol == "🔥" %}checked{% endif %}><span>🔥</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="💎" {% if pack.icon_symbol == "💎" %}checked{% endif %}><span>💎</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌙" {% if pack.icon_symbol == "🌙" %}checked{% endif %}><span>🌙</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⚙" {% if pack.icon_symbol == "⚙" %}checked{% endif %}><span>⚙</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🧭" {% if pack.icon_symbol == "🧭" %}checked{% endif %}><span>🧭</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🐉" {% if pack.icon_symbol == "🐉" %}checked{% endif %}><span>🐉</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌸" {% if pack.icon_symbol == "🌸" %}checked{% endif %}><span>🌸</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🪄" {% if pack.icon_symbol == "🪄" %}checked{% endif %}><span>🪄</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="⛏" {% if pack.icon_symbol == "⛏" %}checked{% endif %}><span>⛏</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🧪" {% if pack.icon_symbol == "🧪" %}checked{% endif %}><span>🧪</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="🌊" {% if pack.icon_symbol == "🌊" %}checked{% endif %}><span>🌊</span></label>
-          <label class="pk-symbol-choice"><input type="radio" name="icon_symbol" value="☀" {% if pack.icon_symbol == "☀" %}checked{% endif %}><span>☀</span></label>
+      <fieldset class="pk-choice-group"><legend>Background</legend>
+        <div class="pk-background-options">
+          <label class="pk-background-choice" title="Rose"><input type="radio" name="icon_background" value="rose" {% if pack.icon_background == "rose" %}checked{% endif %}><span class="pk-icon-art" data-background="rose"><i></i></span></label>
+          <label class="pk-background-choice" title="Orange"><input type="radio" name="icon_background" value="orange" {% if pack.icon_background == "orange" %}checked{% endif %}><span class="pk-icon-art" data-background="orange"><i></i></span></label>
+          <label class="pk-background-choice" title="Yellow"><input type="radio" name="icon_background" value="yellow" {% if pack.icon_background == "yellow" %}checked{% endif %}><span class="pk-icon-art" data-background="yellow"><i></i></span></label>
+          <label class="pk-background-choice" title="Lime"><input type="radio" name="icon_background" value="lime" {% if pack.icon_background == "lime" %}checked{% endif %}><span class="pk-icon-art" data-background="lime"><i></i></span></label>
+          <label class="pk-background-choice" title="Green"><input type="radio" name="icon_background" value="green" {% if pack.icon_background == "green" %}checked{% endif %}><span class="pk-icon-art" data-background="green"><i></i></span></label>
+          <label class="pk-background-choice" title="Purple"><input type="radio" name="icon_background" value="purple" {% if pack.icon_background == "purple" %}checked{% endif %}><span class="pk-icon-art" data-background="purple"><i></i></span></label>
+          <label class="pk-background-choice" title="Blue"><input type="radio" name="icon_background" value="blue" {% if pack.icon_background == "blue" %}checked{% endif %}><span class="pk-icon-art" data-background="blue"><i></i></span></label>
+          <label class="pk-background-choice" title="Lavender"><input type="radio" name="icon_background" value="lavender" {% if pack.icon_background == "lavender" %}checked{% endif %}><span class="pk-icon-art" data-background="lavender"><i></i></span></label>
+          <label class="pk-background-choice" title="Pink"><input type="radio" name="icon_background" value="pink" {% if pack.icon_background == "pink" %}checked{% endif %}><span class="pk-icon-art" data-background="pink"><i></i></span></label>
+          <label class="pk-background-choice" title="Light gray"><input type="radio" name="icon_background" value="light_gray" {% if pack.icon_background == "light_gray" %}checked{% endif %}><span class="pk-icon-art" data-background="light_gray"><i></i></span></label>
+          <label class="pk-background-choice" title="Gray"><input type="radio" name="icon_background" value="gray" {% if pack.icon_background == "gray" %}checked{% endif %}><span class="pk-icon-art" data-background="gray"><i></i></span></label>
+          <label class="pk-background-choice" title="Dark gray"><input type="radio" name="icon_background" value="dark_gray" {% if pack.icon_background == "dark_gray" %}checked{% endif %}><span class="pk-icon-art" data-background="dark_gray"><i></i></span></label>
         </div>
       </fieldset>
-      <fieldset class="pk-choice-group"><legend>Icon background</legend>
-        <div class="pk-color-options">
-          <label class="pk-color-choice" style="--swatch:#7c3aed"><input type="radio" name="icon_background" value="#7c3aed" {% if pack.icon_background == "#7c3aed" %}checked{% endif %}><span aria-label="#7c3aed"></span></label>
-          <label class="pk-color-choice" style="--swatch:#2563eb"><input type="radio" name="icon_background" value="#2563eb" {% if pack.icon_background == "#2563eb" %}checked{% endif %}><span aria-label="#2563eb"></span></label>
-          <label class="pk-color-choice" style="--swatch:#0891b2"><input type="radio" name="icon_background" value="#0891b2" {% if pack.icon_background == "#0891b2" %}checked{% endif %}><span aria-label="#0891b2"></span></label>
-          <label class="pk-color-choice" style="--swatch:#059669"><input type="radio" name="icon_background" value="#059669" {% if pack.icon_background == "#059669" %}checked{% endif %}><span aria-label="#059669"></span></label>
-          <label class="pk-color-choice" style="--swatch:#65a30d"><input type="radio" name="icon_background" value="#65a30d" {% if pack.icon_background == "#65a30d" %}checked{% endif %}><span aria-label="#65a30d"></span></label>
-          <label class="pk-color-choice" style="--swatch:#ca8a04"><input type="radio" name="icon_background" value="#ca8a04" {% if pack.icon_background == "#ca8a04" %}checked{% endif %}><span aria-label="#ca8a04"></span></label>
-          <label class="pk-color-choice" style="--swatch:#ea580c"><input type="radio" name="icon_background" value="#ea580c" {% if pack.icon_background == "#ea580c" %}checked{% endif %}><span aria-label="#ea580c"></span></label>
-          <label class="pk-color-choice" style="--swatch:#dc2626"><input type="radio" name="icon_background" value="#dc2626" {% if pack.icon_background == "#dc2626" %}checked{% endif %}><span aria-label="#dc2626"></span></label>
-          <label class="pk-color-choice" style="--swatch:#db2777"><input type="radio" name="icon_background" value="#db2777" {% if pack.icon_background == "#db2777" %}checked{% endif %}><span aria-label="#db2777"></span></label>
-          <label class="pk-color-choice" style="--swatch:#64748b"><input type="radio" name="icon_background" value="#64748b" {% if pack.icon_background == "#64748b" %}checked{% endif %}><span aria-label="#64748b"></span></label>
-          <label class="pk-color-choice" style="--swatch:#1f2937"><input type="radio" name="icon_background" value="#1f2937" {% if pack.icon_background == "#1f2937" %}checked{% endif %}><span aria-label="#1f2937"></span></label>
-          <label class="pk-color-choice" style="--swatch:#f8fafc"><input type="radio" name="icon_background" value="#f8fafc" {% if pack.icon_background == "#f8fafc" %}checked{% endif %}><span aria-label="#f8fafc"></span></label>
-        </div>
+      <fieldset class="pk-choice-group"><legend>Symbol</legend>
+        <div class="pk-symbol-category"><span>Loaders</span><div class="pk-symbol-options">          <label class="pk-symbol-choice" title="Fabric"><input type="radio" name="icon_symbol" value="fabric" {% if pack.icon_symbol == "fabric" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/fabric.png" alt="Fabric" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Forge"><input type="radio" name="icon_symbol" value="forge" {% if pack.icon_symbol == "forge" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/forge.png" alt="Forge" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="NeoForge"><input type="radio" name="icon_symbol" value="neoforge" {% if pack.icon_symbol == "neoforge" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/neoforge.png" alt="NeoForge" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Quilt"><input type="radio" name="icon_symbol" value="quilt" {% if pack.icon_symbol == "quilt" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/quilt.png" alt="Quilt" loading="lazy"></span></label></div></div>
+        <div class="pk-symbol-category"><span>Modded</span><div class="pk-symbol-options">          <label class="pk-symbol-choice" title="Poké Ball"><input type="radio" name="icon_symbol" value="poke-ball" {% if pack.icon_symbol == "poke-ball" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/poke-ball.png" alt="Poké Ball" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Orb of Origins"><input type="radio" name="icon_symbol" value="orb" {% if pack.icon_symbol == "orb" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/orb.png" alt="Orb of Origins" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Cooking Pot"><input type="radio" name="icon_symbol" value="cooking-pot" {% if pack.icon_symbol == "cooking-pot" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/cooking-pot.png" alt="Cooking Pot" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Skillet"><input type="radio" name="icon_symbol" value="skillet" {% if pack.icon_symbol == "skillet" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/skillet.png" alt="Skillet" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Globe"><input type="radio" name="icon_symbol" value="globe" {% if pack.icon_symbol == "globe" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/globe.png" alt="Globe" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Pancakes"><input type="radio" name="icon_symbol" value="pancakes" {% if pack.icon_symbol == "pancakes" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/pancakes.png" alt="Pancakes" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Backpack"><input type="radio" name="icon_symbol" value="backpack" {% if pack.icon_symbol == "backpack" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/backpack.png" alt="Backpack" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Couch"><input type="radio" name="icon_symbol" value="couch" {% if pack.icon_symbol == "couch" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/couch.png" alt="Couch" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Tiny Potato"><input type="radio" name="icon_symbol" value="tiny-potato" {% if pack.icon_symbol == "tiny-potato" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/tiny-potato.png" alt="Tiny Potato" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Blue Shark"><input type="radio" name="icon_symbol" value="blue-shark" {% if pack.icon_symbol == "blue-shark" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/blue-shark.png" alt="Blue Shark" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Brown Bear"><input type="radio" name="icon_symbol" value="brown-bear" {% if pack.icon_symbol == "brown-bear" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/brown-bear.png" alt="Brown Bear" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Moobloom"><input type="radio" name="icon_symbol" value="moobloom" {% if pack.icon_symbol == "moobloom" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/moobloom.png" alt="Moobloom" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Create Wrench"><input type="radio" name="icon_symbol" value="wrench" {% if pack.icon_symbol == "wrench" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/wrench.png" alt="Create Wrench" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Cogwheel"><input type="radio" name="icon_symbol" value="cogwheel" {% if pack.icon_symbol == "cogwheel" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/cogwheel.png" alt="Cogwheel" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Engine"><input type="radio" name="icon_symbol" value="engine" {% if pack.icon_symbol == "engine" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/engine.png" alt="Engine" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Tire"><input type="radio" name="icon_symbol" value="tire" {% if pack.icon_symbol == "tire" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/tire.png" alt="Tire" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Oxygen Distributor"><input type="radio" name="icon_symbol" value="oxygen-distributor" {% if pack.icon_symbol == "oxygen-distributor" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/oxygen-distributor.png" alt="Oxygen Distributor" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Space Helmet"><input type="radio" name="icon_symbol" value="space-helmet" {% if pack.icon_symbol == "space-helmet" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/space-helmet.png" alt="Space Helmet" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Gizmo"><input type="radio" name="icon_symbol" value="gizmo" {% if pack.icon_symbol == "gizmo" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/gizmo.png" alt="Gizmo" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Terminal"><input type="radio" name="icon_symbol" value="terminal" {% if pack.icon_symbol == "terminal" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/terminal.png" alt="Terminal" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Modrinth Wrench"><input type="radio" name="icon_symbol" value="wrench-rinth" {% if pack.icon_symbol == "wrench-rinth" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/wrench-rinth.png" alt="Modrinth Wrench" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Mr Pack"><input type="radio" name="icon_symbol" value="mr-pack" {% if pack.icon_symbol == "mr-pack" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/mr-pack.png" alt="Mr Pack" loading="lazy"></span></label></div></div>
+        <div class="pk-symbol-category"><span>Vanilla</span><div class="pk-symbol-options">          <label class="pk-symbol-choice" title="Grass Block"><input type="radio" name="icon_symbol" value="grass-block" {% if pack.icon_symbol == "grass-block" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/grass-block.png" alt="Grass Block" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Crafting Table"><input type="radio" name="icon_symbol" value="crafting-table" {% if pack.icon_symbol == "crafting-table" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/crafting-table.png" alt="Crafting Table" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Furnace"><input type="radio" name="icon_symbol" value="furnace" {% if pack.icon_symbol == "furnace" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/furnace.png" alt="Furnace" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Chest"><input type="radio" name="icon_symbol" value="chest" {% if pack.icon_symbol == "chest" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/chest.png" alt="Chest" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Bookshelf"><input type="radio" name="icon_symbol" value="bookshelf" {% if pack.icon_symbol == "bookshelf" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/bookshelf.png" alt="Bookshelf" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Redstone Block"><input type="radio" name="icon_symbol" value="redstone-block" {% if pack.icon_symbol == "redstone-block" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/redstone-block.png" alt="Redstone Block" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Sticky Piston"><input type="radio" name="icon_symbol" value="sticky-piston" {% if pack.icon_symbol == "sticky-piston" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/sticky-piston.png" alt="Sticky Piston" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Slime Block"><input type="radio" name="icon_symbol" value="slime-block" {% if pack.icon_symbol == "slime-block" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/slime-block.png" alt="Slime Block" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Cake"><input type="radio" name="icon_symbol" value="cake" {% if pack.icon_symbol == "cake" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/cake.png" alt="Cake" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Campfire"><input type="radio" name="icon_symbol" value="campfire" {% if pack.icon_symbol == "campfire" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/campfire.png" alt="Campfire" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Pickaxe"><input type="radio" name="icon_symbol" value="pickaxe" {% if pack.icon_symbol == "pickaxe" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/pickaxe.png" alt="Pickaxe" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Zombie"><input type="radio" name="icon_symbol" value="zombie" {% if pack.icon_symbol == "zombie" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/zombie.png" alt="Zombie" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Creeper"><input type="radio" name="icon_symbol" value="creeper" {% if pack.icon_symbol == "creeper" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/creeper.png" alt="Creeper" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Skeleton"><input type="radio" name="icon_symbol" value="skeleton" {% if pack.icon_symbol == "skeleton" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/skeleton.png" alt="Skeleton" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Ender Dragon"><input type="radio" name="icon_symbol" value="ender-dragon" {% if pack.icon_symbol == "ender-dragon" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/ender-dragon.png" alt="Ender Dragon" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Ender Chest"><input type="radio" name="icon_symbol" value="ender-chest" {% if pack.icon_symbol == "ender-chest" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/ender-chest.png" alt="Ender Chest" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Sculk Sensor"><input type="radio" name="icon_symbol" value="sculk-sensor" {% if pack.icon_symbol == "sculk-sensor" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/sculk-sensor.png" alt="Sculk Sensor" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Beacon"><input type="radio" name="icon_symbol" value="beacon" {% if pack.icon_symbol == "beacon" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/beacon.png" alt="Beacon" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Enchanting Table"><input type="radio" name="icon_symbol" value="enchanting-table" {% if pack.icon_symbol == "enchanting-table" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/enchanting-table.png" alt="Enchanting Table" loading="lazy"></span></label>
+          <label class="pk-symbol-choice" title="Lantern"><input type="radio" name="icon_symbol" value="lantern" {% if pack.icon_symbol == "lantern" %}checked{% endif %}><span><img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/lantern.png" alt="Lantern" loading="lazy"></span></label></div></div>
       </fieldset>
-      <label class="pk-background-url">Library background image URL
-        <input type="url" name="background_url" id="appearance-background-url" value="{% if let Some(background) = pack.background_url %}{{ background }}{% endif %}" placeholder="https://example.com/your-background.jpg">
-      </label>
-      <label class="pk-overlay-control">Background overlay <output id="overlay-value">{{ pack.background_overlay }}%</output>
-        <input type="range" name="background_overlay" id="appearance-overlay" min="0" max="90" step="5" value="{{ pack.background_overlay }}">
-      </label>
-      <button class="pj-btn primary" type="submit">Save appearance</button>
+      <button class="pj-btn primary" type="submit">Save icon</button>
     </div>
   </form>
 </section>
-
 <section class="pj-card pk-section">
   <div class="pj-card-head"><div><h2>Add content</h2><p class="mr-muted">Search Modrinth and add projects to this pack.</p></div></div>
   <form id="pack-search-form" class="pk-search" autocomplete="off">
@@ -139,25 +160,23 @@
   const ico = n => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'icon'); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
   const appearanceForm = document.getElementById('pack-appearance-form');
   const preview = document.getElementById('appearance-preview');
-  const previewIcon = document.getElementById('appearance-icon');
-  const overlay = document.getElementById('appearance-overlay');
-  const overlayValue = document.getElementById('overlay-value');
-  const backgroundInput = document.getElementById('appearance-background-url');
+  const previewIcon = document.getElementById('appearance-icon-image');
   const updatePreview = () => {
-    const color = appearanceForm.querySelector('input[name="icon_background"]:checked')?.value || '#7c3aed';
-    const symbol = appearanceForm.querySelector('input[name="icon_symbol"]:checked')?.value || '⬡';
-    preview.style.setProperty('--pack-icon-bg', color);
-    previewIcon.textContent = symbol;
-    preview.style.setProperty('--pack-overlay', overlay.value + '%');
-    overlayValue.value = overlay.value + '%';
-    let image = preview.querySelector('.pk-preview-background');
-    if (backgroundInput.value.trim()) {
-      if (!image) { image = document.createElement('img'); image.className = 'pk-preview-background'; image.alt = ''; preview.prepend(image); }
-      image.src = backgroundInput.value.trim();
-    } else if (image) image.remove();
+    const symbol = appearanceForm.querySelector('input[name="icon_symbol"]:checked')?.value || 'mr-pack';
+    const background = appearanceForm.querySelector('input[name="icon_background"]:checked')?.value || 'purple';
+    preview.dataset.background = background;
+    previewIcon.src = 'https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/' + symbol + '.png';
   };
   appearanceForm.addEventListener('change', updatePreview);
-  appearanceForm.addEventListener('input', updatePreview);
+  document.getElementById('randomize-appearance').addEventListener('click', () => {
+    const symbols = [...appearanceForm.querySelectorAll('.pk-symbol-category:not(:first-child) input[name="icon_symbol"]')];
+    const backgrounds = [...appearanceForm.querySelectorAll('input[name="icon_background"]')];
+    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+    const background = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+    symbol.checked = true;
+    background.checked = true;
+    updatePreview();
+  });
   const form = document.getElementById('pack-search-form');
   const input = document.getElementById('pack-search');
   const results = document.getElementById('pack-search-results');
