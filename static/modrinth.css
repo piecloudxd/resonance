@@ -875,3 +875,34 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
   }
   body.project-detail-page .pj-layout>.pj-side>.pj-card{display:block!important}
 }
+
+
+/* Discover and project pages use the same global sidebar from base.html.
+   Remove the old Discover-only copy and reserve the same right-rail lane. */
+.discover-page .discover-right-sidebar{display:none!important}
+@media(min-width:801px){
+  body.discover-page .resonance-global-sidebar{display:flex!important}
+  body.discover-page .app-shell{
+    box-sizing:border-box!important;
+    width:calc(100% - var(--resonance-right-rail) - 2.5rem)!important;
+    max-width:none!important;
+    margin:0 0 0 1.25rem!important;
+    padding:0!important;
+  }
+  body.discover-page .container{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 0 60px!important;
+  }
+  body.discover-page .discovery-grid{
+    grid-template-columns:15.5rem minmax(0,1fr)!important;
+    grid-template-areas:"filters results"!important;
+    gap:1rem!important;
+  }
+}
+@media(min-width:801px) and (max-width:1200px){
+  body.discover-page{--resonance-right-rail:13rem}
+  body.discover-page .discovery-grid{grid-template-columns:12rem minmax(0,1fr)!important;gap:.75rem!important}
+}
