@@ -744,14 +744,31 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
 }
 
 
-/* Project detail pages already have their own contextual right rail. */
-@media(min-width:801px){
-  body.project-detail-page .resonance-global-sidebar{
-    display:none!important;
-  }
+/* Keep the persistent global rail visible on project pages.
+   Reserve its own lane outside the project content instead of hiding it. */
+@media(min-width:1201px){
   body.project-detail-page .app-shell{
-    max-width:80rem!important;
+    box-sizing:border-box!important;
+    width:auto!important;
+    max-width:none!important;
+    margin-left:1rem!important;
+    margin-right:calc(var(--resonance-right-rail) + 2rem)!important;
+  }
+  body.project-detail-page .container{
     width:100%!important;
+    max-width:none!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+}
+@media(min-width:801px) and (max-width:1200px){
+  body.project-detail-page{--resonance-right-rail:12rem}
+  body.project-detail-page .app-shell{
+    box-sizing:border-box!important;
+    width:auto!important;
+    max-width:none!important;
+    margin-left:1rem!important;
+    margin-right:calc(13rem + 2rem)!important;
   }
   body.project-detail-page .container{
     width:100%!important;
