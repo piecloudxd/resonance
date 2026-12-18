@@ -18,17 +18,21 @@
     <div><h2>Modpacks</h2><p class="mr-muted">Open a tile to manage its mods, releases, and appearance.</p></div>
     <span class="pj-count">{{ packs.len() }}</span>
   </div>
-  <div class="pack-list">
+  <div class="project-results library-project-results">
   {% for pack in packs %}
-    <a class="pack-card pk-library-card" href="/packs/{{ pack.id }}">
-      <div class="pack-cover pk-icon-art" data-background="{{ pack.icon_background }}">
-        <img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/{{ pack.icon_symbol }}.png" alt="" width="104" height="104" loading="lazy">
+    <a class="project-row library-project-card" href="/packs/{{ pack.id }}">
+      <div class="project-icon pk-icon-art" data-background="{{ pack.icon_background }}">
+        <img src="https://raw.githubusercontent.com/modrinth/code/9ca84d0943961dca4e8fc75a0dba84824e8ce823/packages/assets/illustrations/instance-icons/{{ pack.icon_symbol }}.png" alt="" width="84" height="84" loading="lazy">
       </div>
-      <div class="pack-card-body">
-        <h3>{{ pack.name }}</h3>
-        <p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p>
-        <span>Open modpack</span>
+      <div class="project-main">
+        <div class="project-heading"><span class="project-name">{{ pack.name }}</span></div>
+        <p class="project-description">Minecraft modpack workspace</p>
+        <div class="project-chips">
+          <span class="chip version-chip">Minecraft {{ pack.minecraft_version }}</span>
+          <span class="chip loader-chip loader-{{ pack.loader }}">{{ pack.loader }}</span>
+        </div>
       </div>
+      <div class="project-meta"><span class="library-open-label">Open modpack <svg class="icon"><use href="#i-arrow-up-right"/></svg></span></div>
     </a>
   {% else %}
     <div class="pk-empty"><svg class="icon"><use href="#i-library"/></svg><strong>Your library is empty</strong><p>Create your first modpack to start building your setup.</p><a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
