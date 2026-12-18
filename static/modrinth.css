@@ -742,3 +742,21 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
     overflow:visible!important;
   }
 }
+
+
+/* Project detail pages already have their own contextual right rail. */
+@media(min-width:801px){
+  body.project-detail-page .resonance-global-sidebar{
+    display:none!important;
+  }
+  body.project-detail-page .app-shell{
+    max-width:80rem!important;
+    width:100%!important;
+  }
+  body.project-detail-page .container{
+    width:100%!important;
+    max-width:none!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+}
