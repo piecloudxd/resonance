@@ -587,3 +587,14 @@ body.mobile-rail-open .resonance-global-sidebar{transform:translateX(0)}
   box-shadow:inset 0 0 0 1px rgba(199,138,255,.08),0 0 14px rgba(172,81,251,.08)!important;
   padding:1rem!important;
 }
+
+
+/* Align the Install/Add controls to a consistent X position across Discover tiles. */
+@media(min-width:801px){
+ .discover-page .project-row{grid-template-columns:60px minmax(0,1fr) 132px!important}
+ .discover-page .project-meta{width:132px!important;min-width:132px!important;align-items:flex-start!important}
+ .discover-page .project-meta .tile-add-form{align-self:flex-start!important;margin:0!important}
+}
+@media(max-width:800px){
+ .discover-page .project-meta .tile-add-form{align-self:flex-end!important;margin-left:auto!important}
+}
