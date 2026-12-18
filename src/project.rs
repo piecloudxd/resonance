@@ -9,7 +9,7 @@ use axum::{
 use chrono::DateTime;
 use serde::Deserialize;
 use std::{
-    collections::HashSet,
+    collections::{HashMap, HashSet},
     time::{Duration, Instant},
 };
 use uuid::Uuid;
@@ -586,24 +586,39 @@ pub(crate) async fn version_page(
     let p = load_project(&s, &slug, false).await?;
     let key = version.replace('+', "%2B");
     let v: ApiVersion = get_json(&s, &format!("{}/project/{}/version/{key}", s.api, p.slug)).await?;
-    let dependency_ids: Vec<String> = v.dependencies.iter()
-        .filter_map(|d| d.project_id.clone())
-        .filter(|id| !id.is_empty())
-        .collect();
+    let mut dependency_types = HashMap::new();
+    let mut dependency_ids: Vec<String> = v.dependencies.iter().filter_map(|d| {
+        let id = d.project_id.clone()?;
+        if id.is_empty() { return None; }
+        dependency_types.insert(id.clone(), match d.dependency_type.as_str() {
+            "required" => "Required",
+            "optional" => "Optional",
+            "incompatible" => "Incompatible",
+            "embedded" => "Embedded",
+            _ => "Included",
+        }.to_string());
+        Some(id)
+    }).collect();
+    dependency_ids.sort();
+    dependency_ids.dedup();
     let mut view = version_view(v, true);
-    if !dependency_ids.is_empty() {
-        let ids = serde_json::to_string(&dependency_ids).map_err(|e| AppError::Upstream(e.to_string()))?;
+    // Modrinth's bulk project endpoint accepts batches; chunking keeps large packs reliable.
+    for batch in dependency_ids.chunks(100) {
+        let ids = serde_json::to_string(batch).map_err(|e| AppError::Upstream(e.to_string()))?;
         let projects: Vec<ApiProject> = s.http.get(format!("{}/projects", s.api))
             .query(&[("ids", ids.as_str())]).send().await?
             .error_for_status()?.json().await?;
-        view.included_mods = projects.into_iter().map(|project| IncludedMod {
-            title: project.title,
-            slug: project.slug,
-            icon_url: https_url(project.icon_url),
-            dependency_type: "Included".to_string(),
-        }).collect();
-        view.included_mods.sort_by(|a, b| a.title.to_lowercase().cmp(&b.title.to_lowercase()));
+        view.included_mods.extend(projects.into_iter().map(|project| {
+            let dependency_type = dependency_types.get(&project.id).cloned().unwrap_or_else(|| "Included".to_string());
+            IncludedMod {
+                title: project.title,
+                slug: project.slug,
+                icon_url: https_url(project.icon_url),
+                dependency_type,
+            }
+        }));
     }
+    view.included_mods.sort_by(|a, b| a.title.to_lowercase().cmp(&b.title.to_lowercase()));
     Ok(Html(VersionPage { p, packs: pack_options(&s).await?, tab: "versions", v: view }.render()?))
 }
 
