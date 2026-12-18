@@ -85,6 +85,13 @@ struct ApiUser {
     avatar_url: Option<String>,
 }
 #[derive(Deserialize)]
+struct ApiDependency {
+    project_id: Option<String>,
+    version_id: Option<String>,
+    #[serde(default)]
+    dependency_type: String,
+}
+#[derive(Deserialize)]
 struct ApiVersion {
     id: String,
     #[serde(default)]
@@ -104,6 +111,8 @@ struct ApiVersion {
     changelog: Option<String>,
     #[serde(default)]
     files: Vec<ApiFile>,
+    #[serde(default)]
+    dependencies: Vec<ApiDependency>,
 }
 #[derive(Deserialize)]
 struct ApiFile {
@@ -142,6 +151,12 @@ struct FileView {
     size: String,
     primary: bool,
 }
+struct IncludedMod {
+    title: String,
+    slug: String,
+    icon_url: Option<String>,
+    dependency_type: String,
+}
 struct VersionView {
     id: String,
     name: String,
@@ -155,6 +170,7 @@ struct VersionView {
     downloads: String,
     changelog_html: String,
     files: Vec<FileView>,
+    included_mods: Vec<IncludedMod>,
 }
 struct ProjectView {
     slug: String,
@@ -490,6 +506,7 @@ fn version_view(v: ApiVersion, with_changelog: bool) -> VersionView {
             String::new()
         },
         files,
+        included_mods: Vec::new(),
     }
 }
 
@@ -518,9 +535,9 @@ pub(crate) async fn versions_page(
 ) -> Result<Html<String>, AppError> {
     let p = load_project(&s, &slug, false).await?;
     let all: Vec<ApiVersion> = get_json(&s, &format!("{}/project/{}/version", s.api, p.slug)).await?;
-    let sel_gv = q.game_version.unwrap_or_default();
-    let sel_loader = q.loader.unwrap_or_default();
-    let sel_type = q.version_type.unwrap_or_default();
+    let requested_gv = q.game_version.unwrap_or_default();
+    let requested_loader = q.loader.unwrap_or_default();
+    let requested_type = q.version_type.unwrap_or_default();
 
     let mut seen = HashSet::new();
     let mut game_versions = Vec::new();
@@ -539,10 +556,15 @@ pub(crate) async fn versions_page(
     }
     loaders.sort();
 
+    // Only accept filter values that actually occur in this project's version metadata.
+    // This prevents stale or malformed query strings from silently producing misleading results.
+    let sel_gv = if game_versions.contains(&requested_gv) { requested_gv } else { String::new() };
+    let sel_loader = if loaders.contains(&requested_loader) { requested_loader } else { String::new() };
+    let sel_type = if ["release", "beta", "alpha"].contains(&requested_type.as_str()) { requested_type } else { String::new() };
     let filtered: Vec<ApiVersion> = all
         .into_iter()
-        .filter(|v| sel_gv.is_empty() || v.game_versions.contains(&sel_gv))
-        .filter(|v| sel_loader.is_empty() || v.loaders.contains(&sel_loader))
+        .filter(|v| sel_gv.is_empty() || v.game_versions.iter().any(|g| g == &sel_gv))
+        .filter(|v| sel_loader.is_empty() || v.loaders.iter().any(|l| l == &sel_loader))
         .filter(|v| sel_type.is_empty() || v.version_type == sel_type)
         .collect();
     let total = filtered.len();
@@ -564,7 +586,25 @@ pub(crate) async fn version_page(
     let p = load_project(&s, &slug, false).await?;
     let key = version.replace('+', "%2B");
     let v: ApiVersion = get_json(&s, &format!("{}/project/{}/version/{key}", s.api, p.slug)).await?;
-    Ok(Html(VersionPage { p, packs: pack_options(&s).await?, tab: "versions", v: version_view(v, true) }.render()?))
+    let dependency_ids: Vec<String> = v.dependencies.iter()
+        .filter_map(|d| d.project_id.clone())
+        .filter(|id| !id.is_empty())
+        .collect();
+    let mut view = version_view(v, true);
+    if !dependency_ids.is_empty() {
+        let ids = serde_json::to_string(&dependency_ids).map_err(|e| AppError::Upstream(e.to_string()))?;
+        let projects: Vec<ApiProject> = s.http.get(format!("{}/projects", s.api))
+            .query(&[("ids", ids.as_str())]).send().await?
+            .error_for_status()?.json().await?;
+        view.included_mods = projects.into_iter().map(|project| IncludedMod {
+            title: project.title,
+            slug: project.slug,
+            icon_url: https_url(project.icon_url),
+            dependency_type: "Included".to_string(),
+        }).collect();
+        view.included_mods.sort_by(|a, b| a.title.to_lowercase().cmp(&b.title.to_lowercase()));
+    }
+    Ok(Html(VersionPage { p, packs: pack_options(&s).await?, tab: "versions", v: view }.render()?))
 }
 
 #[derive(Deserialize)]
