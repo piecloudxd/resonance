@@ -949,17 +949,18 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
 
 
 
-/* Project info stays in normal document flow beside the description.
-   It has no fixed/sticky positioning and no independent scroll container. */
+/* Project information belongs beside the full description, below the project tabs.
+   Keep it in normal document flow with no sticky/fixed positioning or inner scrolling. */
 @media(min-width:801px){
-  body.project-detail-page .pj-top-layout{
+  body.project-detail-page .pj-layout{
     display:grid!important;
     grid-template-columns:minmax(0,1fr) var(--resonance-right-rail,16rem)!important;
     column-gap:.5rem!important;
     align-items:start!important;
+    width:100%!important;
   }
-  body.project-detail-page .pj-top-layout>.pj-header{min-width:0!important;margin-bottom:0!important}
-  body.project-detail-page .pj-top-layout>.pj-side{
+  body.project-detail-page .pj-layout>.pj-main{min-width:0!important}
+  body.project-detail-page .pj-layout>.pj-side{
     display:flex!important;
     position:static!important;
     top:auto!important;
@@ -974,19 +975,17 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
     align-self:start!important;
     z-index:auto!important;
   }
-  body.project-detail-page .pj-layout{grid-template-columns:minmax(0,1fr)!important}
 }
 @media(max-width:800px){
-  body.project-detail-page .pj-top-layout{display:flex!important;flex-direction:column!important;gap:.5rem!important}
-  body.project-detail-page .pj-top-layout>.pj-side{
+  body.project-detail-page .pj-layout{display:flex!important;flex-direction:column!important;gap:.5rem!important}
+  body.project-detail-page .pj-layout>.pj-main,
+  body.project-detail-page .pj-layout>.pj-side{width:100%!important;min-width:0!important}
+  body.project-detail-page .pj-layout>.pj-side{
     position:static!important;
     top:auto!important;
     right:auto!important;
-    width:100%!important;
-    min-width:0!important;
     max-width:none!important;
     max-height:none!important;
     overflow:visible!important;
   }
-  body.project-detail-page .pj-layout{grid-template-columns:minmax(0,1fr)!important}
 }
