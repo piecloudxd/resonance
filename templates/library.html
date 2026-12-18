@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Library — Resonance{% endblock %}
+{% block body_class %}library-page{% endblock %}
+{% block content %}
+<nav class="mr-breadcrumb" aria-label="Breadcrumb"><a href="/">Discover</a><span>›</span><span>Library</span></nav>
+<header class="pj-card pk-header">
+  <div class="pj-icon pk-icon"><svg class="icon"><use href="#i-library"/></svg></div>
+  <div class="pj-heading">
+    <p class="section-kicker">YOUR LIBRARY</p>
+    <h1>Your modpacks</h1>
+    <p class="section-subtitle">All your Minecraft modpack workspaces in one place.</p>
+    <div class="pj-stats"><span><svg class="icon"><use href="#i-boxes"/></svg> <strong>{{ packs.len() }}</strong> modpacks</span></div>
+  </div>
+  <a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a>
+</header>
+<section class="library-section">
+  <div class="section-heading"><div><h2>Modpacks</h2><p class="section-subtitle">Open a workspace to manage its mods and releases.</p></div></div>
+  <div class="pack-list">
+  {% for pack in packs %}
+    <a class="pack-card" href="/packs/{{ pack.id }}">
+      <div class="pack-cover"><svg class="icon"><use href="#i-boxes"/></svg></div>
+      <div class="pack-card-body"><h3>{{ pack.name }}</h3><p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p><span>Open workspace</span></div>
+    </a>
+  {% else %}
+    <div class="empty-pack"><strong>No modpacks yet</strong><p>Create your first modpack to start building your setup.</p><a class="action-button" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
