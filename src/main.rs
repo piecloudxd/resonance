@@ -103,6 +103,8 @@ struct SearchQuery {
     category: Option<String>,
     version: Option<String>,
     loader: Option<String>,
+    client_side: Option<String>,
+    server_side: Option<String>,
     sort: Option<String>,
     offset: Option<u32>,
     limit: Option<u32>,
@@ -367,6 +369,9 @@ async fn search_modrinth(State(s): State<AppState>, Query(q): Query<SearchQuery>
     if let Some(loaders) = q.loader.as_deref() {
         let loader_facets: Vec<String> = loaders.split(',').map(str::trim).filter(|v| ["fabric","forge","neoforge","quilt","liteloader"].contains(v)).map(|v| format!("categories:{v}")).collect();
         if !loader_facets.is_empty() { facet_groups.push(loader_facets); }
+    }
+    for ( (key, value), facet_name ) in [(q.client_side.as_deref(), "client_side"), (q.server_side.as_deref(), "server_side")].into_iter().filter_map(|(v, name)| v.map(|value| ((name, value), name))) {
+        if value == "required" { facet_groups.push(vec![format!("{facet_name}:{value}")]); }
     }
     let facets = serde_json::to_string(&facet_groups).map_err(|e| AppError::BadRequest(e.to_string()))?;
     let offset = q.offset.unwrap_or(0).min(10000).to_string();
