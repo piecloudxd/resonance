@@ -946,3 +946,25 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
 @media(max-width:800px){
   .resonance-global-sidebar.discover-shared-sidebar{width:min(82vw,300px)!important;padding:16px!important;background:rgba(20,21,25,.97)!important;border-left:1px solid rgba(199,138,255,.24)!important;backdrop-filter:blur(16px)!important}
 }
+
+
+/* Project information rail: tighter to the description and pinned to the viewport.
+   This is .pj-side only; the Discover/global sidebar remains untouched. */
+@media(min-width:801px){
+  body.project-detail-page .pj-layout{
+    column-gap:.5rem!important;
+  }
+  body.project-detail-page .pj-layout>.pj-side{
+    position:fixed!important;
+    top:84px!important;
+    right:calc(var(--resonance-right-rail, 16rem) + 1.75rem)!important;
+    width:var(--resonance-right-rail, 16rem)!important;
+    min-width:var(--resonance-right-rail, 16rem)!important;
+    max-width:var(--resonance-right-rail, 16rem)!important;
+    max-height:calc(100vh - 100px)!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    align-self:auto!important;
+    z-index:3!important;
+  }
+}
