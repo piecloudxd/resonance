@@ -13,16 +13,23 @@
   </div>
   <a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a>
 </header>
-<section class="library-section">
-  <div class="section-heading"><div><h2>Modpacks</h2><p class="section-subtitle">Open a workspace to manage its mods and releases.</p></div></div>
-  <div class="pack-list">
+<section class="pj-card pk-section library-workspaces">
+  <div class="pj-card-head">
+    <div><h2>Modpacks</h2><p class="mr-muted">Open a workspace to manage its mods and releases.</p></div>
+    <span class="pj-count">{{ packs.len() }}</span>
+  </div>
+  <div class="pk-list">
   {% for pack in packs %}
-    <a class="pack-card" href="/packs/{{ pack.id }}">
-      <div class="pack-cover"><svg class="icon"><use href="#i-boxes"/></svg></div>
-      <div class="pack-card-body"><h3>{{ pack.name }}</h3><p>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</p><span>Open workspace</span></div>
+    <a class="pk-row pk-library-row" href="/packs/{{ pack.id }}">
+      <div class="pk-row-icon"><svg class="icon"><use href="#i-boxes"/></svg></div>
+      <div class="pk-row-body">
+        <strong>{{ pack.name }}</strong>
+        <small>Minecraft {{ pack.minecraft_version }} · {{ pack.loader }}</small>
+      </div>
+      <span class="pk-library-open">Open workspace <span aria-hidden="true">›</span></span>
     </a>
   {% else %}
-    <div class="empty-pack"><strong>No modpacks yet</strong><p>Create your first modpack to start building your setup.</p><a class="action-button" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
+    <div class="pk-empty"><svg class="icon"><use href="#i-library"/></svg><strong>Your library is empty</strong><p>Create your first modpack to start building your setup.</p><a class="pj-btn primary" href="/#create"><svg class="icon"><use href="#i-plus"/></svg> Create modpack</a></div>
   {% endfor %}
   </div>
 </section>
