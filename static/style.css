@@ -141,3 +141,20 @@ body.liquid-glass .empty-pack {
 }
 body.liquid-glass .site-header { background: rgba(135,155,190,.22) !important; }
 body.liquid-glass { background-image: radial-gradient(ellipse at 10% 5%,rgba(90,160,255,.25),transparent 48%), radial-gradient(ellipse at 90% 35%,rgba(180,110,255,.20),transparent 45%) !important; }
+
+/* Glass mode must style the actual project/modpack card surfaces, not only layout wrappers. */
+body.liquid-glass .pj-card,
+body.liquid-glass .pj-header,
+body.liquid-glass .pk-row,
+body.liquid-glass .pk-release,
+body.liquid-glass .pj-files li,
+body.liquid-glass .pk-search,
+body.liquid-glass .pk-icon-editor-preview,
+body.liquid-glass .pj-tabs a.active {
+  background: rgba(135, 155, 190, .16) !important;
+  border-color: rgba(205, 225, 255, .28) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+body.liquid-glass .pj-tabs a:not(.active) { background: rgba(135, 155, 190, .08); }
