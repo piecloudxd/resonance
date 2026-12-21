@@ -117,3 +117,27 @@ body.liquid-glass .category-tab.active,body.liquid-glass .primary-nav a.nav-curr
 .settings-section h3{margin:0 0 12px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 .settings-glass-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px;border:1px solid var(--line-soft);border-radius:14px;background:var(--surface)}.settings-glass-row strong{display:block;font-size:14px}.settings-glass-row small{display:block;margin-top:3px;color:var(--muted);font-size:12px}.settings-glass-row input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
 body.liquid-glass .resonance-settings-dialog{background:color-mix(in srgb,var(--surface-raised) 78%,transparent);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%)}
+
+/* Stronger, unmistakable Liquid Glass surfaces */
+body.liquid-glass .project-row,
+body.liquid-glass .pack-card,
+body.liquid-glass .pj-side,
+body.liquid-glass .pj-main,
+body.liquid-glass .pj-tab-content,
+body.liquid-glass .version-card,
+body.liquid-glass .release-card,
+body.liquid-glass .filter-section,
+body.liquid-glass .discover-nav-panel,
+body.liquid-glass .discover-recent-panel,
+body.liquid-glass .create-section,
+body.liquid-glass .create-card,
+body.liquid-glass .loading-state,
+body.liquid-glass .empty-pack {
+  background: rgba(135, 155, 190, .16) !important;
+  border: 1px solid rgba(205, 225, 255, .28) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+body.liquid-glass .site-header { background: rgba(135,155,190,.22) !important; }
+body.liquid-glass { background-image: radial-gradient(ellipse at 10% 5%,rgba(90,160,255,.25),transparent 48%), radial-gradient(ellipse at 90% 35%,rgba(180,110,255,.20),transparent 45%) !important; }
