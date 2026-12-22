@@ -63,7 +63,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:800px){.discovery-grid,.pj-layout{grid-template-columns:minmax(0,1fr)}.project-row{grid-template-columns:64px minmax(0,1fr)}.project-icon{width:64px;height:64px}.project-meta{grid-column:1/-1;flex-direction:row}.header-create{display:none}}
 
 
-/* Resonance visual theme: retain the purple brand accent, use platform-native typography. */
+/* Standard Resonance theme keeps its original Minecraft UI typography.
+   Liquid Glass typography is applied separately in liquid-glass.css. */
+@font-face{
+  font-family:"Minecraft UI";
+  src:url("https://raw.githubusercontent.com/IdreesInc/Minecraft-Font/main/Minecraft.otf") format("opentype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
 :root{
   --color-brand:var(--color-purple-400);
   --brand:var(--color-purple-400);
@@ -78,7 +86,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   --radius-card:0;--radius-btn:0;--radius-btn-large:0;
 }
 body.resonance-app{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-family:"Minecraft UI","Minecraftia",monospace;
   font-size:14px;
   line-height:1.65;
   letter-spacing:0;
@@ -86,7 +94,7 @@ body.resonance-app{
     radial-gradient(ellipse at 50% -12%,rgba(130,30,210,.15),transparent 55%),
     var(--surface-1);
 }
-button,input,select,textarea{font-family:inherit;font-size:inherit;letter-spacing:inherit}
+button,input,select,textarea{font-family:"Minecraft UI","Minecraftia",monospace;font-size:inherit;letter-spacing:0}
 .app-shell{padding:0 1rem}
 .header-inner{padding:.55rem 1rem;gap:.65rem}
 .header-brand{gap:.45rem}
