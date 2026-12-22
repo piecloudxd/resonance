@@ -1861,5 +1861,7 @@ body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-r
   border-color:rgba(255,255,255,.68) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 2px 8px rgba(35,50,70,.08) !important;
  }
- body.resonance-app .mobile-glass-nav.nav-scrubbing {touch-action:none !important}
+ body.resonance-app .mobile-glass-nav {touch-action:pan-y !important;user-select:none;-webkit-user-select:none}
+ body.resonance-app .mobile-glass-nav.nav-glass-dragging .mobile-glass-lens {transition:none !important;filter:brightness(1.08) saturate(1.12) !important}
+ body.resonance-app .mobile-glass-nav.nav-glass-dragging :is(a,button) { -webkit-tap-highlight-color:transparent }
 }
