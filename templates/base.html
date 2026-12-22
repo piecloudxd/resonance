@@ -130,6 +130,7 @@ const icons = {
 function MobileNavigation() {
   const initial = location.pathname === "/library" ? "library" : "discover";
   const [value, setValue] = useState(initial);
+  let searchFormPlaceholder = null;
   const items = [
     { value: "discover", label: "Discover", icon: icons.discover, href: "/?type=mod" },
     { value: "library", label: "Library", icon: icons.library, href: "/library" },
@@ -140,10 +141,22 @@ function MobileNavigation() {
   function choose(next) {
     if (next === "search") {
       const opening = !document.body.classList.contains("mobile-search-open");
+      const form = document.querySelector("#discover-form.main-search");
+      if (opening && form) {
+        /* Move the real form out of the results-column stacking/overflow context.
+           The comment preserves its exact desktop/document position for restore. */
+        searchFormPlaceholder = document.createComment("resonance-search-form");
+        form.parentNode.insertBefore(searchFormPlaceholder, form);
+        document.body.appendChild(form);
+      } else if (!opening && form && searchFormPlaceholder?.parentNode) {
+        searchFormPlaceholder.parentNode.insertBefore(form, searchFormPlaceholder);
+        searchFormPlaceholder.remove();
+        searchFormPlaceholder = null;
+      }
       document.body.classList.toggle("mobile-search-open", opening);
       if (opening) {
         setValue("search");
-        document.querySelector("#discover-query")?.focus({ preventScroll: true });
+        requestAnimationFrame(() => document.querySelector("#discover-query")?.focus({ preventScroll: true }));
       } else {
         setValue(initial);
       }
