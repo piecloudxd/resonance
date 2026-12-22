@@ -170,7 +170,7 @@
  dock.addEventListener('pointerdown',event=>{
   if(event.button!==0&&event.pointerType==='mouse')return;
   pointer=event.pointerId;startX=event.clientX;startY=event.clientY;dragged=false;
-  dock.setPointerCapture?.(pointer);
+  event.target.closest('[data-dock-index]')?.setPointerCapture?.(pointer);
  });
  dock.addEventListener('pointermove',event=>{
   if(pointer!==event.pointerId)return;
