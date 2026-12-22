@@ -1834,3 +1834,29 @@ body.light-theme.resonance-app .site-header {
     display:none !important;
   }
 }
+
+
+/* Width correction: fixed search uses opposing insets as the sole width
+   constraint. Do not combine left/right with a percentage width. */
+@media (max-width:800px) {
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search {
+    left:4vw !important;
+    right:4vw !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open::after {
+    left:4vw !important;
+    right:4vw !important;
+    width:auto !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search > * {
+    min-width:0 !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+}
