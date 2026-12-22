@@ -1,0 +1,72 @@
+/* Resonance — Light theme (kept independent from Liquid Glass).
+   This theme changes the standard Minecraft UI palette only; it does not
+   add blur, translucency, or Liquid Glass materials. */
+body.light-theme.resonance-app {
+  color-scheme: light;
+  background: #f4f5f7 !important;
+  color: #242832 !important;
+  background-image: radial-gradient(ellipse 48rem 28rem at 8% 0%, rgba(185,198,220,.22), transparent 70%) !important;
+}
+body.light-theme.resonance-app .site-header {
+  background: #fff !important;
+  border: 1px solid #dfe3e9 !important;
+  box-shadow: 0 3px 14px rgba(24,32,46,.07) !important;
+}
+body.light-theme.resonance-app :is(.primary-nav a,.primary-nav summary,.header-brand,.site-header button) {
+  color: #252a34 !important;
+}
+body.light-theme.resonance-app :is(.primary-nav a:hover,.primary-nav summary:hover,.discover>div a:hover) {
+  background: #edf0f4 !important;
+}
+body.light-theme.resonance-app .discover>div {
+  background: #fff !important;
+  border: 1px solid #dfe3e9 !important;
+  box-shadow: 0 12px 30px rgba(24,32,46,.12) !important;
+}
+body.light-theme.resonance-app :is(.app-shell,.container) { color: #242832; }
+body.light-theme.resonance-app :is(.pj-header,.pj-card,.project-row,.pack-card,.filter-section,.create-card,.version-card,.release-card,.pk-row,.pk-release,.pj-files li,.discover-nav-panel,.discover-recent-panel,.resonance-global-sidebar) {
+  color: #242832 !important;
+  background: #fff !important;
+  border-color: #e1e5eb !important;
+  box-shadow: 0 3px 14px rgba(24,32,46,.055) !important;
+}
+body.light-theme.resonance-app :is(h1,h2,h3,h4,p,li,dt,dd,label,.project-name,.pj-heading,.project-meta,.pj-stats,.global-side-note) {
+  color: #242832;
+}
+body.light-theme.resonance-app :is(.project-description,.pj-heading>p,.section-subtitle,.global-side-note,.project-meta,.pj-stats) {
+  color: #687181 !important;
+}
+body.light-theme.resonance-app :is(input,select,textarea,.main-search,.filter-inline-search,.filter-select) {
+  color: #252a34 !important;
+  background: #fff !important;
+  border: 1px solid #d7dce4 !important;
+  box-shadow: inset 0 1px 2px rgba(24,32,46,.035) !important;
+}
+body.light-theme.resonance-app :is(input,textarea)::placeholder { color: #8992a0 !important; }
+body.light-theme.resonance-app :is(.pj-tabs,.settings-button,.header-create,.action-button,.pj-btn,.load-more,.view-toggle,.category-tab) {
+  color: #303744 !important;
+  background: #fff !important;
+  border: 1px solid #dce1e8 !important;
+  box-shadow: 0 2px 8px rgba(24,32,46,.05) !important;
+}
+body.light-theme.resonance-app .pj-tabs a.active {
+  color: #fff !important;
+  background: #465f89 !important;
+  border-color: #465f89 !important;
+}
+body.light-theme.resonance-app :is(a,.discover-side-link,.global-recent-link) { color: #3e5f91; }
+body.light-theme.resonance-app .resonance-settings-dialog {
+  color: #242832;
+  background: #fff;
+  border: 1px solid #dfe3e9;
+  box-shadow: 0 18px 55px rgba(24,32,46,.2);
+}
+body.light-theme.resonance-app .settings-glass-row {
+  background: #f5f6f8;
+  border: 1px solid #e1e5eb;
+}
+body.light-theme.resonance-app .site-footer { color: #687181; }
+body.light-theme.resonance-app :is(button,a,summary,input,select,textarea):focus-visible {
+  outline: 2px solid #5579b5 !important;
+  outline-offset: 2px !important;
+}
