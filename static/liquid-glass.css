@@ -1816,9 +1816,11 @@ body.light-theme.resonance-app .site-header {
    sheet. Suppress it while either mobile drawer is open so it cannot tint panes. */
 @media (max-width:800px) {
   body.resonance-app.discover-page.mobile-search-open::after {
-    left:4% !important;
-    right:4% !important;
-    width:92% !important;
+    left:4vw !important;
+    right:4vw !important;
+    width:auto !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
     height:76px !important;
     background:linear-gradient(to bottom,
       rgba(0,0,0,.26) 0%,
