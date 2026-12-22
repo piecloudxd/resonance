@@ -70,3 +70,6 @@ body.light-theme.resonance-app :is(button,a,summary,input,select,textarea):focus
   outline: 2px solid #5579b5 !important;
   outline-offset: 2px !important;
 }
+
+body.light-theme.resonance-app.discover-page #results-status { color:#737d8b !important; }
+body.light-theme.resonance-app.discover-page .main-search { background:#fff !important; }
