@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="/static/project-detail.css">
   <link rel="stylesheet" href="/static/modrinth.css">
   <link rel="stylesheet" href="/static/light-theme.css?v=20261221-1">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glisse@1.0.2/dist/styles.css">
   <link rel="stylesheet" href="/static/liquid-glass.css?v=20261222-41">
+  <link rel="stylesheet" href="/static/resonance-mobile-dock.css?v=20261222-1">
   <script type="importmap">{"imports":{"react":"https://esm.sh/react@19.1.0","react-dom":"https://esm.sh/react-dom@19.1.0","react-dom/client":"https://esm.sh/react-dom@19.1.0/client"}}</script>
 </head>
 <body class="resonance-app {% block body_class %}{% endblock %}">
@@ -105,95 +105,88 @@
 </aside>
 <script>(()=>{const getSelects=()=>[...document.querySelectorAll('#default-pack-select,#discover-default-pack-select,#project-default-pack-select')],getRecents=()=>[...document.querySelectorAll('#global-recent-packs,#discover-recent-packs')],getNotes=()=>[...document.querySelectorAll('#default-pack-note,#discover-default-pack-note')];let packs=[];const saved=()=>localStorage.getItem('resonance-default-pack')||'';const updateNote=()=>{const id=saved(),name=packs.find(p=>p.id===id)?.name||'your selected pack';getNotes().forEach(note=>note.textContent=id?'Tile Install buttons will install into '+name+'.':'Choose where tile Add buttons send projects.')};const renderRecent=()=>{getRecents().forEach(recent=>{recent.replaceChildren();let ids=[];try{ids=JSON.parse(localStorage.getItem('resonance-recent-packs')||'[]')}catch(_){}ids=[...ids.filter(id=>packs.some(p=>p.id===id)),...packs.map(p=>p.id).filter(id=>!ids.includes(id))].slice(0,3);if(!ids.length){const p=document.createElement('p');p.className='global-side-note';p.textContent='Your modpacks will appear here.';recent.append(p);return}ids.forEach(id=>{const pack=packs.find(p=>p.id===id),a=document.createElement('a');a.className='global-recent-link';a.href='/packs/'+pack.id;a.textContent=pack.name;recent.append(a)})})};window.addEventListener('resonance-recent-packs-updated',renderRecent);document.addEventListener('change',event=>{const sel=event.target;if(!sel.matches('#default-pack-select,#discover-default-pack-select,#project-default-pack-select'))return;localStorage.setItem('resonance-default-pack',sel.value);getSelects().forEach(other=>other.value=sel.value);updateNote();window.dispatchEvent(new Event('resonance-default-pack-updated'))});const fromLibrary=()=>[...document.querySelectorAll('.pack-card[href^="/packs/"]')].map(card=>{const match=card.getAttribute('href').match(/^\/packs\/([^/?#]+)/);if(!match)return null;const meta=card.querySelector('.pack-card-body p')?.textContent||'';const parts=meta.split('·').map(v=>v.trim());return{id:match[1],name:card.querySelector('.pack-card-body h3')?.textContent?.trim()||'Unnamed modpack',minecraft_version:(parts[0]||'').replace(/^Minecraft\s*/,'').trim(),loader:parts[1]||''}}).filter(Boolean);const populate=source=>{packs=source.map(p=>({...p,id:String(p.id??p.pack_id??p.uuid??''),name:String(p.name??p.title??'Unnamed modpack'),minecraft_version:String(p.minecraft_version??p.minecraftVersion??p.version??''),loader:String(p.loader??p.mod_loader??'')})).filter(p=>p.id);const selected=saved();getSelects().forEach(sel=>{sel.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());packs.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+(p.minecraft_version||p.loader?' · '+p.minecraft_version+' '+p.loader:'');sel.append(o)});sel.value=packs.some(p=>p.id===selected)?selected:''});if(selected&&!packs.some(p=>p.id===selected))localStorage.removeItem('resonance-default-pack');updateNote();renderRecent();window.dispatchEvent(new Event('resonance-default-pack-updated'));if(!packs.length)getNotes().forEach(note=>note.textContent='No modpacks found. Create a modpack first.')};fetch('/api/packs').then(r=>{if(!r.ok)throw Error('Packs endpoint returned '+r.status);return r.json()}).then(payload=>{const data=Array.isArray(payload)?payload:(Array.isArray(payload.packs)?payload.packs:(Array.isArray(payload.items)?payload.items:[]));const usable=data.filter(p=>p&&(p.id??p.pack_id??p.uuid));if(usable.length){populate(usable)}else{const fallbackAfterParse=()=>populate(fromLibrary());if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallbackAfterParse,{once:true});else fallbackAfterParse()}}).catch(error=>{console.error('Could not load modpacks from API; using rendered library fallback:',error);const fallbackAfterParse=()=>{const fallback=fromLibrary();populate(fallback);if(!fallback.length)getNotes().forEach(note=>note.textContent='Could not load modpacks. Create one on this page or reload.')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallbackAfterParse,{once:true});else fallbackAfterParse()})})();</script>
 <button type="button" class="mobile-glass-filter-trigger" aria-label="Open filters" title="Filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></button>
-<nav class="mobile-glass-nav" aria-label="Primary navigation"><div id="mobile-glisse-root">
-  <a href="/?type=mod"><svg class="icon"><use href="#i-compass"/></svg><span>Discover</span></a>
-  <a href="/library"><svg class="icon"><use href="#i-library"/></svg><span>Library</span></a>
-  <button type="button" class="mobile-nav-search" aria-label="Show search"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></button>
-  <button type="button" class="mobile-nav-settings settings-open" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button>
-</div></nav>
-<script src="/static/liquidGL.js?v=20261222-3"></script>
+<nav class="resonance-mobile-dock" aria-label="Primary navigation">
+  <span class="resonance-mobile-dock__lens" aria-hidden="true"></span>
+  <div class="resonance-mobile-dock__items">
+    <button type="button" class="resonance-mobile-dock__item" data-dock-index="0" data-dock-action="discover" aria-label="Discover" >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 7.2 14 14l-6.8 2.8L10 10z"/><circle cx="12" cy="12" r="9.5"/></svg><span>Discover</span>
+    </button>
+    <button type="button" class="resonance-mobile-dock__item" data-dock-index="1" data-dock-action="library" aria-label="Library">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v14H4zM8 5.5v14M12 5.5v14M16 5.5v14"/></svg><span>Library</span>
+    </button>
+    <button type="button" class="resonance-mobile-dock__item" data-dock-index="2" data-dock-action="search" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg><span>Search</span>
+    </button>
+    <button type="button" class="resonance-mobile-dock__item" data-dock-index="3" data-dock-action="settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.4 13.5 1.1.9-1.7 2.9-1.4-.6a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-3.4l-.2-1.5a7.9 7.9 0 0 1-1.5-.9l-1.4.6-1.7-2.9 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.7-2.9 1.4.6a7.9 7.9 0 0 1 1.5-.9l.2-1.5h3.4l.2 1.5a7.9 7.9 0 0 1 1.5.9l1.4-.6 1.7 2.9-1.1.9a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span>
+    </button>
+  </div>
+</nav>
 <script>
 (()=> {
+ const dock=document.querySelector('.resonance-mobile-dock');
+ if(!dock)return;
+ const items=[...dock.querySelectorAll('[data-dock-index]')];
  const body=document.body;
- const filter=document.querySelector('.mobile-glass-filter-trigger');
- filter?.addEventListener('click',()=>body.classList.toggle('mobile-filter-open'));
- const fallbackSearch=document.querySelector('#mobile-glisse-root .mobile-nav-search');
- fallbackSearch?.addEventListener('click',()=>{
-  body.classList.toggle('mobile-search-open');
-  const input=document.querySelector('#discover-query');
-  if(body.classList.contains('mobile-search-open')){
-   input?.focus();
-   input?.scrollIntoView({block:'nearest',behavior:'smooth'});
-  }
- });
- if(typeof window.liquidGL==='function'){
-  window.liquidGL({target:'.site-header',snapshot:'body',resolution:2,engine:'auto',zIndex:1003,refraction:0.018,aberration:0.8,bevelDepth:0.045,bevelWidth:0.11,frost:3.5,shadow:true,specular:true,reveal:'none',tilt:false,draggable:false,interaction:'fluid',interactionStrength:0.42,interactionRadius:0.85,interactionViscosity:0.48,magnify:1.015,tint:'rgba(234,238,246,0.10)'});
- }
- let lastY=window.scrollY||0;
- let ticking=false;
- const onScroll=()=>{
-  if(ticking)return;
-  ticking=true;
-  requestAnimationFrame(()=>{
-   const y=window.scrollY||0;
-   const down=y>lastY+3;
-   const up=y<lastY-3;
-   const search=document.querySelector('.discover-page .main-search');
-   if(search){
-    search.classList.toggle('search-scroll-hidden',y>90&&down);
-    if(y<35||up)search.classList.remove('search-scroll-hidden');
-   }
-   if(filter){
-    filter.classList.toggle('filter-scroll-hidden',y>60&&down);
-    if(y<25||up)filter.classList.remove('filter-scroll-hidden');
-   }
-   lastY=y;
-   ticking=false;
+ const routeIndex=location.pathname==='/library'?1:location.pathname==='/'?0:-1;
+ let selected=routeIndex>=0?routeIndex:0;
+ let pointer=null, startX=0, startY=0, dragged=false, suppressClick=false;
+ const paint=(index)=>{
+  selected=Math.max(0,Math.min(3,index));
+  dock.style.setProperty('--dock-index',selected);
+  items.forEach((item,i)=>{
+   if(i===routeIndex)item.setAttribute('aria-current','page');
+   else item.removeAttribute('aria-current');
+   item.setAttribute('aria-pressed',String(i===selected));
   });
  };
- window.addEventListener('scroll',onScroll,{passive:true});
- document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')body.classList.remove('mobile-filter-open','mobile-search-open');
- });
-})();
-</script>
-<script type="module">
-import React, { createElement as h } from "react";
-import { createRoot } from "react-dom/client";
-import { TabBar } from "https://esm.sh/glisse@1.0.2?external=react";
-
-const glyph=(path)=>h("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.9,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true"},h("path",{d:path}));
-const items=[
- {value:"discover",label:"Discover",icon:glyph("M16.24 7.76 14.44 13.17a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20"),href:"/?type=mod"},
- {value:"library",label:"Library",icon:glyph("M4 4v16 M8 8v12 M12 6v14 M16 6l4 14"),href:"/library"},
- {value:"search",label:"Search",icon:glyph("M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14 M16 16l4 4")},
- {value:"settings",label:"Settings",icon:glyph("M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7 M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.7-1.7.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H5v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1L8 6.9l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1")}
-];
-const path=location.pathname;
-const active=path==="/library"?"library":path==="/"?"discover":null;
-const rootNode=document.getElementById("mobile-glisse-root");
-if(rootNode){
- const root=createRoot(rootNode);
- root.render(h(TabBar,{
-  "aria-label":"Primary navigation",
-  className:"resonance-glisse-tabbar",
-  items,
-  defaultValue:active,
-  onValueChange(value){
-   const body=document.body;
-   if(value==="search"){
-    body.classList.toggle("mobile-search-open");
-    if(body.classList.contains("mobile-search-open")){
-     const input=document.querySelector("#discover-query");
-     input?.focus();
-     input?.scrollIntoView({block:"nearest",behavior:"smooth"});
-    }
-   }else if(value==="settings"){
-    document.querySelector("#resonance-settings")?.showModal();
+ const run=(index)=>{
+  paint(index);
+  const action=items[index]?.dataset.dockAction;
+  if(action==='discover') location.href='/?type=mod';
+  else if(action==='library') location.href='/library';
+  else if(action==='search'){
+   body.classList.toggle('mobile-search-open');
+   if(body.classList.contains('mobile-search-open')){
+    const input=document.querySelector('#discover-query');
+    input?.focus();
+    input?.scrollIntoView({block:'nearest',behavior:'smooth'});
    }
+  } else if(action==='settings'){
+   const dialog=document.querySelector('#resonance-settings');
+   if(dialog?.showModal)dialog.showModal();
+   else document.querySelector('.settings-open')?.click();
   }
- }));
-}
+ };
+ const indexAt=(x)=>{
+  const rect=dock.getBoundingClientRect();
+  return Math.max(0,Math.min(3,Math.floor((x-rect.left)/rect.width*4)));
+ };
+ dock.addEventListener('click',event=>{
+  const item=event.target.closest('[data-dock-index]');
+  if(suppressClick){event.preventDefault();event.stopPropagation();return}
+  if(item)run(Number(item.dataset.dockIndex));
+ });
+ dock.addEventListener('pointerdown',event=>{
+  if(event.button!==0&&event.pointerType==='mouse')return;
+  pointer=event.pointerId;startX=event.clientX;startY=event.clientY;dragged=false;
+  dock.setPointerCapture?.(pointer);
+ });
+ dock.addEventListener('pointermove',event=>{
+  if(pointer!==event.pointerId)return;
+  const dx=event.clientX-startX,dy=event.clientY-startY;
+  if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.15)dragged=true;
+  if(dragged){dock.classList.add('is-dragging');paint(indexAt(event.clientX));}
+ });
+ const finish=event=>{
+  if(pointer!==event.pointerId)return;
+  const wasDragged=dragged;pointer=null;dock.classList.remove('is-dragging');
+  if(wasDragged){suppressClick=true;run(indexAt(event.clientX));window.setTimeout(()=>{suppressClick=false},350);}
+ };
+ dock.addEventListener('pointerup',finish);
+ dock.addEventListener('pointercancel',event=>{if(pointer===event.pointerId){pointer=null;dock.classList.remove('is-dragging');paint(selected)}});
+ paint(selected);
+})();
 </script>
 <script>(()=>{let sx=0,sy=0;const body=document.body;const close=()=>body.classList.remove('mobile-filter-open','mobile-rail-open');document.addEventListener('touchstart',e=>{if(innerWidth>800||!e.touches.length)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',e=>{if(innerWidth>800||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.25)return;if(sx<80&&dx>0){body.classList.remove('mobile-rail-open');body.classList.add('mobile-filter-open')}else if(sx>innerWidth-80&&dx<0){body.classList.remove('mobile-filter-open');body.classList.add('mobile-rail-open')}else if(body.classList.contains('mobile-filter-open')&&dx<0)close();else if(body.classList.contains('mobile-rail-open')&&dx>0)close()},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();</script>
 <div class="app-shell">
