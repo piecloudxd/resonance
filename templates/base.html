@@ -193,6 +193,11 @@
        dock.classList.add('nav-glass-dragging');
       },
       drag:(lensRef,info)=>{
+       // liquidGL's built-in drag is two-dimensional. Keep its optical target
+       // on the dock's horizontal track while preserving the X-axis glide.
+       lens.style.transform='translate3d('+info.x+'px,0,0)';
+       lensRef.updateMetrics();
+       lensRef.renderer.render();
        if(lastX!==null){
         const stretch=Math.min(Math.abs(info.clientX-lastX)*0.02,0.35);
         lens.style.width=(tabRect(activeIndex).width*(1+stretch))+'px';
