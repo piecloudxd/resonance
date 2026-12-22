@@ -1860,3 +1860,23 @@ body.light-theme.resonance-app .site-header {
     box-sizing:border-box !important;
   }
 }
+
+
+/* Match the fade to the search capsule's exact 92% viewport width.
+   Use the same percentage basis and anchor for both elements. */
+@media (max-width:800px) {
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search {
+    left:4% !important;
+    right:auto !important;
+    width:92% !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open::after {
+    left:4% !important;
+    right:auto !important;
+    width:92% !important;
+    max-width:none !important;
+    box-sizing:border-box !important;
+  }
+}
