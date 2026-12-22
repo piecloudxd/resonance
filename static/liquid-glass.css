@@ -1792,3 +1792,45 @@ body.resonance-app .resonance-global-sidebar .discover-side-heading h2 { padding
 body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-recent-panel) {
   padding:12px 8px !important;
 }
+
+
+/* Fine-grained Liquid Glass tuning: optical translucency with restrained blur.
+   Active state is a compact darker capsule, tightly inset around the glyph. */
+@media (max-width:800px) {
+ body.resonance-app .mobile-glass-nav {
+  -webkit-backdrop-filter:blur(9px) saturate(135%) !important;
+  backdrop-filter:blur(9px) saturate(135%) !important;
+  background:rgba(34,40,50,.24) !important;
+  border-color:rgba(255,255,255,.20) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.14) !important;
+ }
+ body.light-theme.resonance-app .mobile-glass-nav {
+  -webkit-backdrop-filter:blur(9px) saturate(135%) !important;
+  backdrop-filter:blur(9px) saturate(135%) !important;
+  background:rgba(245,248,252,.38) !important;
+  border-color:rgba(255,255,255,.44) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.50),0 5px 16px rgba(40,55,80,.10) !important;
+ }
+ body.resonance-app .mobile-glass-nav :is(a,button) {
+  padding:1px !important;
+  margin:0 1px !important;
+  min-height:42px !important;
+  border-radius:20px !important;
+ }
+ body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-scrub-target) {
+  padding:1px !important;
+  margin:0 1px !important;
+  background:rgba(0,0,0,.22) !important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.18) !important;
+  transform:scale(.94) !important;
+ }
+ body.light-theme.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-scrub-target) {
+  background:rgba(35,45,62,.15) !important;
+  box-shadow:inset 0 1px 2px rgba(35,45,62,.10) !important;
+ }
+ body.resonance-app .mobile-glass-nav.nav-scrubbing :is(a,button) {transition:none !important}
+ body.resonance-app.discover-page.mobile-search-open .main-search {
+  -webkit-backdrop-filter:blur(9px) saturate(135%) !important;
+  backdrop-filter:blur(9px) saturate(135%) !important;
+ }
+}
