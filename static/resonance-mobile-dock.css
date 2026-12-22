@@ -50,6 +50,24 @@
     box-sizing: border-box !important;
   }
 
+  /* Give the actual Glisse component and each of its four slots the
+     same measured width; widening only the outer wrapper leaves the pill skinny. */
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
+    --lg-tab-inset: 4px;
+    --lg-tab-height: 52px;
+    --lg-tab-width: min(calc((100vw - 36px) / 4), 128px);
+    width: 100% !important;
+    max-width: 520px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab {
+    width: var(--lg-tab-width) !important;
+    min-width: var(--lg-tab-width) !important;
+    max-width: var(--lg-tab-width) !important;
+    flex: 1 1 var(--lg-tab-width) !important;
+  }
+
   body.liquid-glass.resonance-app .app-shell {
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
