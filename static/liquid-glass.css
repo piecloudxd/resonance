@@ -1234,3 +1234,10 @@ body.dark-theme.liquid-glass.resonance-app .project-icon {
 body.liquid-glass.resonance-app .project-icon img {
   background:transparent !important; object-fit:contain !important;
 }
+
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar {
+    top:0 !important; bottom:0 !important; height:100dvh !important;
+    max-height:100dvh !important;
+  }
+}
