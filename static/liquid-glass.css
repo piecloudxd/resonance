@@ -1715,13 +1715,28 @@ body.light-theme.resonance-app .site-header {
   }
 }
 
-/* Search overlay must escape page/scroll stacking contexts. JS portals the form to body while open. */
+/* Final mobile search state: keep the search capsule fixed, visible, and layered
+   above the top fade. It remains in its original DOM location; no portal is used. */
 @media (max-width:800px) {
-  body.resonance-app.discover-page.mobile-search-open .main-search {
-    position:fixed !important; inset-inline:4% !important; top:calc(12px + env(safe-area-inset-top)) !important;
-    width:92% !important; z-index:2000 !important; display:flex !important;
-    visibility:visible !important; opacity:1 !important; transform:none !important;
-    animation:none !important; pointer-events:auto !important; margin:0 !important;
+  body.resonance-app.discover-page .main-search { display:none !important; }
+  body.resonance-app.discover-page.mobile-search-open .main-search,
+  body.resonance-app.discover-page.mobile-search-open .main-search.search-scroll-hidden {
+    display:flex !important;
+    position:fixed !important;
+    top:calc(12px + env(safe-area-inset-top)) !important;
+    left:4% !important;
+    right:4% !important;
+    width:92% !important;
+    margin:0 !important;
+    z-index:1101 !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    transform:none !important;
+    animation:none !important;
+    pointer-events:auto !important;
   }
-  body.resonance-app.discover-page.mobile-search-open::after { z-index:1900 !important; }
+  body.resonance-app.discover-page.mobile-search-open::after {
+    z-index:950 !important;
+    pointer-events:none !important;
+  }
 }
