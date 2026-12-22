@@ -102,41 +102,157 @@
   </section>
 </aside>
 <script>(()=>{const getSelects=()=>[...document.querySelectorAll('#default-pack-select,#discover-default-pack-select,#project-default-pack-select')],getRecents=()=>[...document.querySelectorAll('#global-recent-packs,#discover-recent-packs')],getNotes=()=>[...document.querySelectorAll('#default-pack-note,#discover-default-pack-note')];let packs=[];const saved=()=>localStorage.getItem('resonance-default-pack')||'';const updateNote=()=>{const id=saved(),name=packs.find(p=>p.id===id)?.name||'your selected pack';getNotes().forEach(note=>note.textContent=id?'Tile Install buttons will install into '+name+'.':'Choose where tile Add buttons send projects.')};const renderRecent=()=>{getRecents().forEach(recent=>{recent.replaceChildren();let ids=[];try{ids=JSON.parse(localStorage.getItem('resonance-recent-packs')||'[]')}catch(_){}ids=[...ids.filter(id=>packs.some(p=>p.id===id)),...packs.map(p=>p.id).filter(id=>!ids.includes(id))].slice(0,3);if(!ids.length){const p=document.createElement('p');p.className='global-side-note';p.textContent='Your modpacks will appear here.';recent.append(p);return}ids.forEach(id=>{const pack=packs.find(p=>p.id===id),a=document.createElement('a');a.className='global-recent-link';a.href='/packs/'+pack.id;a.textContent=pack.name;recent.append(a)})})};window.addEventListener('resonance-recent-packs-updated',renderRecent);document.addEventListener('change',event=>{const sel=event.target;if(!sel.matches('#default-pack-select,#discover-default-pack-select,#project-default-pack-select'))return;localStorage.setItem('resonance-default-pack',sel.value);getSelects().forEach(other=>other.value=sel.value);updateNote();window.dispatchEvent(new Event('resonance-default-pack-updated'))});const fromLibrary=()=>[...document.querySelectorAll('.pack-card[href^="/packs/"]')].map(card=>{const match=card.getAttribute('href').match(/^\/packs\/([^/?#]+)/);if(!match)return null;const meta=card.querySelector('.pack-card-body p')?.textContent||'';const parts=meta.split('·').map(v=>v.trim());return{id:match[1],name:card.querySelector('.pack-card-body h3')?.textContent?.trim()||'Unnamed modpack',minecraft_version:(parts[0]||'').replace(/^Minecraft\s*/,'').trim(),loader:parts[1]||''}}).filter(Boolean);const populate=source=>{packs=source.map(p=>({...p,id:String(p.id??p.pack_id??p.uuid??''),name:String(p.name??p.title??'Unnamed modpack'),minecraft_version:String(p.minecraft_version??p.minecraftVersion??p.version??''),loader:String(p.loader??p.mod_loader??'')})).filter(p=>p.id);const selected=saved();getSelects().forEach(sel=>{sel.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());packs.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+(p.minecraft_version||p.loader?' · '+p.minecraft_version+' '+p.loader:'');sel.append(o)});sel.value=packs.some(p=>p.id===selected)?selected:''});if(selected&&!packs.some(p=>p.id===selected))localStorage.removeItem('resonance-default-pack');updateNote();renderRecent();window.dispatchEvent(new Event('resonance-default-pack-updated'));if(!packs.length)getNotes().forEach(note=>note.textContent='No modpacks found. Create a modpack first.')};fetch('/api/packs').then(r=>{if(!r.ok)throw Error('Packs endpoint returned '+r.status);return r.json()}).then(payload=>{const data=Array.isArray(payload)?payload:(Array.isArray(payload.packs)?payload.packs:(Array.isArray(payload.items)?payload.items:[]));const usable=data.filter(p=>p&&(p.id??p.pack_id??p.uuid));if(usable.length){populate(usable)}else{const fallbackAfterParse=()=>populate(fromLibrary());if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallbackAfterParse,{once:true});else fallbackAfterParse()}}).catch(error=>{console.error('Could not load modpacks from API; using rendered library fallback:',error);const fallbackAfterParse=()=>{const fallback=fromLibrary();populate(fallback);if(!fallback.length)getNotes().forEach(note=>note.textContent='Could not load modpacks. Create one on this page or reload.')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallbackAfterParse,{once:true});else fallbackAfterParse()})})();</script>
-<button type="button" class="mobile-glass-filter-trigger" aria-label="Open filters" title="Filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></button><nav class="mobile-glass-nav" aria-label="Primary navigation"><a href="/?type=mod" aria-current="page"><svg class="icon"><use href="#i-compass"/></svg><span>Discover</span></a><a href="/library"><svg class="icon"><use href="#i-library"/></svg><span>Library</span></a><button type="button" class="mobile-nav-search" aria-label="Show search"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></button><button type="button" class="mobile-nav-settings settings-open" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button><span class="mobile-glass-lens" id="mobile-glass-lens" aria-hidden="true"></span></nav><script src="/static/liquidGL.js"></script><script>(()=>{const body=document.body;const filter=document.querySelector('.mobile-glass-filter-trigger');filter?.addEventListener('click',()=>body.classList.toggle('mobile-filter-open'));const searchButton=document.querySelector('.mobile-nav-search');searchButton?.addEventListener('click',()=>{body.classList.toggle('mobile-search-open');searchButton?.classList.toggle('is-current',body.classList.contains('mobile-search-open'));const input=document.querySelector('#discover-query');if(body.classList.contains('mobile-search-open')){input?.focus();input?.scrollIntoView({block:'nearest',behavior:'smooth'})}});const nav=document.querySelector('.mobile-glass-nav');if(nav){const links=[...nav.querySelectorAll('a')];const path=location.pathname;links.forEach(link=>{const href=link.getAttribute('href')||'';let active=(href==='/library'&&path==='/library');if(path==='/'&&href.startsWith('/?type=')){const type=new URLSearchParams(location.search).get('type')||'mod';active=href==='/?type='+type}link.removeAttribute('aria-current');link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','page')});const searchIsActive=body.classList.contains('mobile-search-open');searchButton?.classList.toggle('is-current',searchIsActive)}let lastY=window.scrollY||0;let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY||0;const down=y>lastY+3;const up=y<lastY-3;const search=document.querySelector('.discover-page .main-search');if(search){search.classList.toggle('search-scroll-hidden',y>90&&down);if(y<35||up)search.classList.remove('search-scroll-hidden')}if(filter){filter.classList.toggle('filter-scroll-hidden',y>60&&down);if(y<25||up)filter.classList.remove('filter-scroll-hidden')}lastY=y;ticking=false})};window.addEventListener('scroll',onScroll,{passive:true})}/* liquidGL travelling lens: the library owns pointer/touch tracking and fluid displacement. */
-const dock=document.querySelector('.mobile-glass-nav');
-if(dock&&window.liquidGL){
- const lens=dock.querySelector('#mobile-glass-lens');
- const choices=[...dock.querySelectorAll('a,button')];
- let activeIndex=Math.max(0,choices.findIndex(el=>el.matches('[aria-current="page"],.is-current')));
+<button type="button" class="mobile-glass-filter-trigger" aria-label="Open filters" title="Filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></button><nav class="mobile-glass-nav" aria-label="Primary navigation"><a href="/?type=mod" aria-current="page"><svg class="icon"><use href="#i-compass"/></svg><span>Discover</span></a><a href="/library"><svg class="icon"><use href="#i-library"/></svg><span>Library</span></a><button type="button" class="mobile-nav-search" aria-label="Show search"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></button><button type="button" class="mobile-nav-settings settings-open" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button><span class="mobile-glass-lens" id="mobile-glass-lens" aria-hidden="true"></span></nav><script src="/static/liquidGL.js"></script><script>
+(()=> {
+ const body=document.body;
+ const filter=document.querySelector('.mobile-glass-filter-trigger');
+ filter?.addEventListener('click',()=>body.classList.toggle('mobile-filter-open'));
+ const searchButton=document.querySelector('.mobile-nav-search');
+ searchButton?.addEventListener('click',()=>{
+  body.classList.toggle('mobile-search-open');
+  searchButton.classList.toggle('is-current',body.classList.contains('mobile-search-open'));
+  const input=document.querySelector('#discover-query');
+  if(body.classList.contains('mobile-search-open')){
+   input?.focus();
+   input?.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+ });
+ const dock=document.querySelector('.mobile-glass-nav');
+ let choices=[];
+ let activeIndex=0;
+ let lens=null;
  let lastX=null;
- const tabRect=i=>{const el=choices[i];return{left:el.offsetLeft,width:el.offsetWidth,center:el.offsetLeft+el.offsetWidth/2}};
- const nearestIndex=x=>{let best=0,distance=Infinity;choices.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);if(d<distance){distance=d;best=i}});return best};
- const snapTo=(i,animate=true)=>{if(!choices[i])return;activeIndex=i;const r=tabRect(i);if(!animate)lens.style.transition='none';else lens.style.transition='';lens.style.left=r.left+'px';lens.style.width=r.width+'px';if(!animate)requestAnimationFrame(()=>{lens.style.transition=''})};
- const initGlass=()=>{
-  snapTo(activeIndex,false);
-  liquidGL({target:'#mobile-glass-lens',snapshot:'body',resolution:2,engine:'auto',zIndex:1001,refraction:0.016,aberration:1,bevelDepth:0.014,bevelWidth:0.071,frost:0,shadow:true,specular:true,reveal:'none',tilt:false,draggable:true,interaction:'fluid',interactionStrength:0.5,interactionRadius:3,interactionViscosity:0.25,magnify:1.05,tint:'rgba(234,234,236,0.24)',on:{
-   dragstart:()=>{lastX=null;dock.classList.add('nav-glass-dragging')},
-   drag:(lensRef,info)=>{if(lastX!==null){const stretch=Math.min(Math.abs(info.clientX-lastX)*0.02,0.35);lens.style.width=(tabRect(activeIndex).width*(1+stretch))+'px'}lastX=info.clientX},
-   dragend:(lensRef,info)=>{
-    const bounds=lens.getBoundingClientRect();
-    const center=bounds.left+bounds.width/2;
-    const restingLeft=lens.offsetLeft+info.x;
-    const chosen=nearestIndex(center);
-    lensRef.clearDrag();
-    lens.style.left=restingLeft+'px';
-    lens.style.transform='';
-    dock.classList.remove('nav-glass-dragging');
-    lastX=null;
-    requestAnimationFrame(()=>{snapTo(chosen,true);choices[chosen]?.click()});
-   }
-  }});
-  liquidGL.registerDynamic(choices);
+ const tabRect=i=>{
+  const el=choices[i];
+  return {left:el.offsetLeft,width:el.offsetWidth,center:el.offsetLeft+el.offsetWidth/2};
  };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGlass,{once:true});else initGlass();
- choices.forEach((item,i)=>item.addEventListener('click',()=>snapTo(i,true)));
- window.addEventListener('resize',()=>snapTo(activeIndex,false),{passive:true});
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('mobile-filter-open','mobile-search-open')})})();</script>
+ const nearestIndex=x=>{
+  let best=0,distance=Infinity;
+  choices.forEach((el,i)=>{
+   const r=el.getBoundingClientRect();
+   const d=Math.abs(r.left+r.width/2-x);
+   if(d<distance){distance=d;best=i;}
+  });
+  return best;
+ };
+ const snapTo=(i,animate=true)=>{
+  if(!choices[i]||!lens)return;
+  activeIndex=i;
+  const r=tabRect(i);
+  lens.style.transition=animate?'':'none';
+  lens.style.left=r.left+'px';
+  lens.style.width=r.width+'px';
+  if(!animate)requestAnimationFrame(()=>{lens.style.transition='';});
+ };
+ if(dock){
+  choices=[...dock.querySelectorAll('a,button')];
+  lens=dock.querySelector('#mobile-glass-lens');
+  const path=location.pathname;
+  choices.filter(el=>el.tagName==='A').forEach(link=>{
+   const href=link.getAttribute('href')||'';
+   let active=href==='/library'&&path==='/library';
+   if(path==='/'&&href.startsWith('/?type=')){
+    const type=new URLSearchParams(location.search).get('type')||'mod';
+    active=href==='/?type='+type;
+   }
+   link.removeAttribute('aria-current');
+   link.classList.toggle('is-current',active);
+   if(active)link.setAttribute('aria-current','page');
+  });
+  searchButton?.classList.toggle('is-current',body.classList.contains('mobile-search-open'));
+  activeIndex=Math.max(0,choices.findIndex(el=>el.matches('[aria-current="page"],.is-current')));
+  choices.forEach((item,i)=>item.addEventListener('click',()=>snapTo(i,true)));
+  if(lens&&typeof window.liquidGL==='function'){
+   const initGlass=()=>{
+    snapTo(activeIndex,false);
+    window.liquidGL({
+     target:'#mobile-glass-lens',
+     snapshot:'body',
+     resolution:2,
+     engine:'auto',
+     zIndex:1001,
+     refraction:0.016,
+     aberration:1,
+     bevelDepth:0.014,
+     bevelWidth:0.071,
+     frost:0,
+     shadow:true,
+     specular:true,
+     reveal:'none',
+     tilt:false,
+     draggable:true,
+     interaction:'fluid',
+     interactionStrength:0.5,
+     interactionRadius:3,
+     interactionViscosity:0.25,
+     magnify:1.05,
+     tint:'rgba(234,234,236,0.24)',
+     on:{
+      dragstart:()=>{
+       lastX=null;
+       dock.classList.add('nav-glass-dragging');
+      },
+      drag:(lensRef,info)=>{
+       if(lastX!==null){
+        const stretch=Math.min(Math.abs(info.clientX-lastX)*0.02,0.35);
+        lens.style.width=(tabRect(activeIndex).width*(1+stretch))+'px';
+       }
+       lastX=info.clientX;
+      },
+      dragend:(lensRef,info)=>{
+       const bounds=lens.getBoundingClientRect();
+       const center=bounds.left+bounds.width/2;
+       const restingLeft=lens.offsetLeft+info.x;
+       const chosen=nearestIndex(center);
+       lensRef.clearDrag();
+       lens.style.left=restingLeft+'px';
+       lens.style.transform='';
+       dock.classList.remove('nav-glass-dragging');
+       lastX=null;
+       requestAnimationFrame(()=>{
+        snapTo(chosen,true);
+        choices[chosen]?.click();
+       });
+      }
+     }
+    });
+    window.liquidGL.registerDynamic(choices);
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGlass,{once:true});
+   else initGlass();
+  }else if(lens){
+   snapTo(activeIndex,false);
+  }
+  window.addEventListener('resize',()=>snapTo(activeIndex,false),{passive:true});
+ }
+ let lastY=window.scrollY||0;
+ let ticking=false;
+ const onScroll=()=>{
+  if(ticking)return;
+  ticking=true;
+  requestAnimationFrame(()=>{
+   const y=window.scrollY||0;
+   const down=y>lastY+3;
+   const up=y<lastY-3;
+   const search=document.querySelector('.discover-page .main-search');
+   if(search){
+    search.classList.toggle('search-scroll-hidden',y>90&&down);
+    if(y<35||up)search.classList.remove('search-scroll-hidden');
+   }
+   if(filter){
+    filter.classList.toggle('filter-scroll-hidden',y>60&&down);
+    if(y<25||up)filter.classList.remove('filter-scroll-hidden');
+   }
+   lastY=y;
+   ticking=false;
+  });
+ };
+ window.addEventListener('scroll',onScroll,{passive:true});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')body.classList.remove('mobile-filter-open','mobile-search-open');
+ });
+})();
+</script>
 <script>(()=>{let sx=0,sy=0;const body=document.body;const close=()=>body.classList.remove('mobile-filter-open','mobile-rail-open');document.addEventListener('touchstart',e=>{if(innerWidth>800||!e.touches.length)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',e=>{if(innerWidth>800||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.25)return;if(sx<80&&dx>0){body.classList.remove('mobile-rail-open');body.classList.add('mobile-filter-open')}else if(sx>innerWidth-80&&dx<0){body.classList.remove('mobile-filter-open');body.classList.add('mobile-rail-open')}else if(body.classList.contains('mobile-filter-open')&&dx<0)close();else if(body.classList.contains('mobile-rail-open')&&dx>0)close()},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();</script>
 <div class="app-shell">
   <main class="container">{% block content %}{% endblock %}</main>
