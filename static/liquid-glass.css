@@ -343,7 +343,7 @@ body.liquid-glass .settings-glass-row {
 
 /* Apple-inspired system layer: typography, rhythm, shape and control language.
    SF is supplied by Apple operating systems; other platforms use their native UI font. */
-:root {
+body.liquid-glass.resonance-app {
   --res-type: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --res-radius-xs: 9px;
   --res-radius-sm: 12px;
@@ -806,4 +806,11 @@ body.liquid-glass.resonance-app.discover-page .results-heading h1 { color:#20242
   body.liquid-glass.resonance-app *,body.liquid-glass.resonance-app *::before,body.liquid-glass.resonance-app *::after {
     animation-duration:.01ms !important; transition-duration:.01ms !important;
   }
+}
+
+/* The current destination is a subtle filled row, not a second glass layer. */
+body.liquid-glass.resonance-app .resonance-global-sidebar :is(.discover-side-link.active,.discover-side-link[aria-current="page"],.global-recent-link.active) {
+  color:#c32960 !important;
+  background:rgba(255,255,255,.78) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 2px 7px rgba(30,40,55,.06) !important;
 }
