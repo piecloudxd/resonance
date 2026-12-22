@@ -1873,3 +1873,25 @@ body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-r
     -webkit-touch-callout: none !important;
   }
 }
+
+
+/* Real liquidGL lens target: the upstream WebGL/WebGPU renderer paints the
+   refractive surface; this element is the draggable interaction hit-area. */
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav { position:fixed !important; isolation:isolate !important; }
+  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    position:absolute !important;
+    top:4px !important; bottom:4px !important; left:0;
+    width:44px; z-index:300 !important; display:block !important;
+    box-sizing:border-box !important; border:0 !important;
+    border-radius:999px !important; background:transparent !important;
+    box-shadow:none !important; -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important; pointer-events:auto !important;
+    touch-action:none !important; will-change:left,width,transform !important;
+    transition:left .7s cubic-bezier(.34,1.56,.64,1),width .7s cubic-bezier(.34,1.56,.64,1) !important;
+  }
+  body.resonance-app .mobile-glass-nav.nav-glass-dragging .mobile-glass-lens {
+    transition:none !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button) { position:relative !important; z-index:2 !important; }
+}
