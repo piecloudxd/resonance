@@ -2544,3 +2544,32 @@ body.light-theme.resonance-app .site-header {
     border-radius: 999px !important;
   }
 }
+
+
+/* Glisse TabBar shape correction.
+   Keep the actual track, its glass face, and its moving lens as capsules.
+   Earlier dock overrides flattened the tab corners and could leave the
+   component's glass face looking like a rectangular slab. */
+@media (max-width: 800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
+    box-sizing: border-box !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    padding: 4px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    overflow: visible !important;
+    clip-path: none !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-bar-glass {
+    inset: 0 !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-lens {
+    border-radius: 999px !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab {
+    border-radius: 999px !important;
+  }
+}
