@@ -1494,3 +1494,18 @@ body.liquid-glass.resonance-app .site-header {
 body.light-theme.liquid-glass.resonance-app .site-header {
   background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.42)),rgba(218,230,247,.50) !important;
 }
+
+
+/* Revert the squircle/corner-smoothing pass; restore the prior rounded geometry. */
+body.liquid-glass.resonance-app :is(.site-header,.pj-tabs,.resonance-settings-dialog,.resonance-global-sidebar.discover-shared-sidebar) { border-radius:25px !important; }
+body.liquid-glass.resonance-app :is(.project-row,.pack-card,.filter-section,.pj-card,.create-card,.version-card,.release-card,.pk-row,.pk-release,.discover-nav-panel,.discover-recent-panel) { border-radius:18px !important; }
+body.liquid-glass.resonance-app :is(input,select,textarea,.filter-inline-search,.filter-select,.settings-glass-row) { border-radius:13px !important; }
+body.liquid-glass.resonance-app .pj-tabs a { border-radius:999px !important; }
+body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !important; }
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav { border-radius:999px !important; }
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) { border-radius:999px !important; }
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],.nav-current,.active) { border-radius:999px !important; }
+  body.liquid-glass.resonance-app .mobile-glass-filter-trigger { border-radius:50% !important; }
+  body.liquid-glass.resonance-app.discover-page .main-search { border-radius:999px !important; }
+}
