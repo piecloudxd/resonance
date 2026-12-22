@@ -2317,3 +2317,41 @@ body.light-theme.resonance-app .site-header {
     color:inherit !important;
   }
 }
+
+
+/* Correct LiquidGL dock compositing: keep the dock out of its own stacking
+   context so the renderer canvas can sit between the frosted base and controls.
+   Canvas z-index is 1002 (liquidGL option zIndex 1003). */
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav {
+    z-index:auto !important;
+    isolation:auto !important;
+    background:transparent !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  body.resonance-app .mobile-glass-nav::before {
+    z-index:1001 !important;
+    pointer-events:none !important;
+  }
+  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    z-index:1002 !important;
+    background:transparent !important;
+    background-image:none !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    pointer-events:none !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button) {
+    position:relative !important;
+    z-index:1003 !important;
+    color:inherit !important;
+    background:transparent !important;
+    background-image:none !important;
+    box-shadow:none !important;
+  }
+}
