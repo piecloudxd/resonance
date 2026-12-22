@@ -643,3 +643,167 @@ body.resonance-app.discover-page .main-search input {
     font-size: 20px !important;
   }
 }
+
+/* -------------------------------------------------------------------------
+   Liquid Glass refinement — regular material, light adaptive appearance.
+   Glass is restricted to the functional/navigation layer. Content cards use
+   standard opaque materials, matching Apple's hierarchy guidance.
+   ------------------------------------------------------------------------- */
+body.liquid-glass.resonance-app {
+  color-scheme: light;
+  --lg-ink: #171a20;
+  --lg-muted: #666d78;
+  --lg-accent: #c32960;
+  --lg-glass-fill: rgba(250,252,255,.68);
+  --lg-glass-edge: rgba(255,255,255,.82);
+  --lg-glass-shadow: 0 16px 42px rgba(25,35,52,.16), 0 2px 8px rgba(25,35,52,.08);
+  --lg-content: rgba(255,255,255,.94);
+  --lg-content-edge: rgba(25,35,52,.09);
+  color: var(--lg-ink) !important;
+  background-color: #e9edf2 !important;
+  background-image:
+    radial-gradient(ellipse 44rem 30rem at 8% 5%, rgba(255,255,255,.94), transparent 72%),
+    radial-gradient(ellipse 42rem 28rem at 92% 20%, rgba(194,213,237,.72), transparent 72%),
+    radial-gradient(ellipse 36rem 26rem at 52% 100%, rgba(233,214,224,.52), transparent 72%),
+    linear-gradient(145deg,#e8edf3,#f5f4f2 52%,#e8edf1) !important;
+  background-attachment: fixed !important;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  letter-spacing: -.012em !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.liquid-glass.resonance-app :is(button,input,select,textarea) { font-family: inherit !important; }
+body.liquid-glass.resonance-app :is(h1,h2,h3,h4,p,small,label,summary,a,button,li,dt,dd,span,strong) { font-family: inherit; }
+body.liquid-glass.resonance-app :is(h1,h2,h3,h4,.project-name,.pj-heading) { color:#171a20 !important; }
+body.liquid-glass.resonance-app :is(.project-description,.pj-heading>p,.section-subtitle,.project-meta,.pj-stats,.mr-breadcrumb,.pj-kv,.pj-links,.pj-members,.global-side-note) { color:#626b78 !important; }
+
+/* Regular Liquid Glass: milky, context-aware translucency with a bright edge,
+   layered highlight and soft shadow. Do not use this on content cards. */
+body.liquid-glass.resonance-app .site-header,
+body.liquid-glass.resonance-app .pj-tabs,
+body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar,
+body.liquid-glass.resonance-app .resonance-settings-dialog,
+body.liquid-glass.resonance-app .discover>div {
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.48) 48%,rgba(240,246,255,.54)),
+    var(--lg-glass-fill) !important;
+  border: 1px solid var(--lg-glass-edge) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(175%) !important;
+  backdrop-filter: blur(30px) saturate(175%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.32), var(--lg-glass-shadow) !important;
+}
+body.liquid-glass.resonance-app .site-header {
+  position: sticky !important; top: 10px !important;
+  width: min(calc(100% - 32px),1280px) !important;
+  margin: 10px auto 22px !important;
+  border-radius: 25px !important;
+  overflow: visible !important;
+}
+body.liquid-glass.resonance-app .header-inner { min-height: 64px !important; padding: 0 18px !important; }
+body.liquid-glass.resonance-app :is(.header-brand,.primary-nav a,.primary-nav summary,.header-create,.settings-button) { border-radius: 999px !important; }
+body.liquid-glass.resonance-app :is(.header-brand,.primary-nav a,.primary-nav summary,.settings-button) { color:#20242c !important; }
+body.liquid-glass.resonance-app :is(.primary-nav a:hover,.primary-nav summary:hover,.header-create:hover,.settings-button:hover) {
+  background: rgba(255,255,255,.62) !important;
+  box-shadow: inset 0 1px 0 #fff,0 3px 12px rgba(30,40,55,.09) !important;
+}
+body.liquid-glass.resonance-app .primary-nav .nav-current {
+  background: rgba(255,255,255,.78) !important;
+  color: var(--lg-accent) !important;
+  box-shadow: inset 0 1px 0 #fff,0 2px 8px rgba(30,40,55,.08) !important;
+}
+body.liquid-glass.resonance-app .discover>div {
+  top:calc(100% + 10px) !important; padding:8px !important; border-radius:21px !important;
+}
+body.liquid-glass.resonance-app .discover>div a { color:#252a33 !important; border-radius:13px !important; }
+body.liquid-glass.resonance-app .discover>div a:hover { background:rgba(255,255,255,.72) !important; }
+
+/* Floating navigation sidebar — one continuous pane, not nested glass cards. */
+body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar {
+  border-radius:26px !important;
+}
+body.liquid-glass.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-recent-panel) {
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+body.liquid-glass.resonance-app .resonance-global-sidebar :is(h2,.discover-side-link,.global-recent-link) { color:#252a33 !important; }
+body.liquid-glass.resonance-app .resonance-global-sidebar :is(.discover-side-link,.global-recent-link) {
+  border-radius:13px !important; transition:background .18s ease,color .18s ease,transform .18s ease !important;
+}
+body.liquid-glass.resonance-app .resonance-global-sidebar :is(.discover-side-link:hover,.global-recent-link:hover) {
+  background:rgba(255,255,255,.58) !important;
+}
+body.liquid-glass.resonance-app .resonance-global-sidebar .discover-side-link[aria-current="page"] {
+  color:var(--lg-accent) !important; background:rgba(255,255,255,.64) !important;
+}
+
+/* Content remains on standard materials: solid enough for reading, quiet
+   enough to let navigation and media carry the visual depth. */
+body.liquid-glass.resonance-app :is(.pj-header,.pj-main>.pj-card,.pj-main .pj-card,.pj-card,.project-row,.pack-card,.filter-section,.create-section,.create-card,.version-card,.release-card,.pk-row,.pk-release,.pk-search,.pj-files li,.loading-state,.empty-pack,.discover-nav-panel,.discover-recent-panel) {
+  color:#20242c !important;
+  background:var(--lg-content) !important;
+  border:1px solid var(--lg-content-edge) !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  box-shadow:0 3px 14px rgba(26,36,52,.055) !important;
+}
+body.liquid-glass.resonance-app :is(.project-row,.pack-card,.filter-section,.pj-card,.create-card,.version-card,.release-card,.pk-row,.pk-release) { border-radius:19px !important; }
+body.liquid-glass.resonance-app .pj-header { border-radius:23px !important; }
+body.liquid-glass.resonance-app :is(.project-row:hover,.pack-card:hover) { background:#fff !important; border-color:rgba(70,95,135,.2) !important; box-shadow:0 7px 22px rgba(26,36,52,.09) !important; }
+body.liquid-glass.resonance-app :is(.project-description,.pj-heading>p,.markdown-body,.section-subtitle) { color:#525c6a !important; }
+
+/* Tabs are one floating control group; the selected item is a thin overlay. */
+body.liquid-glass.resonance-app .pj-tabs {
+  display:flex !important; width:fit-content; max-width:100%; gap:5px !important;
+  padding:6px !important; border-radius:999px !important; overflow-x:auto !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(246,249,253,.60)) !important;
+}
+body.liquid-glass.resonance-app .pj-tabs a {
+  min-height:38px; padding:0 17px !important; border:1px solid transparent !important;
+  border-radius:999px !important; color:#515967 !important; background:transparent !important;
+}
+body.liquid-glass.resonance-app .pj-tabs a:hover { background:rgba(255,255,255,.66) !important; color:#20242c !important; }
+body.liquid-glass.resonance-app .pj-tabs a.active {
+  background:rgba(255,255,255,.92) !important; color:var(--lg-accent) !important;
+  border-color:rgba(255,255,255,.96) !important;
+  box-shadow:0 2px 8px rgba(26,36,52,.11),inset 0 1px 0 #fff !important;
+}
+
+/* Controls get a restrained glass response; ordinary content controls stay clear. */
+body.liquid-glass.resonance-app :is(.settings-button,.header-create,.action-button,.pj-btn,.load-more,.view-toggle,.category-tab) {
+  border:1px solid rgba(255,255,255,.86) !important; border-radius:999px !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(239,244,250,.68)) !important;
+  color:#252a33 !important; box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(25,35,52,.08) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%) !important; backdrop-filter:blur(18px) saturate(160%) !important;
+}
+body.liquid-glass.resonance-app :is(.pj-btn.primary,.action-button) {
+  color:#fff !important; background:linear-gradient(180deg,#d64b7b,#b92359) !important;
+  border-color:rgba(255,255,255,.5) !important;
+}
+body.liquid-glass.resonance-app :is(input,select,textarea,.filter-inline-search,.filter-select,.main-search) {
+  color:#20242c !important; background:rgba(255,255,255,.86) !important;
+  border:1px solid rgba(35,48,68,.15) !important; border-radius:13px !important;
+  box-shadow:inset 0 1px 2px rgba(30,40,55,.045) !important;
+}
+body.liquid-glass.resonance-app :is(input,textarea)::placeholder { color:#8992a0 !important; }
+body.liquid-glass.resonance-app .resonance-settings-dialog { color:#20242c !important; border-radius:27px !important; }
+body.liquid-glass.resonance-app .settings-glass-row { background:rgba(255,255,255,.54) !important; border:1px solid rgba(255,255,255,.8) !important; border-radius:17px !important; }
+body.liquid-glass.resonance-app :is(a,button,summary,input,select,textarea):focus-visible { outline:2px solid rgba(194,41,96,.8) !important; outline-offset:3px !important; }
+body.liquid-glass.resonance-app .main-search { min-height:48px !important; height:48px !important; border-radius:17px !important; }
+body.liquid-glass.resonance-app.discover-page #results-status { color:#737d8b !important; }
+body.liquid-glass.resonance-app.discover-page .results-heading h1 { color:#20242c !important; }
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app .site-header { top:6px !important; width:calc(100% - 14px) !important; margin:6px auto 14px !important; border-radius:20px !important; }
+  body.liquid-glass.resonance-app .header-inner { min-height:56px !important; padding:0 10px !important; gap:7px !important; }
+  body.liquid-glass.resonance-app .pj-tabs { width:100% !important; border-radius:19px !important; margin-bottom:14px !important; }
+  body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar { border-radius:21px !important; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  body.liquid-glass.resonance-app :is(.site-header,.pj-tabs,.discover>div,.resonance-global-sidebar.discover-shared-sidebar,.resonance-settings-dialog) {
+    background:rgba(248,250,253,.97) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.liquid-glass.resonance-app *,body.liquid-glass.resonance-app *::before,body.liquid-glass.resonance-app *::after {
+    animation-duration:.01ms !important; transition-duration:.01ms !important;
+  }
+}
