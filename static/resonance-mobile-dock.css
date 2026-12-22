@@ -9,7 +9,7 @@
     left: 50% !important;
     right: auto !important;
     bottom: calc(10px + env(safe-area-inset-bottom)) !important;
-    width: min(560px, calc(100vw - 28px)) !important;
+    width: min(520px, calc(100vw - 28px)) !important;
     max-width: calc(100vw - 28px) !important;
     height: auto !important;
     min-height: 0 !important;
@@ -35,8 +35,19 @@
   }
 
   body.liquid-glass.resonance-app #mobile-glisse-root {
+    display: flex !important;
+    justify-content: center !important;
     width: 100% !important;
-    max-width: 100% !important;
+    min-width: 0 !important;
+    max-width: 520px !important;
+  }
+
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    box-sizing: border-box !important;
   }
 
   body.liquid-glass.resonance-app .app-shell {
