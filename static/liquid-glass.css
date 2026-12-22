@@ -354,7 +354,7 @@ body.liquid-glass .settings-glass-row {
   --res-text: #f5f6fa;
   --res-muted: #aeb6c4;
 }
-body.resonance-app {
+body.liquid-glass.resonance-app {
   font-family: var(--res-type) !important;
   font-size: 15px !important;
   line-height: 1.5 !important;
@@ -363,97 +363,97 @@ body.resonance-app {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-body.resonance-app :is(button,input,select,textarea) {
+body.liquid-glass.resonance-app :is(button,input,select,textarea) {
   font-family: inherit !important;
   font-size: inherit;
   letter-spacing: inherit;
 }
-body.resonance-app :is(h1,h2,h3,h4,p,small,label,summary,a,button,li,dt,dd,span,strong) {
+body.liquid-glass.resonance-app :is(h1,h2,h3,h4,p,small,label,summary,a,button,li,dt,dd,span,strong) {
   font-family: inherit;
 }
-body.resonance-app h1 {
+body.liquid-glass.resonance-app h1 {
   font-size: clamp(1.85rem, 3vw, 2.5rem) !important;
   line-height: 1.08 !important;
   font-weight: 700 !important;
   letter-spacing: -.045em !important;
 }
-body.resonance-app h2 {
+body.liquid-glass.resonance-app h2 {
   font-size: clamp(1.15rem, 1.55vw, 1.45rem) !important;
   line-height: 1.22 !important;
   font-weight: 650 !important;
   letter-spacing: -.032em !important;
 }
-body.resonance-app h3 {
+body.liquid-glass.resonance-app h3 {
   font-size: 1.05rem !important;
   line-height: 1.3 !important;
   font-weight: 650 !important;
   letter-spacing: -.02em !important;
 }
-body.resonance-app :is(.project-name,.pj-heading h1,.results-heading h1) {
+body.liquid-glass.resonance-app :is(.project-name,.pj-heading h1,.results-heading h1) {
   font-weight: 680 !important;
   letter-spacing: -.035em !important;
 }
-body.resonance-app :is(.project-description,.pj-heading>p,.markdown-body,.section-subtitle) {
+body.liquid-glass.resonance-app :is(.project-description,.pj-heading>p,.markdown-body,.section-subtitle) {
   font-size: 14px !important;
   line-height: 1.65 !important;
 }
-body.resonance-app :is(.project-meta,.pj-stats,.mr-breadcrumb,.pj-kv,.pj-links,.pj-members) {
+body.liquid-glass.resonance-app :is(.project-meta,.pj-stats,.mr-breadcrumb,.pj-kv,.pj-links,.pj-members) {
   font-size: 12px !important;
   line-height: 1.5 !important;
 }
-body.resonance-app :is(.chip,.pj-tag,.pj-chip,.pj-count) {
+body.liquid-glass.resonance-app :is(.chip,.pj-tag,.pj-chip,.pj-count) {
   font-size: 12px !important;
   line-height: 1.35 !important;
   letter-spacing: -.005em;
 }
-body.resonance-app .site-header {
+body.liquid-glass.resonance-app .site-header {
   font-size: 14px !important;
 }
-body.resonance-app :is(.primary-nav a,.primary-nav summary,.header-create,.settings-button) {
+body.liquid-glass.resonance-app :is(.primary-nav a,.primary-nav summary,.header-create,.settings-button) {
   font-size: 13px !important;
   font-weight: 600 !important;
 }
-body.resonance-app :is(.pj-btn,.action-button,.load-more,.view-toggle,.category-tab) {
+body.liquid-glass.resonance-app :is(.pj-btn,.action-button,.load-more,.view-toggle,.category-tab) {
   min-height: 40px;
   font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: -.01em;
 }
-body.resonance-app :is(input,select,textarea,.main-search) {
+body.liquid-glass.resonance-app :is(input,select,textarea,.main-search) {
   min-height: 42px;
   font-size: 14px !important;
 }
-body.resonance-app :is(.project-row,.pack-card,.filter-section,.pj-card,.create-card,.version-card,.release-card,.pk-row,.pk-release) {
+body.liquid-glass.resonance-app :is(.project-row,.pack-card,.filter-section,.pj-card,.create-card,.version-card,.release-card,.pk-row,.pk-release) {
   border-radius: var(--res-radius-lg) !important;
 }
-body.resonance-app :is(.project-icon,.pj-icon,.pack-cover,.pk-row-icon,.pj-members img,.pj-avatar) {
+body.liquid-glass.resonance-app :is(.project-icon,.pj-icon,.pack-cover,.pk-row-icon,.pj-members img,.pj-avatar) {
   border-radius: var(--res-radius-md) !important;
 }
-body.resonance-app :is(button,input,select,textarea,.pj-btn,.action-button,.load-more,.view-toggle,.category-tab) {
+body.liquid-glass.resonance-app :is(button,input,select,textarea,.pj-btn,.action-button,.load-more,.view-toggle,.category-tab) {
   border-radius: var(--res-radius-sm);
 }
-body.resonance-app .project-row {
+body.liquid-glass.resonance-app .project-row {
   padding: 16px !important;
   gap: 14px !important;
 }
-body.resonance-app .project-main { gap: 7px !important; }
-body.resonance-app .project-results { gap: 12px !important; }
-body.resonance-app .filter-sidebar,
-body.resonance-app .results-column { gap: 12px !important; }
-body.resonance-app .filter-section,
-body.resonance-app .pj-card,
-body.resonance-app .create-card { padding: 18px !important; }
-body.resonance-app .pj-heading h1 { font-size: clamp(1.8rem, 3vw, 2.25rem) !important; }
-body.resonance-app .pj-tabs a { font-size: 13px !important; font-weight: 600 !important; }
-body.resonance-app .markdown-body { font-size: 15px !important; line-height: 1.72 !important; }
-body.resonance-app .markdown-body :is(h1,h2,h3) { line-height: 1.25 !important; }
-body.resonance-app :is(.project-row,.pack-card,.filter-section,.pj-card,.create-card) {
+body.liquid-glass.resonance-app .project-main { gap: 7px !important; }
+body.liquid-glass.resonance-app .project-results { gap: 12px !important; }
+body.liquid-glass.resonance-app .filter-sidebar,
+body.liquid-glass.resonance-app .results-column { gap: 12px !important; }
+body.liquid-glass.resonance-app .filter-section,
+body.liquid-glass.resonance-app .pj-card,
+body.liquid-glass.resonance-app .create-card { padding: 18px !important; }
+body.liquid-glass.resonance-app .pj-heading h1 { font-size: clamp(1.8rem, 3vw, 2.25rem) !important; }
+body.liquid-glass.resonance-app .pj-tabs a { font-size: 13px !important; font-weight: 600 !important; }
+body.liquid-glass.resonance-app .markdown-body { font-size: 15px !important; line-height: 1.72 !important; }
+body.liquid-glass.resonance-app .markdown-body :is(h1,h2,h3) { line-height: 1.25 !important; }
+body.liquid-glass.resonance-app :is(.project-row,.pack-card,.filter-section,.pj-card,.create-card) {
   border-color: rgba(255,255,255,.10) !important;
 }
-body.resonance-app :is(a,button,summary,input,select,textarea) {
+body.liquid-glass.resonance-app :is(a,button,summary,input,select,textarea) {
   transition-duration: .18s;
 }
-body.resonance-app :is(a,button,summary,input,select,textarea):focus-visible {
+body.liquid-glass.resonance-app :is(a,button,summary,input,select,textarea):focus-visible {
   outline: 2px solid rgba(139,188,255,.9) !important;
   outline-offset: 3px !important;
 }
