@@ -2088,3 +2088,29 @@ body.resonance-app .header-actions .settings-button {
     box-shadow:inset 0 1px 0 rgba(255,255,255,.22) !important;
   }
 }
+
+
+/* Visible full-surface frost: the entire navigation pane must blur its backdrop,
+   while liquidGL adds refraction and specular highlights on top. */
+body.resonance-app .site-header {
+  background:rgba(25,32,44,.30) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(185%) !important;
+  backdrop-filter:blur(26px) saturate(185%) !important;
+}
+body.light-theme.resonance-app .site-header {
+  background:rgba(240,245,253,.34) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(185%) !important;
+  backdrop-filter:blur(26px) saturate(185%) !important;
+}
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav {
+    background:rgba(25,32,44,.30) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(185%) !important;
+    backdrop-filter:blur(26px) saturate(185%) !important;
+  }
+  body.light-theme.resonance-app .mobile-glass-nav {
+    background:rgba(240,245,253,.34) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(185%) !important;
+    backdrop-filter:blur(26px) saturate(185%) !important;
+  }
+}
