@@ -2358,8 +2358,8 @@ body.light-theme.resonance-app .site-header {
 
 
 /* Mobile dock: render the full navigation surface with liquidGL.
-   Layer order: edge (1001), GPU glass canvas (1002), moving selection (1003),
-   and interactive controls (1004). */
+   The dock has z-index 160, so liquidGL's local canvas level is 842:
+   pane edge (841), GPU glass (842), moving selection (843), controls (844). */
 @media (max-width:800px) {
   body.liquid-glass.resonance-app .mobile-glass-nav {
     position:fixed !important;
@@ -2377,7 +2377,7 @@ body.light-theme.resonance-app .site-header {
     display:block !important;
     position:absolute !important;
     inset:0 !important;
-    z-index:1001 !important;
+    z-index:841 !important;
     pointer-events:none !important;
     border-radius:inherit !important;
     background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.045) 48%,rgba(255,255,255,.09)),rgba(23,30,42,.20) !important;
@@ -2392,7 +2392,7 @@ body.light-theme.resonance-app .site-header {
   }
   body.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
     position:absolute !important;
-    z-index:1003 !important;
+    z-index:843 !important;
     top:4px !important;
     bottom:4px !important;
     display:block !important;
@@ -2412,7 +2412,7 @@ body.light-theme.resonance-app .site-header {
   }
   body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
     position:relative !important;
-    z-index:1004 !important;
+    z-index:844 !important;
     background:transparent !important;
     background-image:none !important;
     box-shadow:none !important;
