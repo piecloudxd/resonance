@@ -119,7 +119,9 @@ if(dock){
  const initial=choices.find(el=>el.matches('[aria-current="page"],.is-current'))||choices[0];
  requestAnimationFrame(()=>moveLens(initial,false));
  dock.addEventListener('click',e=>{
-  if(suppressClick){e.preventDefault();e.stopPropagation();return}
+  /* Permit our deliberate .click() on release, but swallow the browser's
+     duplicate trusted click after the handled touch gesture. */
+  if(suppressClick&&e.isTrusted){e.preventDefault();e.stopPropagation();return}
   const item=e.target.closest('a,button');if(item&&choices.includes(item))moveLens(item,true);
  },true);
  dock.addEventListener('touchstart',e=>{
