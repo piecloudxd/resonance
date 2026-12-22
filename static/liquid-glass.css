@@ -1895,3 +1895,22 @@ body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-r
   }
   body.resonance-app .mobile-glass-nav :is(a,button) { position:relative !important; z-index:2 !important; }
 }
+
+
+/* The moving liquidGL lens is the only selected-tab highlight.
+   Neutralize legacy per-item active pills left by earlier dock styles. */
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-scrub-target),
+  body.resonance-app .mobile-glass-nav :is(a,button):active {
+    background:transparent !important;
+    box-shadow:none !important;
+    outline:0 !important;
+    transform:none !important;
+    filter:none !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button)::before,
+  body.resonance-app .mobile-glass-nav :is(a,button)::after {
+    content:none !important;
+    display:none !important;
+  }
+}
