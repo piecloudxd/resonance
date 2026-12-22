@@ -2035,3 +2035,56 @@ body.light-theme.resonance-app .primary-nav details > div {
   body.resonance-app .mobile-glass-nav :is(a,button) { z-index:2 !important; }
   body.resonance-app .mobile-glass-nav .mobile-glass-lens { z-index:3 !important; }
 }
+
+
+/* The liquidGL shader now covers the navigation containers themselves.
+   Remove the CSS-only glass facsimile so there is one real glass surface. */
+body.resonance-app .site-header {
+  z-index:1000 !important;
+  background:transparent !important;
+  background-image:none !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+body.resonance-app .primary-nav {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+body.resonance-app .primary-nav > a:hover,
+body.resonance-app .primary-nav > details[open] > summary,
+body.resonance-app .primary-nav > details > summary:hover {
+  background:rgba(255,255,255,.10) !important;
+  box-shadow:none !important;
+}
+body.resonance-app .header-actions .header-create,
+body.resonance-app .header-actions .settings-button {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav {
+    z-index:1000 !important;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  body.resonance-app .mobile-glass-nav::before {
+    content:none !important;
+    display:none !important;
+  }
+  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    background:rgba(255,255,255,.10) !important;
+    border:1px solid rgba(255,255,255,.22) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22) !important;
+  }
+}
