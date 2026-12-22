@@ -2392,23 +2392,23 @@ body.light-theme.resonance-app .site-header {
   }
   body.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
     position:absolute !important;
-    z-index:843 !important;
+    z-index:842 !important;
     top:4px !important;
     bottom:4px !important;
     display:block !important;
     pointer-events:none !important;
-    border:1px solid rgba(255,255,255,.42) !important;
+    border:0 !important;
     border-radius:999px !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.10) 58%,rgba(255,255,255,.18)) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 2px 9px rgba(0,0,0,.12) !important;
+    background:transparent !important;
+    box-shadow:none !important;
     -webkit-backdrop-filter:none !important;
     backdrop-filter:none !important;
     transition:left .7s cubic-bezier(.34,1.56,.64,1),width .7s cubic-bezier(.34,1.56,.64,1) !important;
   }
   body.light-theme.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    border-color:rgba(255,255,255,.78) !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48) 58%,rgba(255,255,255,.66)) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 2px 9px rgba(45,60,85,.10) !important;
+    border-color:transparent !important;
+    background:transparent !important;
+    box-shadow:none !important;
   }
   body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
     position:relative !important;
