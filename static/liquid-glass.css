@@ -2260,3 +2260,60 @@ body.light-theme.resonance-app .site-header {
     transform:none !important;
   }
 }
+
+
+/* Mobile dock must sit above liquidGL's shared canvas so labels and icons
+   remain readable. Keep the full frosted pane; the GPU lens stays visible
+   through its translucent material as the single moving highlight. */
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav {
+    z-index:1003 !important;
+    isolation:isolate !important;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  body.resonance-app .mobile-glass-nav::before {
+    z-index:0 !important;
+    pointer-events:none !important;
+    border:1px solid rgba(255,255,255,.30) !important;
+    background:
+      linear-gradient(155deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 48%,rgba(255,255,255,.10)),
+      rgba(23,30,42,.24) !important;
+    box-shadow:
+      inset 0 1.2px 0 rgba(255,255,255,.34),
+      inset 0 -1px 0 rgba(0,0,0,.08),
+      0 12px 32px rgba(0,0,0,.20),
+      0 2px 8px rgba(0,0,0,.09) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(190%) contrast(112%) !important;
+    backdrop-filter:blur(26px) saturate(190%) contrast(112%) !important;
+  }
+  body.light-theme.resonance-app .mobile-glass-nav::before {
+    border-color:rgba(255,255,255,.68) !important;
+    background:
+      linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.28) 48%,rgba(255,255,255,.44)),
+      rgba(230,237,248,.28) !important;
+    box-shadow:
+      inset 0 1.2px 0 rgba(255,255,255,.88),
+      inset 0 -1px 0 rgba(255,255,255,.30),
+      0 12px 32px rgba(45,60,85,.13),
+      0 2px 8px rgba(45,60,85,.07) !important;
+  }
+  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    z-index:1 !important;
+    background:transparent !important;
+    background-image:none !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    pointer-events:none !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button) {
+    position:relative !important;
+    z-index:2 !important;
+    color:inherit !important;
+  }
+}
