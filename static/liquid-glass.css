@@ -1402,3 +1402,95 @@ body.light-theme.liquid-glass.resonance-app .project-row .project-chips .categor
   body.liquid-glass.resonance-app .mobile-glass-nav,
   body.liquid-glass.resonance-app .mobile-glass-filter-trigger { display:none !important; }
 }
+
+
+/* Refined Liquid Glass mobile pass: denser active states, richer refraction,
+   always-available search that scroll-fades, and softer squircle geometry. */
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav {
+    bottom:calc(20px + env(safe-area-inset-bottom)) !important;
+    min-height:66px !important;
+    padding:5px 8px !important;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 48%,rgba(255,255,255,.18)),
+      rgba(36,48,66,.48) !important;
+    -webkit-backdrop-filter:blur(64px) saturate(240%) contrast(118%) brightness(112%) !important;
+    backdrop-filter:blur(64px) saturate(240%) contrast(118%) brightness(112%) !important;
+    border-color:rgba(255,255,255,.48) !important;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.24) !important;
+    border-radius:30px !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
+    min-height:48px !important;
+    padding:2px 4px !important;
+    border-radius:20px !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],.nav-current,.active) {
+    padding:1px 3px !important;
+    border-radius:16px !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.11)),rgba(155,185,230,.12) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 1px 5px rgba(0,0,0,.10) !important;
+  }
+  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav {
+    background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.38)),rgba(218,230,247,.42) !important;
+    -webkit-backdrop-filter:blur(64px) saturate(235%) contrast(112%) !important;
+    backdrop-filter:blur(64px) saturate(235%) contrast(112%) !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-filter-trigger {
+    transition:opacity .18s ease,transform .18s ease !important;
+    border-radius:16px !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.12)),rgba(35,47,65,.48) !important;
+    -webkit-backdrop-filter:blur(58px) saturate(235%) contrast(116%) !important;
+    backdrop-filter:blur(58px) saturate(235%) contrast(116%) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 8px 22px rgba(0,0,0,.20) !important;
+  }
+  body.liquid-glass.resonance-app.mobile-filter-open .mobile-glass-filter-trigger {
+    opacity:0 !important; visibility:hidden !important; pointer-events:none !important; transform:scale(.9) !important;
+  }
+  body.liquid-glass.resonance-app.discover-page .main-search {
+    display:flex !important;
+    position:sticky !important;
+    top:calc(8px + env(safe-area-inset-top)) !important;
+    z-index:120 !important;
+    margin:8px 0 14px !important;
+    border-radius:24px !important;
+    padding:0 14px !important;
+    border:1px solid rgba(255,255,255,.42) !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.09)),rgba(34,46,64,.48) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.54),0 -10px 24px rgba(0,0,0,.14),0 8px 22px rgba(0,0,0,.12) !important;
+    -webkit-backdrop-filter:blur(58px) saturate(230%) contrast(116%) !important;
+    backdrop-filter:blur(58px) saturate(230%) contrast(116%) !important;
+    animation:resonance-search-scroll-fade linear both !important;
+    animation-timeline:scroll(root block) !important;
+    animation-range:0px 180px !important;
+  }
+  body.liquid-glass.resonance-app.discover-page .main-search input {
+    background:transparent !important;color:inherit !important;border:0 !important;
+  }
+  body.dark-theme.liquid-glass.resonance-app.discover-page .main-search { color:#f4f7fc !important; }
+  body.light-theme.liquid-glass.resonance-app.discover-page .main-search {
+    color:#273247 !important;
+    background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.46)),rgba(218,230,247,.50) !important;
+    border-color:rgba(255,255,255,.78) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 -10px 24px rgba(36,55,86,.08),0 8px 22px rgba(36,55,86,.10) !important;
+  }
+  body.liquid-glass.resonance-app .app-shell { padding-bottom:calc(116px + env(safe-area-inset-bottom)) !important; }
+}
+body.liquid-glass.resonance-app :is(.site-header,.pj-tabs,.resonance-settings-dialog,.resonance-global-sidebar.discover-shared-sidebar,.project-row,.pack-card,.filter-section,.pj-card,.create-card,.version-card,.release-card,.pk-row,.pk-release,.discover-nav-panel,.discover-recent-panel) {
+  border-radius:30px !important;
+}
+body.liquid-glass.resonance-app :is(input,select,textarea,.filter-inline-search,.filter-select,.settings-glass-row) { border-radius:20px !important; }
+body.liquid-glass.resonance-app .pj-tabs a { padding:0 12px !important; border-radius:18px !important; }
+body.liquid-glass.resonance-app .pj-tabs a.active {
+  padding-left:10px !important;padding-right:10px !important;
+  border-radius:15px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 2px 7px rgba(0,0,0,.10) !important;
+}
+body.liquid-glass.resonance-app .site-header {
+  -webkit-backdrop-filter:blur(58px) saturate(235%) contrast(116%) !important;
+  backdrop-filter:blur(58px) saturate(235%) contrast(116%) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08)),rgba(35,47,65,.48) !important;
+}
+body.light-theme.liquid-glass.resonance-app .site-header {
+  background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.42)),rgba(218,230,247,.50) !important;
+}
