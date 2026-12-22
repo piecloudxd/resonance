@@ -166,61 +166,30 @@
    const initGlass=()=>{
     snapTo(activeIndex,false);
     window.liquidGL({
-     target:'#mobile-glass-lens',
+     // Apply the actual GPU glass renderer to the complete desktop header,
+     // complete mobile dock, and its moving selection lens.
+     target:'.site-header, .mobile-glass-nav, #mobile-glass-lens',
      snapshot:'body',
      resolution:2,
      engine:'auto',
      zIndex:1001,
-     refraction:0.016,
-     aberration:1,
-     bevelDepth:0.014,
-     bevelWidth:0.071,
-     frost:0,
+     refraction:0.018,
+     aberration:0.8,
+     bevelDepth:0.045,
+     bevelWidth:0.11,
+     frost:0.025,
      shadow:true,
      specular:true,
      reveal:'none',
      tilt:false,
-     draggable:true,
+     draggable:false,
      interaction:'fluid',
-     interactionStrength:0.5,
-     interactionRadius:3,
-     interactionViscosity:0.25,
-     magnify:1.05,
-     tint:'rgba(234,234,236,0.24)',
-     on:{
-      dragstart:()=>{
-       lastX=null;
-       dock.classList.add('nav-glass-dragging');
-      },
-      drag:(lensRef,info)=>{
-       // liquidGL's built-in drag is two-dimensional. Keep its optical target
-       // on the dock's horizontal track while preserving the X-axis glide.
-       lens.style.transform='translate3d('+info.x+'px,0,0)';
-       lensRef.updateMetrics();
-       lensRef.renderer.render();
-       if(lastX!==null){
-        const stretch=Math.min(Math.abs(info.clientX-lastX)*0.02,0.35);
-        lens.style.width=(tabRect(activeIndex).width*(1+stretch))+'px';
-       }
-       lastX=info.clientX;
-      },
-      dragend:(lensRef,info)=>{
-       const bounds=lens.getBoundingClientRect();
-       const center=bounds.left+bounds.width/2;
-       const restingLeft=lens.offsetLeft+info.x;
-       const chosen=nearestIndex(center);
-       lensRef.clearDrag();
-       lens.style.left=restingLeft+'px';
-       lens.style.transform='';
-       dock.classList.remove('nav-glass-dragging');
-       lastX=null;
-       requestAnimationFrame(()=>{
-        snapTo(chosen,true);
-        choices[chosen]?.click();
-       });
-      }
-     }
-    });
+     interactionStrength:0.42,
+     interactionRadius:0.85,
+     interactionViscosity:0.48,
+     magnify:1.015,
+     tint:'rgba(234,238,246,0.10)'
+    });;
     window.liquidGL.registerDynamic(choices);
    };
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGlass,{once:true});
