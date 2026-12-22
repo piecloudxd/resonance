@@ -125,9 +125,7 @@
    input?.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
  });
- const fallbackSettings=document.querySelector('#mobile-glisse-root .mobile-nav-settings');
- fallbackSettings?.addEventListener('click',()=>document.querySelector('#resonance-settings')?.showModal());
- if(typeof window.liquidGL==='function'&&document.body.classList.contains('liquid-glass')){
+ if(typeof window.liquidGL==='function'){
   window.liquidGL({target:'.site-header',snapshot:'body',resolution:2,engine:'auto',zIndex:1003,refraction:0.018,aberration:0.8,bevelDepth:0.045,bevelWidth:0.11,frost:3.5,shadow:true,specular:true,reveal:'none',tilt:false,draggable:false,interaction:'fluid',interactionStrength:0.42,interactionRadius:0.85,interactionViscosity:0.48,magnify:1.015,tint:'rgba(234,238,246,0.10)'});
  }
  let lastY=window.scrollY||0;
