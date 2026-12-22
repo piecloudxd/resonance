@@ -1677,10 +1677,18 @@ body.light-theme.resonance-app .site-header {
     left: 0 !important;
     right: 0 !important;
     height: 220px !important;
-    /* Keep the fade above open side drawers, but below the search field. */
-    z-index: 145 !important;
+    /* Fade stays beneath the drawer layers and leaves a clear gap where the
+       persistent search capsule sits (top 12px, roughly 48px tall). */
+    z-index: 130 !important;
     pointer-events: none !important;
-    background: linear-gradient(to bottom, rgba(0,0,0,.48) 0%, rgba(0,0,0,.32) 24%, rgba(0,0,0,.14) 58%, transparent 100%) !important;
+    background: linear-gradient(to bottom,
+      rgba(0,0,0,.28) 0%,
+      rgba(0,0,0,.12) 2.5%,
+      transparent 5.5%,
+      transparent 29%,
+      rgba(0,0,0,.10) 40%,
+      rgba(0,0,0,.06) 62%,
+      transparent 100%) !important;
   }
   body.resonance-app.discover-page.mobile-search-open .main-search input {
     font-size: 16px !important;
