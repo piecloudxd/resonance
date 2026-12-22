@@ -1643,3 +1643,40 @@ body.liquid-glass.resonance-app .mobile-glass-nav { border-radius:22px 22px 0 0 
   }
   body.liquid-glass.resonance-app .app-shell { padding-bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 }
+
+
+/* Correct mobile behavior: search is an explicit toggle, and the nav floats
+   above the bottom safe area instead of being glued to the viewport edge. */
+@media (max-width:800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav {
+    position:fixed !important;
+    left:12px !important; right:12px !important;
+    width:calc(100% - 24px) !important;
+    top:auto !important;
+    bottom:calc(18px + env(safe-area-inset-bottom)) !important;
+    inset:auto 12px calc(18px + env(safe-area-inset-bottom)) 12px !important;
+    height:60px !important; min-height:60px !important; max-height:60px !important;
+    padding:5px 8px !important;
+    border-radius:999px !important;
+    z-index:999 !important;
+  }
+  body.liquid-glass.resonance-app .app-shell {
+    padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important;
+  }
+  body.liquid-glass.resonance-app.discover-page .main-search {
+    display:none !important;
+    position:fixed !important;
+    top:calc(12px + env(safe-area-inset-top)) !important;
+    left:12px !important; right:12px !important;
+    width:calc(100% - 24px) !important;
+    z-index:1100 !important;
+    opacity:1 !important; transform:none !important;
+    pointer-events:auto !important;
+  }
+  body.liquid-glass.resonance-app.discover-page.mobile-search-open .main-search {
+    display:flex !important;
+  }
+  body.liquid-glass.resonance-app.discover-page.mobile-search-open .main-search.search-scroll-hidden {
+    display:flex !important; opacity:1 !important; transform:none !important;
+  }
+}
