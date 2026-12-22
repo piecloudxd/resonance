@@ -1,329 +1,342 @@
-/* Resonance Liquid Glass
-   A dedicated material layer for the project pages and discovery UI.
-   Loaded last from base.html with a versioned URL to avoid stale cached CSS. */
+/*
+ * Resonance — Liquid Glass
+ * Follows Apple's layer distinction: glass is reserved for navigation,
+ * transient controls, menus and the floating sidebar. Project content remains
+ * on a quiet standard material so the glass has something to sit above.
+ */
 
 body.liquid-glass.resonance-app {
-  color-scheme: dark;
-  background-color: #0b1020 !important;
+  background-color: #11151d !important;
   background-image:
-    radial-gradient(ellipse 48rem 34rem at 8% 8%, rgba(73, 137, 255, .34), transparent 72%),
-    radial-gradient(ellipse 42rem 30rem at 88% 14%, rgba(183, 105, 255, .28), transparent 72%),
-    radial-gradient(ellipse 44rem 34rem at 72% 88%, rgba(41, 206, 202, .19), transparent 72%),
-    radial-gradient(ellipse 36rem 28rem at 14% 78%, rgba(255, 111, 165, .14), transparent 74%),
-    linear-gradient(145deg, #0b1020 0%, #10172a 48%, #0c1420 100%) !important;
+    radial-gradient(ellipse 48rem 30rem at 12% 8%, rgba(82, 126, 185, .17), transparent 72%),
+    radial-gradient(ellipse 42rem 28rem at 88% 30%, rgba(130, 112, 174, .13), transparent 72%),
+    radial-gradient(ellipse 38rem 26rem at 56% 100%, rgba(70, 143, 145, .10), transparent 72%),
+    linear-gradient(155deg, #11151d 0%, #171d28 54%, #111820 100%) !important;
   background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
 }
 
-/* A floating toolbar instead of a flat full-width strip. */
+/* Shared glass material for controls. Keep the tint neutral so it reflects
+   the colors and shapes behind it instead of painting every surface purple. */
+body.liquid-glass {
+  --lg-edge: rgba(255,255,255,.28);
+  --lg-edge-soft: rgba(255,255,255,.14);
+  --lg-highlight: rgba(255,255,255,.42);
+  --lg-surface: rgba(35,43,56,.38);
+  --lg-shadow: 0 12px 34px rgba(0,0,0,.26), 0 2px 8px rgba(0,0,0,.12);
+}
+body.liquid-glass :is(.site-header, .pj-tabs, .discover>div, .resonance-global-sidebar.discover-shared-sidebar, .resonance-settings-dialog) {
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+}
+
+/* Floating top toolbar. */
 body.liquid-glass .site-header {
   position: sticky !important;
   top: 10px !important;
-  z-index: 80 !important;
-  width: calc(100% - 28px) !important;
-  max-width: 1510px !important;
-  height: 66px !important;
-  margin: 10px auto 20px !important;
-  border: 1px solid rgba(232, 242, 255, .32) !important;
+  z-index: 100 !important;
+  width: min(calc(100% - 32px), 1280px) !important;
+  height: auto !important;
+  margin: 10px auto 22px !important;
+  border: 1px solid var(--lg-edge) !important;
   border-radius: 25px !important;
   background:
-    linear-gradient(115deg, rgba(255,255,255,.23), rgba(255,255,255,.065) 35%, rgba(150,185,255,.10) 72%, rgba(255,255,255,.13)),
-    rgba(19, 28, 48, .56) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
-  backdrop-filter: blur(34px) saturate(190%) !important;
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.035) 42%, rgba(255,255,255,.075)),
+    rgba(31,40,54,.43) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.34),
-    inset 0 -1px 0 rgba(160,195,255,.12),
-    0 12px 38px rgba(0,0,0,.28),
-    0 2px 10px rgba(98,145,255,.10) !important;
+    inset 0 1px 0 var(--lg-highlight),
+    inset 0 -1px 0 rgba(255,255,255,.07),
+    var(--lg-shadow) !important;
+  overflow: visible !important;
 }
-body.liquid-glass .header-inner { min-height: 66px !important; }
+body.liquid-glass .header-inner {
+  min-height: 64px !important;
+  padding: 0 18px !important;
+}
 body.liquid-glass .header-brand,
 body.liquid-glass .primary-nav a,
-body.liquid-glass .primary-nav summary {
+body.liquid-glass .primary-nav summary,
+body.liquid-glass .header-create,
+body.liquid-glass .settings-button {
   border-radius: 999px !important;
 }
+body.liquid-glass .primary-nav a,
+body.liquid-glass .primary-nav summary {
+  background: transparent !important;
+  color: rgba(246,248,252,.88) !important;
+  transition: background .22s ease, box-shadow .22s ease, transform .22s ease !important;
+}
 body.liquid-glass .primary-nav a:hover,
-body.liquid-glass .primary-nav summary:hover {
-  background: rgba(225,238,255,.13) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+body.liquid-glass .primary-nav summary:hover,
+body.liquid-glass .header-create:hover,
+body.liquid-glass .settings-button:hover {
+  background: rgba(255,255,255,.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 4px 14px rgba(0,0,0,.12) !important;
+}
+body.liquid-glass .primary-nav .nav-current {
+  background: rgba(255,255,255,.17) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 3px 12px rgba(0,0,0,.12) !important;
 }
 
-/* The page backdrop supplies color and contrast for the translucent material. */
-body.liquid-glass .app-shell {
-  position: relative;
-  isolation: isolate;
+/* Menus are separate floating glass sheets, not flat dropdown rectangles. */
+body.liquid-glass .discover>div {
+  top: calc(100% + 12px) !important;
+  padding: 8px !important;
+  border: 1px solid rgba(255,255,255,.27) !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.055) 55%),
+    rgba(30,39,54,.76) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 18px 48px rgba(0,0,0,.36) !important;
+  transform-origin: top left;
 }
-body.liquid-glass .container {
-  position: relative;
+body.liquid-glass .discover>div a {
+  border-radius: 14px !important;
+  color: rgba(246,248,252,.9) !important;
 }
-body.liquid-glass .mr-breadcrumb {
-  color: rgba(225,235,255,.68) !important;
-}
-body.liquid-glass .mr-breadcrumb a {
-  color: rgba(205,224,255,.92) !important;
+body.liquid-glass .discover>div a:hover {
+  background: rgba(255,255,255,.14) !important;
 }
 
-/* Core glass material: bright upper edge, colored body, deep soft shadow. */
+/* The project identity and description are CONTENT, not glass controls.
+   Restore a calm standard material even though the legacy theme applies glass
+   broadly to .pj-card. */
 body.liquid-glass :is(
-  .pj-card,
   .pj-header,
   .pj-main > .pj-card,
-  .pj-side > .pj-card,
-  .pj-tab-content,
-  .pk-row,
-  .pk-release,
-  .pk-search,
-  .pj-files li,
+  .pj-main .pj-card,
   .project-row,
   .pack-card,
   .filter-section,
-  .discover-nav-panel,
-  .discover-recent-panel,
   .create-section,
   .create-card,
   .version-card,
   .release-card,
-  .loading-state,
-  .empty-pack
-) {
-  position: relative !important;
-  isolation: isolate !important;
-  border: 1px solid rgba(226, 239, 255, .34) !important;
-  border-radius: 27px !important;
-  background:
-    linear-gradient(142deg,
-      rgba(255,255,255,.24) 0%,
-      rgba(255,255,255,.115) 16%,
-      rgba(164,194,255,.075) 43%,
-      rgba(120,158,225,.045) 68%,
-      rgba(255,255,255,.105) 100%),
-    rgba(30, 43, 68, .34) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(195%) contrast(108%) !important;
-  backdrop-filter: blur(34px) saturate(195%) contrast(108%) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.38),
-    inset 1px 0 0 rgba(255,255,255,.16),
-    inset -1px 0 0 rgba(190,215,255,.08),
-    inset 0 -1px 0 rgba(145,180,245,.16),
-    0 20px 52px rgba(0,0,0,.27),
-    0 4px 14px rgba(46,91,170,.12) !important;
-  transition:
-    background .22s ease,
-    border-color .22s ease,
-    box-shadow .22s ease,
-    transform .22s ease !important;
-}
-
-/* A specular reflection inside each panel; content remains above it. */
-body.liquid-glass :is(
-  .pj-card,
-  .pj-header,
-  .pj-tab-content,
   .pk-row,
   .pk-release,
   .pk-search,
   .pj-files li,
-  .project-row,
-  .pack-card,
-  .filter-section,
+  .loading-state,
+  .empty-pack,
   .discover-nav-panel,
-  .discover-recent-panel,
-  .create-section,
-  .create-card,
-  .version-card,
-  .release-card
-)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 78% 55% at 14% 0%, rgba(255,255,255,.23), transparent 62%),
-    linear-gradient(115deg, rgba(255,255,255,.10), transparent 27% 72%, rgba(190,215,255,.08));
+  .discover-recent-panel
+) {
+  border: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 18px !important;
+  background: rgba(28,34,44,.88) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.13) !important;
 }
-
-/* Give the primary project identity panel a little more depth and presence. */
 body.liquid-glass .pj-header {
-  min-height: 148px;
-  border-radius: 32px !important;
-  background:
-    radial-gradient(ellipse 34rem 16rem at 0% 0%, rgba(125,171,255,.24), transparent 78%),
-    linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,.075) 46%, rgba(166,132,255,.12)),
-    rgba(28, 42, 68, .42) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,.42),
-    inset 0 -1px 0 rgba(160,195,255,.16),
-    0 24px 60px rgba(0,0,0,.3),
-    0 0 34px rgba(90,145,255,.11) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg, rgba(39,49,64,.96), rgba(27,34,45,.94)) !important;
 }
-body.liquid-glass .pj-header .pj-icon {
-  border: 1px solid rgba(235,245,255,.35) !important;
-  border-radius: 23px !important;
-  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(130,164,225,.11)) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 8px 22px rgba(0,0,0,.22) !important;
+body.liquid-glass .pj-icon {
+  border-radius: 19px !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.22) !important;
 }
 
-/* Project navigation becomes a floating glass control group. */
+/* The tab strip is functional navigation: a floating capsule with a moving
+   selected surface, rather than glass applied to every content card. */
 body.liquid-glass .pj-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px !important;
-  padding: 7px !important;
-  border: 1px solid rgba(225,239,255,.20) !important;
+  position: sticky !important;
+  top: 88px !important;
+  z-index: 40 !important;
+  display: flex !important;
+  width: fit-content;
+  max-width: 100%;
+  gap: 5px !important;
+  margin: 0 auto 18px 0 !important;
+  padding: 6px !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
   border-radius: 999px !important;
-  background: rgba(18,29,49,.38) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
-  backdrop-filter: blur(24px) saturate(175%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 28px rgba(0,0,0,.16) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.035)),
+    rgba(33,41,54,.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 9px 28px rgba(0,0,0,.22) !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
 }
-body.liquid-glass .pj-tabs a,
-body.liquid-glass .category-tab,
-body.liquid-glass .primary-nav a.nav-current {
+body.liquid-glass .pj-tabs::-webkit-scrollbar { display: none; }
+body.liquid-glass .pj-tabs a {
+  min-height: 38px;
+  padding: 0 17px !important;
   border: 1px solid transparent !important;
   border-radius: 999px !important;
   background: transparent !important;
-  color: rgba(230,239,255,.76) !important;
+  color: rgba(239,243,250,.77) !important;
+  transition: background .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease !important;
 }
-body.liquid-glass .pj-tabs a.active,
-body.liquid-glass .category-tab.active,
-body.liquid-glass .primary-nav a.nav-current {
-  border-color: rgba(236,245,255,.38) !important;
+body.liquid-glass .pj-tabs a:hover {
+  background: rgba(255,255,255,.11) !important;
+  color: #fff !important;
+}
+body.liquid-glass .pj-tabs a.active {
+  border-color: rgba(255,255,255,.31) !important;
   background:
-    linear-gradient(135deg, rgba(210,229,255,.29), rgba(178,160,255,.20)),
-    rgba(120,157,225,.16) !important;
+    linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.09)),
+    rgba(180,198,224,.13) !important;
   color: #fff !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.42),
-    0 5px 18px rgba(82,135,235,.20) !important;
-}
-body.liquid-glass .pj-tabs a:hover,
-body.liquid-glass .category-tab:hover {
-  background: rgba(225,239,255,.13) !important;
+    inset 0 1px 0 rgba(255,255,255,.48),
+    0 3px 10px rgba(0,0,0,.17) !important;
 }
 
-/* Small UI pieces should feel like cut glass, not square legacy chips. */
-body.liquid-glass :is(.pj-chip, .pj-tag, .pj-count, .chip, .version-chip, .loader-chip, .category-chip) {
-  border: 1px solid rgba(225,239,255,.22) !important;
-  border-radius: 999px !important;
-  background: linear-gradient(135deg, rgba(235,245,255,.17), rgba(145,175,235,.075)) !important;
-  color: rgba(240,246,255,.9) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+/* Project metadata sidebar: one elevated glass pane, with its sections
+   integrated into the pane rather than a stack of unrelated glass cards. */
+@media (min-width: 901px) {
+  body.liquid-glass .pj-layout > .pj-side {
+    position: sticky !important;
+    top: 92px !important;
+    padding: 14px !important;
+    gap: 0 !important;
+    border: 1px solid rgba(255,255,255,.24) !important;
+    border-radius: 25px !important;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.035) 52%),
+      rgba(32,41,55,.56) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(175%) !important;
+    backdrop-filter: blur(26px) saturate(175%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 16px 42px rgba(0,0,0,.23) !important;
+  }
+  body.liquid-glass .pj-side > .pj-card {
+    margin: 0 !important;
+    padding: 14px 4px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit;
+  }
+  body.liquid-glass .pj-side > .pj-card:last-child { border-bottom: 0 !important; }
 }
 
-/* Glossy controls, with the primary action still easy to recognize. */
+/* Compact controls have a thinner, clearer glass treatment. */
 body.liquid-glass :is(
-  .settings-button,
-  .header-create,
-  .action-button,
-  .pj-btn,
-  .load-more,
-  .view-toggle,
-  .results-controls > label
+  .settings-button, .header-create, .action-button, .pj-btn,
+  .load-more, .view-toggle, .category-tab
 ) {
-  border: 1px solid rgba(230,242,255,.30) !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
   border-radius: 999px !important;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.065)),
-    rgba(31,46,72,.42) !important;
-  color: #f4f7ff !important;
-  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-  backdrop-filter: blur(22px) saturate(180%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 8px 22px rgba(0,0,0,.18) !important;
+    linear-gradient(180deg, rgba(255,255,255,.19), rgba(255,255,255,.045)),
+    rgba(48,57,71,.38) !important;
+  color: rgba(250,251,255,.94) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.36), 0 4px 12px rgba(0,0,0,.13) !important;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+body.liquid-glass :is(.settings-button, .header-create, .action-button, .pj-btn, .load-more):hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 7px 18px rgba(0,0,0,.2) !important;
 }
 body.liquid-glass .pj-btn.primary,
 body.liquid-glass .action-button {
-  background:
-    linear-gradient(135deg, rgba(134,239,207,.98), rgba(105,198,255,.94)) !important;
-  border-color: rgba(232,255,249,.72) !important;
-  color: #092236 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 7px 22px rgba(73,194,211,.22) !important;
-}
-body.liquid-glass :is(.settings-button, .pj-btn, .action-button, .load-more):hover {
-  filter: brightness(1.13);
-  transform: translateY(-1px);
+  border-color: rgba(214,235,255,.48) !important;
+  background: linear-gradient(180deg, rgba(160,205,255,.82), rgba(91,145,215,.66)) !important;
+  color: #10243b !important;
 }
 
-/* Inputs use a darker inset material to preserve contrast and readability. */
-body.liquid-glass :is(input, select, textarea, .filter-inline-search, .filter-select, .pk-search) {
-  border: 1px solid rgba(226,239,255,.24) !important;
-  border-radius: 16px !important;
-  background: rgba(11,20,37,.48) !important;
-  color: #f1f5ff !important;
-  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
-  backdrop-filter: blur(22px) saturate(160%) !important;
-  box-shadow: inset 0 1px 3px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08) !important;
+/* Inputs and toggles remain legible; only the active control receives tint. */
+body.liquid-glass :is(input, select, textarea, .filter-inline-search, .filter-select) {
+  border: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 13px !important;
+  background: rgba(12,17,25,.55) !important;
+  color: #f3f5f9 !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.18) !important;
 }
 body.liquid-glass input::placeholder,
-body.liquid-glass textarea::placeholder {
-  color: rgba(218,230,250,.54) !important;
-}
+body.liquid-glass textarea::placeholder { color: rgba(230,235,244,.5) !important; }
 
-/* Floating settings sheet. */
+/* Settings is a transient sheet and therefore uses the full glass material. */
 body.liquid-glass .resonance-settings-dialog {
-  border: 1px solid rgba(235,245,255,.40) !important;
-  border-radius: 30px !important;
+  border: 1px solid rgba(255,255,255,.34) !important;
+  border-radius: 28px !important;
   background:
-    radial-gradient(ellipse at 10% 0%, rgba(150,188,255,.24), transparent 62%),
-    linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.075) 48%, rgba(145,170,230,.13)),
-    rgba(17,28,48,.76) !important;
-  -webkit-backdrop-filter: blur(38px) saturate(190%) !important;
-  backdrop-filter: blur(38px) saturate(190%) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 30px 100px rgba(0,0,0,.55) !important;
+    linear-gradient(145deg, rgba(255,255,255,.21), rgba(255,255,255,.045) 55%),
+    rgba(31,40,54,.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 25px 75px rgba(0,0,0,.5) !important;
 }
 body.liquid-glass .resonance-settings-dialog::backdrop {
-  background: rgba(4,8,18,.48) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  backdrop-filter: blur(12px) !important;
+  background: rgba(5,8,13,.42) !important;
+  -webkit-backdrop-filter: blur(9px) !important;
+  backdrop-filter: blur(9px) !important;
 }
 body.liquid-glass .settings-glass-row {
-  border: 1px solid rgba(232,244,255,.24) !important;
-  border-radius: 21px !important;
-  background: rgba(205,225,255,.09) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.07) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
 }
-body.liquid-glass .settings-close { border-radius: 50% !important; }
 
-/* Keep the optical treatment visible on phones, where space is tighter. */
+/* Mobile: compact floating toolbar, horizontally scrollable glass tabs,
+   and a full-width sidebar sheet in normal flow. */
 @media (max-width: 800px) {
   body.liquid-glass .site-header {
-    top: 7px !important;
-    width: calc(100% - 16px) !important;
-    height: 58px !important;
-    margin: 7px auto 14px !important;
-    border-radius: 21px !important;
+    top: 6px !important;
+    width: calc(100% - 14px) !important;
+    margin: 6px auto 14px !important;
+    border-radius: 20px !important;
   }
-  body.liquid-glass .header-inner { min-height: 58px !important; }
-  body.liquid-glass .pj-header { border-radius: 25px !important; padding: 17px !important; }
-  body.liquid-glass :is(.pj-card, .pj-main > .pj-card, .pj-side > .pj-card, .pk-row, .pk-release, .project-row, .pack-card, .filter-section) {
-    border-radius: 22px !important;
+  body.liquid-glass .header-inner {
+    min-height: 56px !important;
+    padding: 0 10px !important;
+    gap: 7px !important;
   }
   body.liquid-glass .pj-tabs {
-    width: 100%;
-    border-radius: 22px !important;
-    justify-content: flex-start;
+    top: 66px !important;
+    width: 100% !important;
+    border-radius: 19px !important;
+    margin-bottom: 14px !important;
   }
-  body.liquid-glass .pj-tabs a { padding: 9px 13px !important; }
+  body.liquid-glass .pj-tabs a { min-height: 36px; padding: 0 14px !important; }
+  body.liquid-glass .pj-layout > .pj-side {
+    position: static !important;
+    margin-top: 12px;
+    padding: 12px !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    border-radius: 22px !important;
+    background: rgba(32,41,55,.52) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+    backdrop-filter: blur(22px) saturate(165%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 12px 32px rgba(0,0,0,.2) !important;
+  }
+  body.liquid-glass .pj-side > .pj-card {
+    margin: 0 !important;
+    padding: 12px 3px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.liquid-glass .pj-side > .pj-card:last-child { border-bottom: 0 !important; }
 }
 @media (max-width: 420px) {
-  body.liquid-glass .site-header { width: calc(100% - 12px) !important; }
-  body.liquid-glass .pj-header { padding: 14px !important; }
+  body.liquid-glass .header-brand span { display: none; }
+  body.liquid-glass .site-header { width: calc(100% - 10px) !important; }
 }
 
-/* Browsers without backdrop-filter still get translucent layered surfaces. */
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  body.liquid-glass :is(.pj-card, .pj-header, .pj-tab-content, .pk-row, .pk-release, .project-row, .pack-card, .filter-section) {
-    background: rgba(38,55,84,.92) !important;
+/* Motion should feel responsive but remain restrained. */
+@media (prefers-reduced-motion: no-preference) {
+  body.liquid-glass .discover[open] > div {
+    animation: resonance-glass-present .18s ease-out both;
+  }
+  @keyframes resonance-glass-present {
+    from { opacity: 0; transform: translateY(-5px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
 }
 
-/* Respect reduced-transparency preferences without reverting to square opaque cards. */
+/* Reduce transparency setting: preserve shape and hierarchy with safer opacity. */
 @media (prefers-reduced-transparency: reduce) {
-  body.liquid-glass :is(.pj-card, .pj-header, .pj-tab-content, .pk-row, .pk-release, .project-row, .pack-card, .filter-section) {
-    background: rgba(32,46,70,.88) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
-    backdrop-filter: blur(14px) !important;
+  body.liquid-glass :is(.site-header, .pj-tabs, .discover>div, .pj-side, .resonance-settings-dialog) {
+    background: rgba(32,40,53,.94) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
