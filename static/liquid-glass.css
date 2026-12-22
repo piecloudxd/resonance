@@ -2232,3 +2232,31 @@ body.light-theme.resonance-app .site-header {
     backdrop-filter:none !important;
   }
 }
+
+
+/* Final mobile dock override: older liquid-glass selectors had higher
+   specificity and kept painting a second selected-tab capsule. */
+@media (max-width:800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens,
+  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens,
+  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    background:transparent !important;
+    background-image:none !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
+  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
+  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active,
+  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active,
+  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active {
+    background:transparent !important;
+    background-image:none !important;
+    box-shadow:none !important;
+    outline:0 !important;
+    transform:none !important;
+  }
+}
