@@ -1717,7 +1717,7 @@ body.light-theme.resonance-app .site-header {
 
 /* Search overlay must escape page/scroll stacking contexts. JS portals the form to body while open. */
 @media (max-width:800px) {
-  body.resonance-app.discover-page.mobile-search-open > .main-search {
+  body.resonance-app.discover-page.mobile-search-open .main-search {
     position:fixed !important; inset-inline:4% !important; top:calc(12px + env(safe-area-inset-top)) !important;
     width:92% !important; z-index:2000 !important; display:flex !important;
     visibility:visible !important; opacity:1 !important; transform:none !important;
