@@ -989,3 +989,120 @@ body.project-detail-page .pj-main{display:block!important;min-width:0!important}
     overflow:visible!important;
   }
 }
+
+
+/* Liquid Glass — final theme layer.
+   modrinth.css is loaded after style.css, so theme overrides must live here. */
+body.liquid-glass.resonance-app {
+  background-color: #101522 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 4%, rgba(93, 151, 255, .28), transparent 42%),
+    radial-gradient(ellipse at 88% 24%, rgba(178, 112, 255, .22), transparent 40%),
+    radial-gradient(ellipse at 48% 100%, rgba(73, 202, 210, .13), transparent 48%) !important;
+  background-attachment: fixed !important;
+}
+body.liquid-glass .site-header {
+  background: rgba(19, 27, 43, .62) !important;
+  border-bottom: 1px solid rgba(220, 237, 255, .2) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .22), inset 0 1px rgba(255,255,255,.16) !important;
+}
+body.liquid-glass .pj-card,
+body.liquid-glass .pj-header,
+body.liquid-glass .pj-main > .pj-card,
+body.liquid-glass .pj-side .pj-card,
+body.liquid-glass .pack-card,
+body.liquid-glass .project-row,
+body.liquid-glass .filter-section,
+body.liquid-glass .discover-nav-panel,
+body.liquid-glass .discover-recent-panel,
+body.liquid-glass .create-section,
+body.liquid-glass .create-card,
+body.liquid-glass .version-card,
+body.liquid-glass .release-card,
+body.liquid-glass .pk-row,
+body.liquid-glass .pk-release,
+body.liquid-glass .pk-search,
+body.liquid-glass .pj-files li,
+body.liquid-glass .loading-state,
+body.liquid-glass .empty-pack {
+  background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045) 48%, rgba(145,175,230,.075)) !important;
+  border: 1px solid rgba(218, 235, 255, .24) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(180,205,255,.07) !important;
+}
+body.liquid-glass .pj-tabs a.active,
+body.liquid-glass .category-tab.active,
+body.liquid-glass .primary-nav a.nav-current {
+  background: linear-gradient(135deg, rgba(150,195,255,.28), rgba(190,145,255,.16)) !important;
+  border: 1px solid rgba(220,238,255,.3) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 5px 18px rgba(80,130,230,.16) !important;
+}
+body.liquid-glass .pj-chip,
+body.liquid-glass .pj-tag,
+body.liquid-glass .pj-count {
+  background: rgba(190,215,255,.12) !important;
+  border: 1px solid rgba(220,235,255,.16) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+}
+body.liquid-glass .settings-button,
+body.liquid-glass .header-create,
+body.liquid-glass .action-button,
+body.liquid-glass .pj-btn:not(.primary) {
+  background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.07)) !important;
+  border: 1px solid rgba(225,240,255,.28) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 20px rgba(0,0,0,.18) !important;
+}
+body.liquid-glass input,
+body.liquid-glass select,
+body.liquid-glass textarea {
+  background: rgba(20,30,48,.48) !important;
+  border-color: rgba(220,235,255,.22) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(16px) !important;
+}
+body.liquid-glass .resonance-settings-dialog {
+  background: rgba(22,31,49,.82) !important;
+  border: 1px solid rgba(225,240,255,.26) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.18) !important;
+}
+body.liquid-glass .resonance-settings-dialog::backdrop {
+  background: rgba(5,10,20,.5) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
+/* Keep the settings control reachable at narrow widths; the earlier mobile
+   stylesheet hid it, while the theme switch lives inside this control. */
+@media (max-width: 760px) {
+  .header-actions { display:flex !important; align-items:center !important; flex:0 0 auto !important; gap:6px !important; }
+  .settings-button { display:flex !important; visibility:visible !important; opacity:1 !important; width:38px !important; min-width:38px !important; height:38px !important; flex:0 0 38px !important; justify-content:center !important; padding:0 !important; }
+  .header-create { white-space:nowrap !important; }
+  body.liquid-glass .pj-card,
+  body.liquid-glass .pj-header,
+  body.liquid-glass .pj-main > .pj-card,
+  body.liquid-glass .pj-side .pj-card,
+  body.liquid-glass .pk-row,
+  body.liquid-glass .pk-release,
+  body.liquid-glass .pk-search,
+  body.liquid-glass .pj-files li {
+    -webkit-backdrop-filter: blur(20px) saturate(175%) !important;
+    backdrop-filter: blur(20px) saturate(175%) !important;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  body.liquid-glass .pj-card,
+  body.liquid-glass .pj-header,
+  body.liquid-glass .pj-main > .pj-card,
+  body.liquid-glass .pj-side .pj-card,
+  body.liquid-glass .pk-row,
+  body.liquid-glass .pk-release {
+    background: rgba(49,65,91,.88) !important;
+  }
+}
