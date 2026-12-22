@@ -1142,3 +1142,95 @@ body.dark-theme.liquid-glass.resonance-app :is(.project-icon,.pj-icon,.pk-row-ic
 @media(max-width:800px) {
   body.liquid-glass.resonance-app:not(.discover-page) .mobile-glass-filter { display:none !important; }
 }
+
+/* Mobile navigation is the replacement for the top header, not an extra bar. */
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app .site-header { display:none !important; }
+  body.liquid-glass.resonance-app .mobile-glass-nav {
+    position:fixed !important; left:12px !important; right:12px !important;
+    bottom:calc(20px + env(safe-area-inset-bottom)) !important;
+    z-index:160 !important; min-height:66px !important; padding:7px 9px !important;
+    display:flex !important; align-items:center !important; justify-content:space-around !important;
+    gap:3px !important; border-radius:24px !important;
+    border:1px solid rgba(255,255,255,.32) !important;
+    background:rgba(238,242,249,.68) !important;
+    -webkit-backdrop-filter:blur(38px) saturate(190%) !important;
+    backdrop-filter:blur(38px) saturate(190%) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 8px 30px rgba(20,29,44,.20) !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
+    flex:1 1 0 !important; min-width:0 !important; min-height:50px !important;
+    display:flex !important; flex-direction:column !important; align-items:center !important;
+    justify-content:center !important; gap:4px !important; padding:4px 1px !important;
+    border:0 !important; border-radius:16px !important; background:transparent !important;
+    box-shadow:none !important; color:#343b49 !important; text-decoration:none !important;
+    font:500 10px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .icon { width:21px !important;height:21px !important;stroke-width:1.9 !important; }
+  body.liquid-glass.resonance-app .mobile-glass-nav a[aria-current="page"] {
+    color:#1769d2 !important; background:rgba(30,112,220,.11) !important;
+  }
+
+  /* Keep the existing left filter drawer in its original place and direction.
+     Only its material changes; it is not converted into a bottom sheet. */
+  body.liquid-glass.resonance-app .filter-sidebar {
+    position:fixed !important; top:0 !important; bottom:0 !important;
+    left:0 !important; right:auto !important; width:min(84vw,320px) !important;
+    max-width:320px !important; height:100dvh !important; max-height:100dvh !important;
+    overflow-y:auto !important; padding:16px !important; margin:0 !important;
+    border-radius:0 24px 24px 0 !important; z-index:140 !important;
+    transform:translateX(-105%) !important;
+    transition:transform .24s cubic-bezier(.2,.8,.2,1) !important;
+  }
+  body.liquid-glass.resonance-app.mobile-filter-open .filter-sidebar {
+    transform:translateX(0) !important;
+  }
+  body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar {
+    display:flex !important;
+  }
+  body.liquid-glass.resonance-app .app-shell {
+    padding-top:0 !important;
+    padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important;
+  }
+}
+@media(min-width:801px) { body.liquid-glass.resonance-app .mobile-glass-nav { display:none !important; } }
+
+/* A filter sidebar is a distinct, thicker material than result tiles.
+   The filter groups remain individually legible instead of blending into cards. */
+body.light-theme.liquid-glass.resonance-app .filter-sidebar {
+  background:rgba(242,245,250,.96) !important;
+  border:1px solid rgba(255,255,255,.92) !important;
+  box-shadow:12px 0 38px rgba(28,40,60,.16),inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter:blur(30px) saturate(170%) !important;
+  backdrop-filter:blur(30px) saturate(170%) !important;
+}
+body.light-theme.liquid-glass.resonance-app .filter-sidebar .filter-section {
+  background:rgba(255,255,255,.86) !important;
+  border:1px solid rgba(94,111,137,.16) !important;
+  box-shadow:0 2px 8px rgba(32,45,66,.055),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .filter-sidebar {
+  background:rgba(25,32,44,.96) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  box-shadow:12px 0 38px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(165%) !important;
+  backdrop-filter:blur(30px) saturate(165%) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .filter-sidebar .filter-section {
+  background:rgba(255,255,255,.085) !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.14) !important;
+}
+
+/* Transparent pixels in mod artwork sit on a neutral standard surface, not black. */
+body.light-theme.liquid-glass.resonance-app .project-icon {
+  background:rgba(255,255,255,.82) !important;
+  border:1px solid rgba(55,70,92,.12) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .project-icon {
+  background:rgba(255,255,255,.10) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+}
+body.liquid-glass.resonance-app .project-icon img {
+  background:transparent !important; object-fit:contain !important;
+}
