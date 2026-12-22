@@ -2573,3 +2573,29 @@ body.light-theme.resonance-app .site-header {
     border-radius: 999px !important;
   }
 }
+
+
+/* Glisse TabBar content restoration.
+   A legacy mobile-dock rule hides every direct span inside a nav item; Glisse
+   wraps each icon and label in that span, so the entire tab face disappears.
+   Restore Glisse's own contents layout without changing its lens internals. */
+@media (max-width: 800px) {
+  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-labels:not(.lg-tab-lensed) .lg-tab > .lg-tab-face {
+    display: contents !important;
+  }
+  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-icon,
+  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-label {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-icon > svg {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-label {
+    font: 500 10px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+    white-space: nowrap !important;
+  }
+}
