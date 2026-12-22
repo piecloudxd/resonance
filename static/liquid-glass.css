@@ -1740,3 +1740,45 @@ body.light-theme.resonance-app .site-header {
     pointer-events:none !important;
   }
 }
+
+
+/* Mobile search overlay: the real form is temporarily moved to body so fixed
+   positioning cannot be trapped by the results grid's stacking/overflow context. */
+@media (max-width:800px) {
+  body.resonance-app.discover-page > form#discover-form.main-search {
+    display:none !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search {
+    display:flex !important;
+    position:fixed !important;
+    inset:calc(12px + env(safe-area-inset-top)) 4% auto 4% !important;
+    width:92% !important;
+    min-height:48px !important;
+    height:48px !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    z-index:1101 !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    transform:none !important;
+    animation:none !important;
+    pointer-events:auto !important;
+    border-radius:999px !important;
+    background:rgba(25,32,44,.58) !important;
+    border:1px solid rgba(255,255,255,.38) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 22px rgba(0,0,0,.16) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(165%) !important;
+    backdrop-filter:blur(18px) saturate(165%) !important;
+  }
+  body.light-theme.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search {
+    color:#273247 !important;
+    background:rgba(245,248,253,.68) !important;
+    border-color:rgba(255,255,255,.76) !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search input {
+    min-width:0 !important;
+    font-size:16px !important;
+    background:transparent !important;
+    color:inherit !important;
+  }
+}
