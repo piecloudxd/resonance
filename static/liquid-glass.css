@@ -978,3 +978,107 @@ body.dark-theme.liquid-glass.resonance-app .results-controls select {
   background:rgba(12,18,28,.58) !important;
   border:1px solid rgba(255,255,255,.18) !important;
 }
+
+/* Dark Liquid Glass needs a dark environment behind every translucent pane. */
+body.dark-theme.liquid-glass.resonance-app {
+  background-color:#10141c !important;
+}
+body.dark-theme.liquid-glass.resonance-app :is(.site-header,.pj-tabs,.resonance-global-sidebar.discover-shared-sidebar,.resonance-settings-dialog,.discover>div) {
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 52%,rgba(105,139,190,.075)),
+    rgba(20,27,39,.82) !important;
+  border-color:rgba(225,237,255,.24) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.05),0 16px 38px rgba(0,0,0,.38) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .discover>div a,
+body.dark-theme.liquid-glass.resonance-app :is(.header-brand,.primary-nav a,.primary-nav summary,.settings-button) { color:#eef3fa !important; }
+body.dark-theme.liquid-glass.resonance-app .discover>div a:hover,
+body.dark-theme.liquid-glass.resonance-app :is(.primary-nav a:hover,.primary-nav summary:hover,.settings-button:hover) { background:rgba(255,255,255,.13) !important; }
+
+/* One search capsule: the form owns the glass; its input and icon are clear. */
+body.liquid-glass.resonance-app.discover-page .main-search {
+  display:flex !important;
+  align-items:center !important;
+  gap:11px !important;
+  padding:0 16px !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  border-radius:18px !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.43)),rgba(236,242,250,.50) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 7px 22px rgba(35,47,67,.09) !important;
+  -webkit-backdrop-filter:blur(25px) saturate(180%) !important;
+  backdrop-filter:blur(25px) saturate(180%) !important;
+}
+body.liquid-glass.resonance-app.discover-page .main-search :is(input,button) {
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+body.liquid-glass.resonance-app.discover-page .main-search input {
+  flex:1 1 auto !important;
+  width:100% !important;
+  color:#202938 !important;
+}
+body.liquid-glass.resonance-app.discover-page .main-search input::placeholder { color:#768296 !important; opacity:1 !important; }
+body.dark-theme.liquid-glass.resonance-app.discover-page .main-search {
+  border-color:rgba(255,255,255,.23) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045)),rgba(19,27,40,.76) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 9px 26px rgba(0,0,0,.30) !important;
+}
+body.dark-theme.liquid-glass.resonance-app.discover-page .main-search input { color:#f1f5fb !important; }
+body.dark-theme.liquid-glass.resonance-app.discover-page .main-search input::placeholder { color:#aab6c7 !important; }
+
+/* Checkbox controls: Safari was inheriting the pill radius from text fields,
+   which produced the odd white oval shapes in the filter list. */
+body.liquid-glass.resonance-app .filter-sidebar input[type="checkbox"] {
+  -webkit-appearance:auto !important;
+  appearance:auto !important;
+  width:18px !important;
+  height:18px !important;
+  min-width:18px !important;
+  min-height:18px !important;
+  padding:0 !important;
+  margin:0 9px 0 0 !important;
+  border:0 !important;
+  border-radius:4px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  accent-color:#bd5a86 !important;
+  flex:0 0 18px !important;
+}
+body.dark-theme.liquid-glass.resonance-app .filter-sidebar input[type="checkbox"] { accent-color:#e5a2bf !important; }
+
+/* Keep the floating top bar clear of mobile side drawers. */
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app .site-header {
+    position:sticky !important;
+    top:6px !important;
+    z-index:120 !important;
+    isolation:isolate !important;
+  }
+  body.liquid-glass.resonance-app .filter-sidebar {
+    top:82px !important;
+    bottom:12px !important;
+    height:auto !important;
+    max-height:calc(100dvh - 94px) !important;
+    z-index:100 !important;
+    border-radius:0 24px 24px 0 !important;
+  }
+  body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar {
+    top:82px !important;
+    bottom:12px !important;
+    height:auto !important;
+    max-height:calc(100dvh - 94px) !important;
+    z-index:100 !important;
+    border-radius:24px 0 0 24px !important;
+  }
+  body.liquid-glass.resonance-app.mobile-filter-open::after,
+  body.liquid-glass.resonance-app.mobile-rail-open::after { z-index:90 !important; }
+}
