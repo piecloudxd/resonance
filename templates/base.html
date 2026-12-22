@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/static/project-detail.css">
   <link rel="stylesheet" href="/static/modrinth.css">
   <link rel="stylesheet" href="/static/light-theme.css?v=20261221-1">
-  <link rel="stylesheet" href="/static/liquid-glass.css?v=20261222-53">
+  <link rel="stylesheet" href="/static/liquid-glass.css?v=20261222-54">
   <link rel="stylesheet" href="/static/resonance-mobile-dock.css?v=20261222-8">
   <script type="importmap">{"imports":{"react":"https://esm.sh/react@19.1.0","react-dom":"https://esm.sh/react-dom@19.1.0","react-dom/client":"https://esm.sh/react-dom@19.1.0/client","glisse":"https://esm.sh/glisse@1.0.2?deps=react@19.1.0,react-dom@19.1.0"}}</script>
 </head>
@@ -191,8 +191,8 @@ if (root) createRoot(root).render(h(MobileNavigation));
 </script>
 <script>(()=>{let sx=0,sy=0;const body=document.body;const close=()=>body.classList.remove('mobile-filter-open','mobile-rail-open');document.addEventListener('touchstart',e=>{if(innerWidth>800||!e.touches.length)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',e=>{if(innerWidth>800||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.25)return;if(sx<80&&dx>0){body.classList.remove('mobile-rail-open');body.classList.add('mobile-filter-open')}else if(sx>innerWidth-80&&dx<0){body.classList.remove('mobile-filter-open');body.classList.add('mobile-rail-open')}else if(body.classList.contains('mobile-filter-open')&&dx<0)close();else if(body.classList.contains('mobile-rail-open')&&dx>0)close()},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();</script>
 <script>
-/* Mobile discover search: dismiss on an upward swipe anywhere outside the
-   text-editing control, including a gesture that starts on the glass capsule. */
+/* Mobile discover search: pointer-based swipe handling works on the fixed
+   search capsule as well as the page, including iOS Safari touch gestures. */
 (()=>{
   const body=document.body;
   let lastY=window.scrollY||document.documentElement.scrollTop||0;
@@ -201,42 +201,31 @@ if (root) createRoot(root).render(h(MobileNavigation));
   const setHidden=hidden=>{
     const form=search();
     if(!form)return;
-    if(form.contains(document.activeElement) && document.activeElement.matches('input,textarea')) {
-      if(hidden) document.activeElement.blur();
-    }
+    if(hidden && form.contains(document.activeElement) &&
+       document.activeElement.matches('input,textarea')) document.activeElement.blur();
     form.classList.toggle('search-scroll-hidden',hidden);
+    form.setAttribute('aria-hidden',hidden?'true':'false');
   };
   const currentY=()=>window.scrollY||document.documentElement.scrollTop||0;
   window.addEventListener('scroll',()=>{
     if(!body.classList.contains('mobile-search-open')){lastY=currentY();return;}
     const y=currentY(),delta=y-lastY;
-    if(Math.abs(delta)>5){if(y<24)setHidden(false);else setHidden(delta>0);}
+    if(Math.abs(delta)>5){if(y<24)setHidden(false);else if(delta>0)setHidden(true);else setHidden(false);}
     lastY=y;
   },{passive:true});
-  document.addEventListener('touchstart',e=>{
-    if(!body.classList.contains('mobile-search-open')||!e.touches.length)return;
-    const target=e.target;
-    if(target.closest('button,a,select,[contenteditable="true"]'))return;
-    gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,hidden:false};
+  document.addEventListener('pointerdown',e=>{
+    if(!body.classList.contains('mobile-search-open') || e.pointerType==='mouse')return;
+    if(e.target.closest('button,a,select,[contenteditable="true"]'))return;
+    gesture={x:e.clientX,y:e.clientY,id:e.pointerId};
   },{passive:true});
-  document.addEventListener('touchmove',e=>{
-    if(!gesture||!e.touches.length||gesture.hidden)return;
-    const dx=e.touches[0].clientX-gesture.x;
-    const dy=e.touches[0].clientY-gesture.y;
-    if(dy < -42 && Math.abs(dy)>Math.abs(dx)*1.2){
-      setHidden(true);
-      gesture.hidden=true;
-    }
-  },{passive:true});
-  document.addEventListener('touchend',e=>{
-    if(!gesture||!e.changedTouches.length)return;
-    const dx=e.changedTouches[0].clientX-gesture.x;
-    const dy=e.changedTouches[0].clientY-gesture.y;
-    if(dy < -42 && Math.abs(dy)>Math.abs(dx)*1.2)setHidden(true);
-    else if(dy > 42 && Math.abs(dy)>Math.abs(dx)*1.2)setHidden(false);
+  document.addEventListener('pointerup',e=>{
+    if(!gesture || e.pointerId!==gesture.id)return;
+    const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+    if(Math.abs(dy)>36 && Math.abs(dy)>Math.abs(dx)*1.15) setHidden(dy<0);
+    else if(Math.abs(dx)>64 && Math.abs(dx)>Math.abs(dy)*1.15) setHidden(true);
     gesture=null;
   },{passive:true});
-  document.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+  document.addEventListener('pointercancel',()=>{gesture=null},{passive:true});
   document.addEventListener('focusin',e=>{
     if(search()?.contains(e.target))setHidden(false);
   });
