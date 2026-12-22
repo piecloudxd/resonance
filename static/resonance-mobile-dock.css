@@ -9,8 +9,8 @@
     left: 50% !important;
     right: auto !important;
     bottom: calc(10px + env(safe-area-inset-bottom)) !important;
-    width: max-content !important;
-    max-width: calc(100vw - 24px) !important;
+    width: min(560px, calc(100vw - 28px)) !important;
+    max-width: calc(100vw - 28px) !important;
     height: auto !important;
     min-height: 0 !important;
     display: flex !important;
@@ -35,8 +35,8 @@
   }
 
   body.liquid-glass.resonance-app #mobile-glisse-root {
-    width: max-content !important;
-    max-width: calc(100vw - 24px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   body.liquid-glass.resonance-app .app-shell {
