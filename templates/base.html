@@ -130,6 +130,7 @@ if(dock){
  dock.style.touchAction='pan-y';
  dock.addEventListener('click',e=>{
   if(suppressTrustedClick&&e.isTrusted){
+   suppressTrustedClick=false;window.clearTimeout(suppressTimer);
    e.preventDefault();e.stopImmediatePropagation();return;
   }
   const item=e.target.closest('a,button');
@@ -176,17 +177,18 @@ if(dock){
   const t=[...e.changedTouches].find(x=>x.identifier===touchId);
   if(!t)return;
   const wasDragging=dragging,chosen=wasDragging?nearest(t.clientX):null;
+  if(wasDragging&&e.cancelable)e.preventDefault();
   reset();
   if(wasDragging&&chosen){
    suppressTrustedClick=true;
    place(chosen,true);
    chosen.click();
    window.clearTimeout(suppressTimer);
-   suppressTimer=window.setTimeout(()=>{suppressTrustedClick=false},800);
+   suppressTimer=window.setTimeout(()=>{suppressTrustedClick=false},300);
   }else{
    place(selected(),true);
   }
- },{passive:true});
+ },{passive:false});
  dock.addEventListener('touchcancel',()=>{
   if(touchId===null)return;
   reset();place(selected(),true);
