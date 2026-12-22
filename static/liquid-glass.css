@@ -1865,3 +1865,11 @@ body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-r
  body.resonance-app .mobile-glass-nav.nav-glass-dragging .mobile-glass-lens {transition:none !important;filter:brightness(1.08) saturate(1.12) !important}
  body.resonance-app .mobile-glass-nav.nav-glass-dragging :is(a,button) { -webkit-tap-highlight-color:transparent }
 }
+
+/* iOS Safari: prevent the native long-press link callout and page preview.
+   Normal taps, navigation and horizontal dock dragging remain unchanged. */
+@supports (-webkit-touch-callout: none) {
+  body.resonance-app a {
+    -webkit-touch-callout: none !important;
+  }
+}
