@@ -2524,3 +2524,23 @@ body.light-theme.resonance-app .site-header {
     --lg-fill: #2869c7;
   }
 }
+
+
+/* Keep Glisse's track itself capsule-shaped; only the moving lens may extend
+   beyond it. The tab faces stay transparent so the track glass remains visible. */
+@media (max-width: 800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
+    border-radius: 999px !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+    background: transparent !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-bar-glass {
+    border-radius: 999px !important;
+    overflow: hidden !important;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-labels {
+    border-radius: 999px !important;
+  }
+}
