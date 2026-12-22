@@ -1709,6 +1709,8 @@ body.light-theme.resonance-app .site-header {
     visibility:visible !important;
     opacity:1 !important;
     transform:none !important;
+    animation:none !important;
+    animation-timeline:none !important;
     pointer-events:auto !important;
   }
 }
