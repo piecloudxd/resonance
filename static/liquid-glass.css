@@ -603,6 +603,30 @@ body.resonance-app.discover-page .main-search {
   -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
   backdrop-filter: blur(16px) saturate(135%) !important;
 }
+/* Preserve the full Liquid Glass material on Discover instead of allowing the
+   page-level search treatment to flatten it. */
+body.liquid-glass.resonance-app.discover-page .main-search {
+  min-height: 48px !important;
+  height: 48px !important;
+  border: 1px solid rgba(224,239,255,.28) !important;
+  border-radius: 18px !important;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.075) 48%, rgba(145,175,230,.10)),
+    rgba(24,35,54,.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -1px 0 rgba(180,205,255,.10),
+    0 12px 30px rgba(0,0,0,.22) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+}
+body.liquid-glass.resonance-app.discover-page .main-search:focus-within {
+  border-color: rgba(190,218,255,.48) !important;
+  box-shadow:
+    0 0 0 3px rgba(139,188,255,.12),
+    inset 0 1px 0 rgba(255,255,255,.34),
+    0 12px 30px rgba(0,0,0,.22) !important;
+}
 body.resonance-app.discover-page .main-search:focus-within {
   border-color: rgba(151,190,244,.52) !important;
   box-shadow: 0 0 0 3px rgba(139,188,255,.13), inset 0 1px 0 rgba(255,255,255,.06) !important;
