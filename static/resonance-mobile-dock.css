@@ -1,5 +1,5 @@
-/* Glisse owns the tab bar's material, lens, labels and pointer physics.
-   This file positions the component and neutralizes only the legacy nav shell. */
+/* Mobile placement only. Glisse owns the tab bar's glass, lens, sizing,
+   labels, selection animation and pointer/drag behaviour. */
 .resonance-mobile-dock { display: none !important; }
 
 @media (max-width: 800px) {
@@ -9,26 +9,23 @@
     left: 50% !important;
     right: auto !important;
     bottom: calc(10px + env(safe-area-inset-bottom)) !important;
-    width: min(520px, calc(100vw - 28px)) !important;
-    max-width: 520px !important;
-    min-height: 0 !important;
+    width: max-content !important;
+    max-width: calc(100vw - 24px) !important;
     height: auto !important;
+    min-height: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 0 !important;
     margin: 0 !important;
-    gap: 0 !important;
+    padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
-    background-image: none !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     transform: translateX(-50%) !important;
     overflow: visible !important;
-    isolation: auto !important;
   }
 
   body.liquid-glass.resonance-app .mobile-glass-nav::before,
@@ -37,72 +34,13 @@
     display: none !important;
   }
 
-  body.liquid-glass.resonance-app .mobile-glass-nav #mobile-glisse-root {
-    display: flex !important;
-    justify-content: center !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 520px !important;
-  }
-
-  /* Match Glisse's measured slot width to its actual CSS tab width. */
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
-    --lg-tab-inset: 4px;
-    --lg-tab-height: 52px;
-    --lg-tab-width: min(calc((100vw - 36px) / 4), 128px);
-    --lg-lens-grow-x: 24px;
-    --lg-lens-grow-y: 16px;
-    display: flex !important;
-    flex: 1 1 auto !important;
-    width: 100% !important;
-    max-width: 520px !important;
-    box-sizing: border-box !important;
-    border-radius: calc(var(--lg-tab-height) / 2 + var(--lg-tab-inset)) !important;
-    overflow: visible !important;
-    isolation: isolate !important;
-    font: 500 11px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
-  }
-
-  /* Undo the old dock's square-tab override; keep Glisse's own pill geometry. */
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab {
-    width: var(--lg-tab-width) !important;
-    min-width: var(--lg-tab-width) !important;
-    max-width: var(--lg-tab-width) !important;
-    height: var(--lg-tab-height) !important;
-    min-height: var(--lg-tab-height) !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: calc(var(--lg-tab-height) / 2) !important;
-    background: transparent !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    color: var(--lg-foreground) !important;
-    font: inherit !important;
-    text-decoration: none !important;
-  }
-
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-bar-glass {
-    inset: 0 !important;
-    border-radius: inherit !important;
-    overflow: hidden !important;
-  }
-
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-icon > svg {
-    display: block !important;
-    width: 26px !important;
-    height: 26px !important;
-  }
-
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-label {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font: 500 10px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
-    white-space: nowrap !important;
+  body.liquid-glass.resonance-app #mobile-glisse-root {
+    width: max-content !important;
+    max-width: calc(100vw - 24px) !important;
   }
 
   body.liquid-glass.resonance-app .app-shell {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }
 
