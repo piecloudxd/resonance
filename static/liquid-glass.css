@@ -2355,3 +2355,69 @@ body.light-theme.resonance-app .site-header {
     box-shadow:none !important;
   }
 }
+
+
+/* Mobile dock: render the full navigation surface with liquidGL.
+   Layer order: edge (1001), GPU glass canvas (1002), moving selection (1003),
+   and interactive controls (1004). */
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav {
+    position:fixed !important;
+    z-index:auto !important;
+    isolation:auto !important;
+    background:transparent !important;
+    background-image:none !important;
+    border:0 !important;
+    box-shadow:none !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  body.resonance-app .mobile-glass-nav::before {
+    z-index:1001 !important;
+    pointer-events:none !important;
+    background:
+      linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.045) 48%,rgba(255,255,255,.09)),
+      rgba(23,30,42,.20) !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.18) !important;
+    -webkit-backdrop-filter:blur(12px) saturate(165%) !important;
+    backdrop-filter:blur(12px) saturate(165%) !important;
+  }
+  body.light-theme.resonance-app .mobile-glass-nav::before {
+    background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.26) 48%,rgba(255,255,255,.42)),rgba(230,237,248,.22) !important;
+    border-color:rgba(255,255,255,.66) !important;
+  }
+  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    position:absolute !important;
+    z-index:1003 !important;
+    top:4px !important;
+    bottom:4px !important;
+    display:block !important;
+    pointer-events:none !important;
+    border:1px solid rgba(255,255,255,.42) !important;
+    border-radius:999px !important;
+    background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.10) 58%,rgba(255,255,255,.18)) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 2px 9px rgba(0,0,0,.12) !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    transition:left .7s cubic-bezier(.34,1.56,.64,1),width .7s cubic-bezier(.34,1.56,.64,1) !important;
+  }
+  body.light-theme.resonance-app .mobile-glass-nav .mobile-glass-lens {
+    border-color:rgba(255,255,255,.78) !important;
+    background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48) 58%,rgba(255,255,255,.66)) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 2px 9px rgba(45,60,85,.10) !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button) {
+    position:relative !important;
+    z-index:1004 !important;
+    background:transparent !important;
+    background-image:none !important;
+    box-shadow:none !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button):is([aria-current="page"],.is-current),
+  body.resonance-app .mobile-glass-nav :is(a,button):active {
+    background:transparent !important;
+    background-image:none !important;
+    box-shadow:none !important;
+  }
+}
