@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/static/project-detail.css">
   <link rel="stylesheet" href="/static/modrinth.css">
   <link rel="stylesheet" href="/static/light-theme.css?v=20261221-1">
-  <link rel="stylesheet" href="/static/liquid-glass.css?v=20261222-47">
+  <link rel="stylesheet" href="/static/liquid-glass.css?v=20261222-48">
   <link rel="stylesheet" href="/static/resonance-mobile-dock.css?v=20261222-8">
   <script type="importmap">{"imports":{"react":"https://esm.sh/react@19.1.0","react-dom":"https://esm.sh/react-dom@19.1.0","react-dom/client":"https://esm.sh/react-dom@19.1.0/client","glisse":"https://esm.sh/glisse@1.0.2?deps=react@19.1.0,react-dom@19.1.0"}}</script>
 </head>
@@ -137,16 +137,30 @@ function MobileNavigation() {
     { value: "settings", label: "Settings", icon: icons.settings }
   ];
 
+  let searchElement = null;
+  let searchPlaceholder = null;
+
   function choose(next) {
     if (next === "search") {
       const opening = !document.body.classList.contains("mobile-search-open");
-      document.body.classList.toggle("mobile-search-open", opening);
       if (opening) {
+        searchElement = document.querySelector(".main-search");
+        if (searchElement && searchElement.parentElement !== document.body) {
+          searchPlaceholder = document.createComment("resonance-search-home");
+          searchElement.parentNode.insertBefore(searchPlaceholder, searchElement);
+          document.body.appendChild(searchElement);
+        }
+        document.body.classList.add("mobile-search-open");
         setValue("search");
-        const input = document.querySelector("#discover-query");
-        input?.focus();
-        input?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        document.querySelector("#discover-query")?.focus({ preventScroll: true });
       } else {
+        document.body.classList.remove("mobile-search-open");
+        if (searchElement && searchPlaceholder?.parentNode) {
+          searchPlaceholder.parentNode.insertBefore(searchElement, searchPlaceholder);
+          searchPlaceholder.remove();
+        }
+        searchElement = null;
+        searchPlaceholder = null;
         setValue(initial);
       }
       return;
