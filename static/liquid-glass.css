@@ -1810,3 +1810,25 @@ body.light-theme.resonance-app .site-header {
     pointer-events:none !important;
   }
 }
+
+
+/* Search fade is a compact halo around the search capsule, not a screen-wide
+   sheet. Suppress it while either mobile drawer is open so it cannot tint panes. */
+@media (max-width:800px) {
+  body.resonance-app.discover-page.mobile-search-open::after {
+    left:4% !important;
+    right:4% !important;
+    width:92% !important;
+    height:76px !important;
+    background:linear-gradient(to bottom,
+      rgba(0,0,0,.26) 0%,
+      rgba(0,0,0,.16) 48%,
+      transparent 100%) !important;
+    z-index:2 !important;
+    pointer-events:none !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open.mobile-filter-open::after,
+  body.resonance-app.discover-page.mobile-search-open.mobile-rail-open::after {
+    display:none !important;
+  }
+}
