@@ -151,8 +151,23 @@ function MobileNavigation() {
   }
 
   React.useEffect(() => {
+    /* Watch the actual sidebar state instead of relying on one gesture path.
+       This catches the filter button, results toolbar, edge-swipe rail and any
+       future control that opens either mobile sidebar. */
+    let wasOpen = document.body.classList.contains("mobile-filter-open") ||
+                  document.body.classList.contains("mobile-rail-open");
+    const observer = new MutationObserver(() => {
+      const isOpen = document.body.classList.contains("mobile-filter-open") ||
+                     document.body.classList.contains("mobile-rail-open");
+      if (isOpen && !wasOpen) closeSearch();
+      wasOpen = isOpen;
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("resonance:sidebar-opening", closeSearch);
-    return () => document.removeEventListener("resonance:sidebar-opening", closeSearch);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("resonance:sidebar-opening", closeSearch);
+    };
   }, []);
 
   function choose(next) {
