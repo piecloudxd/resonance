@@ -9,8 +9,8 @@
     left: 50% !important;
     right: auto !important;
     bottom: calc(21px + env(safe-area-inset-bottom)) !important;
-    width: min(520px, calc(100vw - 28px)) !important;
-    max-width: calc(100vw - 28px) !important;
+    width: min(520px, calc(100vw - 56px)) !important;
+    max-width: calc(100vw - 56px) !important;
     height: auto !important;
     min-height: 0 !important;
     display: flex !important;
@@ -54,8 +54,8 @@
      same measured width; widening only the outer wrapper leaves the pill skinny. */
   body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
     --lg-tab-inset: 4px;
-    --lg-tab-height: 52px;
-    --lg-tab-width: min(calc((100vw - 36px) / 4), 128px);
+    --lg-tab-height: 58px;
+    --lg-tab-width: min(calc((100vw - 64px) / 4), 116px);
     width: 100% !important;
     max-width: 520px !important;
     box-sizing: border-box !important;
@@ -75,4 +75,18 @@
 
 @media (min-width: 801px) {
   body.resonance-app .mobile-glass-nav { display: none !important; }
+}
+
+/* Icon-only mobile dock: retain labels in the DOM for accessible tab names,
+   but collapse their visual line beneath each glyph. */
+@media (max-width: 800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-label {
+    opacity: 0 !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+  }
 }
