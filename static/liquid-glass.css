@@ -1085,24 +1085,6 @@ body.dark-theme.liquid-glass.resonance-app .filter-sidebar input[type="checkbox"
 
 /* Mobile Liquid Glass navigation: replace the side rail with a bottom dock. */
 @media(max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important; z-index:150 !important; left:14px !important; right:14px !important;
-    bottom:calc(10px + env(safe-area-inset-bottom)) !important; min-height:68px !important;
-    display:flex !important; align-items:center !important; justify-content:space-around !important;
-    gap:6px !important; padding:8px 10px !important; border:1px solid rgba(255,255,255,.48) !important;
-    border-radius:25px !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.09) 58%),rgba(24,33,48,.66) !important;
-    -webkit-backdrop-filter:blur(32px) saturate(185%) !important; backdrop-filter:blur(32px) saturate(185%) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 12px 34px rgba(0,0,0,.28) !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
-    flex:1 1 0 !important; min-width:0 !important; display:flex !important; flex-direction:column !important;
-    align-items:center !important; justify-content:center !important; gap:4px !important; padding:5px 2px !important;
-    border:0 !important; border-radius:16px !important; color:#f2f5fa !important;
-    background:transparent !important; box-shadow:none !important; text-decoration:none !important;
-    font:600 10px/1.2 system-ui,sans-serif !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .icon { width:21px !important;height:21px !important; }
   body.liquid-glass.resonance-app .resonance-global-sidebar.discover-shared-sidebar { display:none !important; }
   body.liquid-glass.resonance-app .filter-sidebar {
     position:fixed !important; left:12px !important; right:12px !important; top:auto !important;
@@ -1136,30 +1118,6 @@ body.dark-theme.liquid-glass.resonance-app :is(.project-icon,.pj-icon,.pk-row-ic
 /* Mobile navigation is the replacement for the top header, not an extra bar. */
 @media(max-width:800px) {
   body.liquid-glass.resonance-app .site-header { display:none !important; }
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important; left:12px !important; right:12px !important;
-    bottom:calc(20px + env(safe-area-inset-bottom)) !important;
-    z-index:160 !important; min-height:66px !important; padding:7px 9px !important;
-    display:flex !important; align-items:center !important; justify-content:space-around !important;
-    gap:3px !important; border-radius:24px !important;
-    border:1px solid rgba(255,255,255,.32) !important;
-    background:rgba(238,242,249,.68) !important;
-    -webkit-backdrop-filter:blur(38px) saturate(190%) !important;
-    backdrop-filter:blur(38px) saturate(190%) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 8px 30px rgba(20,29,44,.20) !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
-    flex:1 1 0 !important; min-width:0 !important; min-height:50px !important;
-    display:flex !important; flex-direction:column !important; align-items:center !important;
-    justify-content:center !important; gap:4px !important; padding:4px 1px !important;
-    border:0 !important; border-radius:16px !important; background:transparent !important;
-    box-shadow:none !important; color:#343b49 !important; text-decoration:none !important;
-    font:500 10px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .icon { width:21px !important;height:21px !important;stroke-width:1.9 !important; }
-  body.liquid-glass.resonance-app .mobile-glass-nav a[aria-current="page"] {
-    color:#1769d2 !important; background:rgba(30,112,220,.11) !important;
-  }
 
   /* Keep the existing left filter drawer in its original place and direction.
      Only its material changes; it is not converted into a bottom sheet. */
@@ -1235,26 +1193,6 @@ body.liquid-glass.resonance-app .project-icon img {
 /* Mobile Liquid Glass refinements requested: clearer compatibility badges,
    pill-shaped floating navigation, search reveal, and a top filter affordance. */
 @media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    left:16px !important; right:16px !important;
-    bottom:calc(16px + env(safe-area-inset-bottom)) !important;
-    min-height:64px !important; padding:7px 12px !important;
-    border-radius:999px !important;
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 48%,rgba(255,255,255,.12)),
-      rgba(30,38,52,.72) !important;
-    border:1px solid rgba(255,255,255,.38) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.52),
-      inset 0 -1px 0 rgba(255,255,255,.10),
-      0 10px 28px rgba(0,0,0,.34),
-      0 3px 9px rgba(0,0,0,.22) !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
-    border-radius:999px !important;
-    min-height:48px !important;
-    gap:3px !important;
-  }
   body.liquid-glass.resonance-app .mobile-glass-filter-trigger {
     display:flex !important; position:fixed !important;
     top:calc(12px + env(safe-area-inset-top)) !important; left:12px !important;
@@ -1356,35 +1294,6 @@ body.light-theme.liquid-glass.resonance-app .project-row .project-chips .categor
 /* Refined Liquid Glass mobile pass: denser active states, richer refraction,
    always-available search that scroll-fades, and softer squircle geometry. */
 @media(max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    bottom:calc(20px + env(safe-area-inset-bottom)) !important;
-    min-height:66px !important;
-    padding:5px 8px !important;
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 48%,rgba(255,255,255,.18)),
-      rgba(36,48,66,.48) !important;
-    -webkit-backdrop-filter:blur(64px) saturate(240%) contrast(118%) brightness(112%) !important;
-    backdrop-filter:blur(64px) saturate(240%) contrast(118%) brightness(112%) !important;
-    border-color:rgba(255,255,255,.48) !important;
-    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.24) !important;
-    border-radius:30px !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
-    min-height:48px !important;
-    padding:2px 4px !important;
-    border-radius:20px !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],.nav-current,.active) {
-    padding:1px 3px !important;
-    border-radius:16px !important;
-    background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.11)),rgba(155,185,230,.12) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 1px 5px rgba(0,0,0,.10) !important;
-  }
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav {
-    background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.38)),rgba(218,230,247,.42) !important;
-    -webkit-backdrop-filter:blur(64px) saturate(235%) contrast(112%) !important;
-    backdrop-filter:blur(64px) saturate(235%) contrast(112%) !important;
-  }
   body.liquid-glass.resonance-app .mobile-glass-filter-trigger {
     transition:opacity .18s ease,transform .18s ease !important;
     border-radius:16px !important;
@@ -1461,30 +1370,6 @@ body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !importa
    route-aware selection, and a stronger refractive glass material. */
 @media(max-width:800px) {
   body.liquid-glass.resonance-app:not(.discover-page) .mobile-glass-filter-trigger { display:none !important; }
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important; left:0 !important; right:0 !important;
-    bottom:0 !important; margin:0 !important;
-    padding:7px 10px calc(7px + env(safe-area-inset-bottom)) !important;
-    min-height:64px !important; box-sizing:border-box !important;
-    border-radius:22px 22px 0 0 !important;
-    background:rgba(225,238,255,.18) !important;
-    background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 35%,rgba(255,255,255,.20)) !important;
-    border:1px solid rgba(255,255,255,.48) !important; border-bottom:0 !important;
-    -webkit-backdrop-filter:blur(90px) saturate(300%) contrast(125%) brightness(118%) !important;
-    backdrop-filter:blur(90px) saturate(300%) contrast(125%) brightness(118%) !important;
-    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.72),0 -12px 36px rgba(0,0,0,.24),0 0 22px rgba(180,210,255,.10) !important;
-  }
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav {
-    background:rgba(255,255,255,.38) !important;
-    background-image:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.30)) !important;
-    -webkit-backdrop-filter:blur(90px) saturate(280%) contrast(115%) !important;
-    backdrop-filter:blur(90px) saturate(280%) contrast(115%) !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) { border-radius:999px !important; }
-  body.liquid-glass.resonance-app .mobile-glass-nav .is-current {
-    background:rgba(255,255,255,.24) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 0 12px rgba(160,195,255,.12) !important;
-  }
   body.liquid-glass.resonance-app .main-search { transition:opacity .16s ease,transform .16s ease !important; }
   body.liquid-glass.resonance-app .main-search.search-scroll-hidden {
     opacity:0 !important; transform:translateY(-22px) !important; pointer-events:none !important;
@@ -1499,22 +1384,6 @@ body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !importa
 /* Final mobile positioning correction: anchor the dock to the viewport bottom,
    including safe-area space, and put the filter handle beside the left drawer. */
 @media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important;
-    inset:auto 0 0 0 !important;
-    top:auto !important;
-    bottom:0 !important;
-    transform:none !important;
-    margin:0 !important;
-    width:100% !important;
-    height:calc(64px + env(safe-area-inset-bottom)) !important;
-    min-height:calc(64px + env(safe-area-inset-bottom)) !important;
-    max-height:calc(64px + env(safe-area-inset-bottom)) !important;
-    box-sizing:border-box !important;
-    padding:6px 8px env(safe-area-inset-bottom) !important;
-    border-radius:20px 20px 0 0 !important;
-    z-index:9999 !important;
-  }
   body.liquid-glass.resonance-app .mobile-glass-filter-trigger {
     position:fixed !important;
     left:0 !important;
@@ -1576,16 +1445,6 @@ body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !importa
   body.liquid-glass.resonance-app.discover-page .main-search.search-scroll-hidden {
     opacity:1 !important; transform:none !important; pointer-events:auto !important;
   }
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important; left:0 !important; right:0 !important;
-    top:auto !important; bottom:0 !important; inset:auto 0 0 0 !important;
-    transform:none !important; margin:0 !important;
-    width:100vw !important; height:calc(64px + env(safe-area-inset-bottom)) !important;
-    min-height:calc(64px + env(safe-area-inset-bottom)) !important;
-    max-height:calc(64px + env(safe-area-inset-bottom)) !important;
-    box-sizing:border-box !important; padding:6px 8px env(safe-area-inset-bottom) !important;
-    z-index:2147483000 !important; border-radius:20px 20px 0 0 !important;
-  }
   body.liquid-glass.resonance-app .app-shell { padding-bottom:calc(90px + env(safe-area-inset-bottom)) !important; }
 }
 
@@ -1593,18 +1452,6 @@ body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !importa
 /* Correct mobile behavior: search is an explicit toggle, and the nav floats
    above the bottom safe area instead of being glued to the viewport edge. */
 @media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important;
-    left:12px !important; right:12px !important;
-    width:calc(100% - 24px) !important;
-    top:auto !important;
-    bottom:calc(18px + env(safe-area-inset-bottom)) !important;
-    inset:auto 12px calc(18px + env(safe-area-inset-bottom)) 12px !important;
-    height:60px !important; min-height:60px !important; max-height:60px !important;
-    padding:5px 8px !important;
-    border-radius:999px !important;
-    z-index:999 !important;
-  }
   body.liquid-glass.resonance-app .app-shell {
     padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important;
   }
@@ -1630,36 +1477,6 @@ body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !importa
 /* Mobile dock finishing pass: narrower translucent glass, compact icon-only
    tabs, and search visibility independent of the selected theme class. */
 @media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav {
-    left:4% !important; right:4% !important;
-    width:92% !important;
-    inset:auto 4% calc(18px + env(safe-area-inset-bottom)) 4% !important;
-    background:rgba(255,255,255,.16) !important;
-    border:1px solid rgba(255,255,255,.34) !important;
-    box-shadow:0 8px 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.42) !important;
-    -webkit-backdrop-filter:blur(28px) saturate(180%) !important;
-    backdrop-filter:blur(28px) saturate(180%) !important;
-    overflow:hidden !important;
-  }
-  body.dark-theme.resonance-app .mobile-glass-nav {
-    background:rgba(20,25,34,.34) !important;
-    border-color:rgba(255,255,255,.22) !important;
-    box-shadow:0 8px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18) !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button) {
-    padding:4px 6px !important;
-    gap:0 !important;
-    min-width:0 !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button) > span {
-    display:none !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],button.is-current,.is-current) {
-    padding:4px 6px !important;
-    margin:0 !important;
-    background:rgba(255,255,255,.18) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 2px 10px rgba(0,0,0,.08) !important;
-  }
   body.resonance-app.discover-page .main-search { display:none !important; }
   body.resonance-app.discover-page.mobile-search-open .main-search {
     display:flex !important;
@@ -1676,53 +1493,6 @@ body.liquid-glass.resonance-app .pj-tabs a.active { border-radius:999px !importa
   body.resonance-app.discover-page.mobile-search-open .main-search.search-scroll-hidden {
     display:flex !important; opacity:1 !important; transform:none !important;
   }
-}
-
-
-/* Liquid Glass interaction refinement: Apple's material stays translucent and
-   layered; the active destination is a quiet darker inset surface, not a glow. */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav {
-    width:88% !important;
-    left:6% !important; right:6% !important;
-    inset:auto 6% calc(18px + env(safe-area-inset-bottom)) 6% !important;
-    height:58px !important; min-height:58px !important; max-height:58px !important;
-    padding:4px 7px !important;
-    border:1px solid rgba(255,255,255,.28) !important;
-    border-radius:30px !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 52%),rgba(28,34,45,.38) !important;
-    -webkit-backdrop-filter:blur(34px) saturate(175%) !important;
-    backdrop-filter:blur(34px) saturate(175%) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 8px 24px rgba(0,0,0,.22) !important;
-    overflow:visible !important;
-    touch-action:pan-y !important;
-  }
-  body.light-theme.resonance-app .mobile-glass-nav {
-    background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.28) 52%),rgba(220,230,244,.32) !important;
-    border-color:rgba(255,255,255,.56) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 8px 24px rgba(36,55,86,.12) !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button) {
-    flex:1 1 0 !important;
-    min-height:46px !important;
-    padding:3px !important;
-    margin:0 2px !important;
-    border-radius:22px !important;
-    background:transparent !important;
-    box-shadow:none !important;
-    transition:background .18s ease,box-shadow .18s ease,transform .18s ease !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],button.is-current,.nav-scrub-target) {
-    background:rgba(0,0,0,.19) !important;
-    box-shadow:inset 0 1px 2px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12) !important;
-    transform:scale(.96) !important;
-  }
-  body.light-theme.resonance-app .mobile-glass-nav :is(a[aria-current="page"],button.is-current,.nav-scrub-target) {
-    background:rgba(45,58,78,.13) !important;
-    box-shadow:inset 0 1px 2px rgba(45,58,78,.13),inset 0 1px 0 rgba(255,255,255,.42) !important;
-  }
-  body.resonance-app .mobile-glass-nav.nav-scrubbing :is(a,button) { transition:none !important; }
-  body.resonance-app .mobile-glass-nav :is(a,button):active { transform:scale(.93) !important; }
 }
 /* Give sidebar section headings real inset space so text never hugs the pane edge. */
 body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel h2,.discover-recent-panel h2) {
@@ -1742,73 +1512,10 @@ body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-r
 /* Fine-grained Liquid Glass tuning: optical translucency with restrained blur.
    Active state is a compact darker capsule, tightly inset around the glyph. */
 @media (max-width:800px) {
- body.resonance-app .mobile-glass-nav {
-  -webkit-backdrop-filter:blur(9px) saturate(135%) !important;
-  backdrop-filter:blur(9px) saturate(135%) !important;
-  background:rgba(34,40,50,.24) !important;
-  border-color:rgba(255,255,255,.20) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.14) !important;
- }
- body.light-theme.resonance-app .mobile-glass-nav {
-  -webkit-backdrop-filter:blur(9px) saturate(135%) !important;
-  backdrop-filter:blur(9px) saturate(135%) !important;
-  background:rgba(245,248,252,.38) !important;
-  border-color:rgba(255,255,255,.44) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.50),0 5px 16px rgba(40,55,80,.10) !important;
- }
- body.resonance-app .mobile-glass-nav :is(a,button) {
-  padding:1px !important;
-  margin:0 1px !important;
-  min-height:42px !important;
-  border-radius:20px !important;
- }
- body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-scrub-target) {
-  padding:1px !important;
-  margin:0 1px !important;
-  background:rgba(0,0,0,.22) !important;
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.18) !important;
-  transform:scale(.94) !important;
- }
- body.light-theme.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-scrub-target) {
-  background:rgba(35,45,62,.15) !important;
-  box-shadow:inset 0 1px 2px rgba(35,45,62,.10) !important;
- }
- body.resonance-app .mobile-glass-nav.nav-scrubbing :is(a,button) {transition:none !important}
  body.resonance-app.discover-page.mobile-search-open .main-search {
   -webkit-backdrop-filter:blur(9px) saturate(135%) !important;
   backdrop-filter:blur(9px) saturate(135%) !important;
  }
-}
-
-/* Travelling-lens dock inspired by bilalgursen/liquid-glass GlassTabs.
-   One shared optical capsule is animated; item backgrounds remain clear. */
-@media (max-width:800px) {
- body.resonance-app .mobile-glass-nav { position:fixed !important; isolation:isolate !important; }
- body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-  position:absolute !important; left:0; top:0; z-index:1 !important; display:block !important;
-  pointer-events:none !important; box-sizing:border-box !important;
-  border-radius:22px !important;
-  background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.09)) !important;
-  border:1px solid rgba(255,255,255,.30) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.08) !important;
-  -webkit-backdrop-filter:blur(14px) saturate(150%) !important;
-  backdrop-filter:blur(14px) saturate(150%) !important;
-  transition:transform .38s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1) !important;
-  will-change:transform,width,height !important;
- }
- body.resonance-app .mobile-glass-nav .mobile-glass-lens.lens-no-motion {transition:none !important}
- body.resonance-app .mobile-glass-nav :is(a,button) {position:relative !important;z-index:2 !important}
- body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-scrub-target) {
-  background:transparent !important;box-shadow:none !important;transform:none !important;
- }
- body.light-theme.resonance-app .mobile-glass-nav .mobile-glass-lens {
-  background:linear-gradient(145deg,rgba(255,255,255,.70),rgba(255,255,255,.30)) !important;
-  border-color:rgba(255,255,255,.68) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 2px 8px rgba(35,50,70,.08) !important;
- }
- body.resonance-app .mobile-glass-nav {touch-action:pan-y !important;user-select:none;-webkit-user-select:none}
- body.resonance-app .mobile-glass-nav.nav-glass-dragging .mobile-glass-lens {transition:none !important;filter:brightness(1.08) saturate(1.12) !important}
- body.resonance-app .mobile-glass-nav.nav-glass-dragging :is(a,button) { -webkit-tap-highlight-color:transparent }
 }
 
 /* iOS Safari: prevent the native long-press link callout and page preview.
@@ -1816,48 +1523,6 @@ body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-r
 @supports (-webkit-touch-callout: none) {
   body.resonance-app a {
     -webkit-touch-callout: none !important;
-  }
-}
-
-
-/* Real liquidGL lens target: the upstream WebGL/WebGPU renderer paints the
-   refractive surface; this element is the draggable interaction hit-area. */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav { position:fixed !important; isolation:isolate !important; }
-  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    position:absolute !important;
-    top:4px !important; bottom:4px !important; left:0;
-    width:44px; z-index:300 !important; display:block !important;
-    box-sizing:border-box !important; border:0 !important;
-    border-radius:999px !important; background:transparent !important;
-    box-shadow:none !important; -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important; pointer-events:auto !important;
-    touch-action:none !important; will-change:left,width,transform !important;
-    transition:left .7s cubic-bezier(.34,1.56,.64,1),width .7s cubic-bezier(.34,1.56,.64,1) !important;
-  }
-  body.resonance-app .mobile-glass-nav.nav-glass-dragging .mobile-glass-lens {
-    transition:none !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button) { position:relative !important; z-index:2 !important; }
-}
-
-
-/* The moving liquidGL lens is the only selected-tab highlight.
-   Neutralize legacy per-item active pills left by earlier dock styles. */
-@media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active {
-    background:transparent !important;
-    background-image:none !important;
-    box-shadow:none !important;
-    outline:0 !important;
-    transform:none !important;
-    filter:none !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button)::before,
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button)::after {
-    content:none !important;
-    display:none !important;
   }
 }
 
@@ -1989,486 +1654,14 @@ body.light-theme.resonance-app .site-header {
 }
 
 
-/* Restore a distinct selected-tab capsule above the shared liquidGL canvas.
-   Keep the full dock frosted while the moving lens remains easy to see. */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav {
-    z-index:1002 !important;
-  }
-  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    z-index:4 !important;
-    background:
-      linear-gradient(145deg,rgba(255,255,255,.38),rgba(255,255,255,.16) 58%,rgba(255,255,255,.23)) !important;
-    border:1px solid rgba(255,255,255,.58) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.66),
-      inset 0 -1px 0 rgba(255,255,255,.12),
-      0 3px 12px rgba(0,0,0,.18) !important;
-    -webkit-backdrop-filter:blur(18px) saturate(190%) !important;
-    backdrop-filter:blur(18px) saturate(190%) !important;
-  }
-  body.dark-theme.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    background:
-      linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.10) 58%,rgba(255,255,255,.18)) !important;
-    border-color:rgba(255,255,255,.48) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.52),
-      inset 0 -1px 0 rgba(255,255,255,.10),
-      0 3px 12px rgba(0,0,0,.24) !important;
-  }
-  body.light-theme.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    background:
-      linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48) 58%,rgba(255,255,255,.66)) !important;
-    border-color:rgba(255,255,255,.88) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.96),
-      0 3px 12px rgba(45,60,85,.14) !important;
-  }
-}
-
-
-/* Reliable selected-state fallback beneath the travelling liquid lens.
-   The active tab stays visibly glass even if the GPU lens is unavailable. */
-@media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    z-index:1 !important;
-    opacity:1 !important;
-    visibility:visible !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.20) 58%,rgba(255,255,255,.32)) !important;
-    border:1px solid rgba(255,255,255,.62) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 10px rgba(0,0,0,.16) !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current) {
-    position:relative !important;
-    z-index:2 !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.12)) !important;
-    background-image:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.12)) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.46),inset 0 0 0 1px rgba(255,255,255,.22) !important;
-    border-radius:999px !important;
-  }
-  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current) {
-    background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.14)) !important;
-    background-image:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.14)) !important;
-  }
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current) {
-    background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.60)) !important;
-    background-image:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.60)) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 0 0 1px rgba(255,255,255,.76),0 2px 8px rgba(45,60,85,.10) !important;
-  }
-}
- 
-/* Keep the dock's continuous glass pane intact beneath the travelling highlight.
-   The highlight is a tint/edge treatment only: it must not run a second backdrop
-   blur, and individual tabs must not paint competing active-state backgrounds. */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    z-index:1 !important;
-    background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.09) 58%,rgba(255,255,255,.16)) !important;
-    border:1px solid rgba(255,255,255,.34) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 2px 8px rgba(0,0,0,.10) !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-  }
-  body.dark-theme.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 58%,rgba(255,255,255,.13)) !important;
-    border-color:rgba(255,255,255,.30) !important;
-  }
-  body.light-theme.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    background:linear-gradient(145deg,rgba(255,255,255,.56),rgba(255,255,255,.25) 58%,rgba(255,255,255,.40)) !important;
-    border-color:rgba(255,255,255,.66) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 2px 8px rgba(45,60,85,.08) !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button),
-  body.resonance-app .mobile-glass-nav :is(a,button)[aria-current="page"],
-  body.resonance-app .mobile-glass-nav :is(a,button).is-current,
-  body.resonance-app .mobile-glass-nav :is(a,button).active {
-    background:transparent !important;
-    background-image:none !important;
-    box-shadow:none !important;
-  }
-}
-
-
-/* The moving capsule is rendered by liquidGL's shared canvas. Do not paint
-   a second CSS pill underneath it: that was the duplicate highlight. */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav {
-    z-index:1000 !important;
-  }
-  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    z-index:1 !important;
-    background:transparent !important;
-    background-image:none !important;
-    border-color:transparent !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-  }
-}
-
-
-/* Final mobile dock override: older liquid-glass selectors had higher
-   specificity and kept painting a second selected-tab capsule. */
-@media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens,
-  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens,
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    background:transparent !important;
-    background-image:none !important;
-    border-color:transparent !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
-  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a[aria-current="page"],a.is-current,button.is-current,.nav-current,.active,.nav-scrub-target),
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active,
-  body.dark-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active,
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active {
-    background:transparent !important;
-    background-image:none !important;
-    box-shadow:none !important;
-    outline:0 !important;
-    transform:none !important;
-  }
-}
-
-
-/* Mobile dock must sit above liquidGL's shared canvas so labels and icons
-   remain readable. Keep the full frosted pane; the GPU lens stays visible
-   through its translucent material as the single moving highlight. */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav {
-    z-index:1003 !important;
-    isolation:isolate !important;
-    background:transparent !important;
-    border:0 !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-  }
-  body.resonance-app .mobile-glass-nav::before {
-    z-index:0 !important;
-    pointer-events:none !important;
-    border:1px solid rgba(255,255,255,.30) !important;
-    background:
-      linear-gradient(155deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 48%,rgba(255,255,255,.10)),
-      rgba(23,30,42,.24) !important;
-    box-shadow:
-      inset 0 1.2px 0 rgba(255,255,255,.34),
-      inset 0 -1px 0 rgba(0,0,0,.08),
-      0 12px 32px rgba(0,0,0,.20),
-      0 2px 8px rgba(0,0,0,.09) !important;
-    -webkit-backdrop-filter:blur(26px) saturate(190%) contrast(112%) !important;
-    backdrop-filter:blur(26px) saturate(190%) contrast(112%) !important;
-  }
-  body.light-theme.resonance-app .mobile-glass-nav::before {
-    border-color:rgba(255,255,255,.68) !important;
-    background:
-      linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.28) 48%,rgba(255,255,255,.44)),
-      rgba(230,237,248,.28) !important;
-    box-shadow:
-      inset 0 1.2px 0 rgba(255,255,255,.88),
-      inset 0 -1px 0 rgba(255,255,255,.30),
-      0 12px 32px rgba(45,60,85,.13),
-      0 2px 8px rgba(45,60,85,.07) !important;
-  }
-  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    z-index:1 !important;
-    background:transparent !important;
-    background-image:none !important;
-    border-color:transparent !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-    pointer-events:none !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button) {
-    position:relative !important;
-    z-index:2 !important;
-    color:inherit !important;
-  }
-}
-
-
-/* Correct LiquidGL dock compositing: keep the dock out of its own stacking
-   context so the renderer canvas can sit between the frosted base and controls.
-   Canvas z-index is 1002 (liquidGL option zIndex 1003). */
-@media (max-width:800px) {
-  body.resonance-app .mobile-glass-nav {
-    z-index:auto !important;
-    isolation:auto !important;
-    background:transparent !important;
-    border-color:transparent !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-  }
-  body.resonance-app .mobile-glass-nav::before {
-    z-index:1001 !important;
-    pointer-events:none !important;
-  }
-  body.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    z-index:1002 !important;
-    background:transparent !important;
-    background-image:none !important;
-    border-color:transparent !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-    pointer-events:none !important;
-  }
-  body.resonance-app .mobile-glass-nav :is(a,button) {
-    position:relative !important;
-    z-index:1003 !important;
-    color:inherit !important;
-    background:transparent !important;
-    background-image:none !important;
-    box-shadow:none !important;
-  }
-}
-
-
-/* Mobile dock: render the full navigation surface with liquidGL.
-   The dock has z-index 160, so liquidGL's local canvas level is 842:
-   pane edge (841), GPU glass (842), moving selection (843), controls (844). */
-@media (max-width:800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position:fixed !important;
-    z-index:160 !important;
-    isolation:isolate !important;
-    background:transparent !important;
-    background-image:none !important;
-    border:0 !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav::before {
-    content:"" !important;
-    display:block !important;
-    position:absolute !important;
-    inset:0 !important;
-    z-index:841 !important;
-    pointer-events:none !important;
-    border-radius:inherit !important;
-    background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.045) 48%,rgba(255,255,255,.09)),rgba(23,30,42,.20) !important;
-    border:1px solid rgba(255,255,255,.28) !important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.18) !important;
-    -webkit-backdrop-filter:blur(12px) saturate(165%) !important;
-    backdrop-filter:blur(12px) saturate(165%) !important;
-  }
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav::before {
-    background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.26) 48%,rgba(255,255,255,.42)),rgba(230,237,248,.22) !important;
-    border-color:rgba(255,255,255,.66) !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    position:absolute !important;
-    z-index:842 !important;
-    top:4px !important;
-    bottom:4px !important;
-    display:block !important;
-    pointer-events:none !important;
-    border:0 !important;
-    border-radius:999px !important;
-    background:transparent !important;
-    box-shadow:none !important;
-    -webkit-backdrop-filter:none !important;
-    backdrop-filter:none !important;
-    transition:left .7s cubic-bezier(.34,1.56,.64,1),width .7s cubic-bezier(.34,1.56,.64,1) !important;
-  }
-  body.light-theme.liquid-glass.resonance-app .mobile-glass-nav .mobile-glass-lens {
-    border-color:transparent !important;
-    background:transparent !important;
-    box-shadow:none !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button) {
-    position:relative !important;
-    z-index:844 !important;
-    background:transparent !important;
-    background-image:none !important;
-    box-shadow:none !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):is([aria-current="page"],.is-current),
-  body.liquid-glass.resonance-app .mobile-glass-nav :is(a,button):active {
-    background:transparent !important;
-    background-image:none !important;
-    box-shadow:none !important;
-  }
-}
-
-
 /* Glisse owns the mobile tab bar's glass, selection lens and drag physics.
    The outer nav is only a safe-area positioning frame, never a second pane. */
 @media (max-width: 800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav {
-    position: fixed !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: calc(12px + env(safe-area-inset-bottom)) !important;
-    transform: translateX(-50%) !important;
-    width: min(calc(100vw - 28px), 520px) !important;
-    max-width: 520px !important;
-    min-height: 0 !important;
-    height: auto !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    gap: 0 !important;
-    overflow: visible !important;
-    isolation: auto !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    z-index: 160 !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav::before {
-    content: none !important;
-    display: none !important;
-  }
   body.liquid-glass.resonance-app #mobile-glisse-root {
     display: flex !important;
     justify-content: center !important;
     width: 100% !important;
     max-width: 520px !important;
     min-width: 0 !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    width: 100% !important;
-    max-width: 520px !important;
-    box-sizing: border-box !important;
-    --lg-tab-inset: 4px;
-    --lg-tab-height: 52px;
-    --lg-tab-width: min(calc((100vw - 36px) / 4), 128px);
-    --lg-lens-grow-x: 24px;
-    --lg-lens-grow-y: 16px;
-    font: 500 11px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab {
-    display: flex !important;
-    flex: none !important;
-    width: var(--lg-tab-width) !important;
-    min-width: var(--lg-tab-width) !important;
-    max-width: var(--lg-tab-width) !important;
-    height: var(--lg-tab-height) !important;
-    min-height: var(--lg-tab-height) !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: var(--lg-foreground) !important;
-    font: inherit !important;
-    text-decoration: none !important;
-  }
-  body.dark-theme.liquid-glass.resonance-app .lg-tab-bar.resonance-glisse-tabbar {
-    --lg-foreground: rgba(248,250,255,.94);
-    --lg-field-glass: rgba(55,64,80,.52);
-    --lg-field-glass-active: rgba(82,94,114,.66);
-    --lg-field-saturate: 1.8;
-    --lg-field-gain: 1.05;
-    --lg-field-shine: .27;
-    --lg-tab-well: rgba(255,255,255,.10);
-    --lg-tab-selection: transparent;
-    --lg-tab-vivid: #fff 22%;
-    --lg-lens: rgba(255,255,255,.09);
-    --lg-lens-drop: transparent;
-    --lg-fill: #a9ceff;
-  }
-  body.light-theme.liquid-glass.resonance-app .lg-tab-bar.resonance-glisse-tabbar {
-    --lg-foreground: #283448;
-    --lg-field-glass: rgba(255,255,255,.58);
-    --lg-field-glass-active: rgba(250,251,254,.82);
-    --lg-field-saturate: 1.75;
-    --lg-field-gain: 1;
-    --lg-field-shine: .5;
-    --lg-tab-well: rgba(20,35,55,.09);
-    --lg-tab-selection: rgba(20,35,55,.10);
-    --lg-tab-vivid: #14243a 16%;
-    --lg-lens: rgba(255,255,255,.16);
-    --lg-lens-drop: rgba(20,30,45,.12);
-    --lg-fill: #2869c7;
-  }
-}
-
-
-/* Keep Glisse's track itself capsule-shaped; only the moving lens may extend
-   beyond it. The tab faces stay transparent so the track glass remains visible. */
-@media (max-width: 800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
-    border-radius: 999px !important;
-    overflow: visible !important;
-    isolation: isolate !important;
-    background: transparent !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-bar-glass {
-    border-radius: 999px !important;
-    overflow: hidden !important;
-    -webkit-mask-image: -webkit-radial-gradient(white, black);
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-labels {
-    border-radius: 999px !important;
-  }
-}
-
-
-/* Glisse TabBar shape correction.
-   Keep the actual track, its glass face, and its moving lens as capsules.
-   Earlier dock overrides flattened the tab corners and could leave the
-   component's glass face looking like a rectangular slab. */
-@media (max-width: 800px) {
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
-    box-sizing: border-box !important;
-    height: 60px !important;
-    min-height: 60px !important;
-    padding: 4px !important;
-    border: 0 !important;
-    border-radius: 999px !important;
-    overflow: visible !important;
-    clip-path: none !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-bar-glass {
-    inset: 0 !important;
-    border-radius: 999px !important;
-    overflow: hidden !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-lens {
-    border-radius: 999px !important;
-  }
-  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab {
-    border-radius: 999px !important;
-  }
-}
-
-
-/* Glisse TabBar content restoration.
-   A legacy mobile-dock rule hides every direct span inside a nav item; Glisse
-   wraps each icon and label in that span, so the entire tab face disappears.
-   Restore Glisse's own contents layout without changing its lens internals. */
-@media (max-width: 800px) {
-  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar > .lg-tab-labels:not(.lg-tab-lensed) .lg-tab > .lg-tab-face {
-    display: contents !important;
-  }
-  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-icon,
-  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-label {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-icon > svg {
-    display: block !important;
-    width: 22px !important;
-    height: 22px !important;
-  }
-  body.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab-label {
-    font: 500 10px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
-    white-space: nowrap !important;
   }
 }
