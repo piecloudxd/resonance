@@ -1138,3 +1138,7 @@ body.liquid-glass.resonance-app :is(.project-icon,.pj-icon,.pk-row-icon,.pack-co
   object-fit:contain !important; background:transparent !important; background-color:transparent !important;
 }
 body.dark-theme.liquid-glass.resonance-app :is(.project-icon,.pj-icon,.pk-row-icon,.pack-cover) { border-color:rgba(255,255,255,.16) !important; }
+
+@media(max-width:800px) {
+  body.liquid-glass.resonance-app:not(.discover-page) .mobile-glass-filter { display:none !important; }
+}
