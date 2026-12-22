@@ -2424,3 +2424,103 @@ body.light-theme.resonance-app .site-header {
     box-shadow:none !important;
   }
 }
+
+
+/* Glisse owns the mobile tab bar's glass, selection lens and drag physics.
+   The outer nav is only a safe-area positioning frame, never a second pane. */
+@media (max-width: 800px) {
+  body.liquid-glass.resonance-app .mobile-glass-nav {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    width: min(calc(100vw - 28px), 520px) !important;
+    max-width: 520px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    isolation: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    z-index: 160 !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav::before {
+    content: none !important;
+    display: none !important;
+  }
+  body.liquid-glass.resonance-app #mobile-glisse-root {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    min-width: 0 !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    box-sizing: border-box !important;
+    --lg-tab-inset: 4px;
+    --lg-tab-height: 52px;
+    --lg-tab-width: min(calc((100vw - 36px) / 4), 128px);
+    --lg-lens-grow-x: 24px;
+    --lg-lens-grow-y: 16px;
+    font: 500 11px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  }
+  body.liquid-glass.resonance-app .mobile-glass-nav .lg-tab-bar.resonance-glisse-tabbar .lg-tab {
+    display: flex !important;
+    flex: none !important;
+    width: var(--lg-tab-width) !important;
+    min-width: var(--lg-tab-width) !important;
+    max-width: var(--lg-tab-width) !important;
+    height: var(--lg-tab-height) !important;
+    min-height: var(--lg-tab-height) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--lg-foreground) !important;
+    font: inherit !important;
+    text-decoration: none !important;
+  }
+  body.dark-theme.liquid-glass.resonance-app .lg-tab-bar.resonance-glisse-tabbar {
+    --lg-foreground: rgba(248,250,255,.94);
+    --lg-field-glass: rgba(55,64,80,.52);
+    --lg-field-glass-active: rgba(82,94,114,.66);
+    --lg-field-saturate: 1.8;
+    --lg-field-gain: 1.05;
+    --lg-field-shine: .27;
+    --lg-tab-well: rgba(255,255,255,.10);
+    --lg-tab-selection: transparent;
+    --lg-tab-vivid: #fff 22%;
+    --lg-lens: rgba(255,255,255,.09);
+    --lg-lens-drop: transparent;
+    --lg-fill: #a9ceff;
+  }
+  body.light-theme.liquid-glass.resonance-app .lg-tab-bar.resonance-glisse-tabbar {
+    --lg-foreground: #283448;
+    --lg-field-glass: rgba(255,255,255,.58);
+    --lg-field-glass-active: rgba(250,251,254,.82);
+    --lg-field-saturate: 1.75;
+    --lg-field-gain: 1;
+    --lg-field-shine: .5;
+    --lg-tab-well: rgba(20,35,55,.09);
+    --lg-tab-selection: rgba(20,35,55,.10);
+    --lg-tab-vivid: #14243a 16%;
+    --lg-lens: rgba(255,255,255,.16);
+    --lg-lens-drop: rgba(20,30,45,.12);
+    --lg-fill: #2869c7;
+  }
+}
