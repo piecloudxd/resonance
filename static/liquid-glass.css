@@ -1732,3 +1732,63 @@ body.liquid-glass.resonance-app .mobile-glass-nav { border-radius:22px 22px 0 0 
     display:flex !important; opacity:1 !important; transform:none !important;
   }
 }
+
+
+/* Liquid Glass interaction refinement: Apple's material stays translucent and
+   layered; the active destination is a quiet darker inset surface, not a glow. */
+@media (max-width:800px) {
+  body.resonance-app .mobile-glass-nav {
+    width:88% !important;
+    left:6% !important; right:6% !important;
+    inset:auto 6% calc(18px + env(safe-area-inset-bottom)) 6% !important;
+    height:58px !important; min-height:58px !important; max-height:58px !important;
+    padding:4px 7px !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    border-radius:30px !important;
+    background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 52%),rgba(28,34,45,.38) !important;
+    -webkit-backdrop-filter:blur(34px) saturate(175%) !important;
+    backdrop-filter:blur(34px) saturate(175%) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 8px 24px rgba(0,0,0,.22) !important;
+    overflow:visible !important;
+    touch-action:pan-y !important;
+  }
+  body.light-theme.resonance-app .mobile-glass-nav {
+    background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.28) 52%),rgba(220,230,244,.32) !important;
+    border-color:rgba(255,255,255,.56) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 8px 24px rgba(36,55,86,.12) !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a,button) {
+    flex:1 1 0 !important;
+    min-height:46px !important;
+    padding:3px !important;
+    margin:0 2px !important;
+    border-radius:22px !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    transition:background .18s ease,box-shadow .18s ease,transform .18s ease !important;
+  }
+  body.resonance-app .mobile-glass-nav :is(a[aria-current="page"],button.is-current,.nav-scrub-target) {
+    background:rgba(0,0,0,.19) !important;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12) !important;
+    transform:scale(.96) !important;
+  }
+  body.light-theme.resonance-app .mobile-glass-nav :is(a[aria-current="page"],button.is-current,.nav-scrub-target) {
+    background:rgba(45,58,78,.13) !important;
+    box-shadow:inset 0 1px 2px rgba(45,58,78,.13),inset 0 1px 0 rgba(255,255,255,.42) !important;
+  }
+  body.resonance-app .mobile-glass-nav.nav-scrubbing :is(a,button) { transition:none !important; }
+  body.resonance-app .mobile-glass-nav :is(a,button):active { transform:scale(.93) !important; }
+}
+/* Give sidebar section headings real inset space so text never hugs the pane edge. */
+body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel h2,.discover-recent-panel h2) {
+  padding:0 14px !important;
+  margin:8px 0 12px !important;
+}
+body.resonance-app .resonance-global-sidebar .discover-side-heading {
+  padding:0 12px !important;
+  gap:10px !important;
+}
+body.resonance-app .resonance-global-sidebar .discover-side-heading h2 { padding:0 !important; }
+body.resonance-app .resonance-global-sidebar :is(.discover-nav-panel,.discover-recent-panel) {
+  padding:12px 8px !important;
+}
