@@ -102,7 +102,8 @@
   </section>
 </aside>
 <script>(()=>{const getSelects=()=>[...document.querySelectorAll('#default-pack-select,#discover-default-pack-select,#project-default-pack-select')],getRecents=()=>[...document.querySelectorAll('#global-recent-packs,#discover-recent-packs')],getNotes=()=>[...document.querySelectorAll('#default-pack-note,#discover-default-pack-note')];let packs=[];const saved=()=>localStorage.getItem('resonance-default-pack')||'';const updateNote=()=>{const id=saved(),name=packs.find(p=>p.id===id)?.name||'your selected pack';getNotes().forEach(note=>note.textContent=id?'Tile Install buttons will install into '+name+'.':'Choose where tile Add buttons send projects.')};const renderRecent=()=>{getRecents().forEach(recent=>{recent.replaceChildren();let ids=[];try{ids=JSON.parse(localStorage.getItem('resonance-recent-packs')||'[]')}catch(_){}ids=[...ids.filter(id=>packs.some(p=>p.id===id)),...packs.map(p=>p.id).filter(id=>!ids.includes(id))].slice(0,3);if(!ids.length){const p=document.createElement('p');p.className='global-side-note';p.textContent='Your modpacks will appear here.';recent.append(p);return}ids.forEach(id=>{const pack=packs.find(p=>p.id===id),a=document.createElement('a');a.className='global-recent-link';a.href='/packs/'+pack.id;a.textContent=pack.name;recent.append(a)})})};window.addEventListener('resonance-recent-packs-updated',renderRecent);document.addEventListener('change',event=>{const sel=event.target;if(!sel.matches('#default-pack-select,#discover-default-pack-select,#project-default-pack-select'))return;localStorage.setItem('resonance-default-pack',sel.value);getSelects().forEach(other=>other.value=sel.value);updateNote();window.dispatchEvent(new Event('resonance-default-pack-updated'))});const fromLibrary=()=>[...document.querySelectorAll('.pack-card[href^="/packs/"]')].map(card=>{const match=card.getAttribute('href').match(/^\/packs\/([^/?#]+)/);if(!match)return null;const meta=card.querySelector('.pack-card-body p')?.textContent||'';const parts=meta.split('·').map(v=>v.trim());return{id:match[1],name:card.querySelector('.pack-card-body h3')?.textContent?.trim()||'Unnamed modpack',minecraft_version:(parts[0]||'').replace(/^Minecraft\s*/,'').trim(),loader:parts[1]||''}}).filter(Boolean);const populate=source=>{packs=source.map(p=>({...p,id:String(p.id??p.pack_id??p.uuid??''),name:String(p.name??p.title??'Unnamed modpack'),minecraft_version:String(p.minecraft_version??p.minecraftVersion??p.version??''),loader:String(p.loader??p.mod_loader??'')})).filter(p=>p.id);const selected=saved();getSelects().forEach(sel=>{sel.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());packs.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+(p.minecraft_version||p.loader?' · '+p.minecraft_version+' '+p.loader:'');sel.append(o)});sel.value=packs.some(p=>p.id===selected)?selected:''});if(selected&&!packs.some(p=>p.id===selected))localStorage.removeItem('resonance-default-pack');updateNote();renderRecent();window.dispatchEvent(new Event('resonance-default-pack-updated'));if(!packs.length)getNotes().forEach(note=>note.textContent='No modpacks found. Create a modpack first.')};fetch('/api/packs').then(r=>{if(!r.ok)throw Error('Packs endpoint returned '+r.status);return r.json()}).then(payload=>{const data=Array.isArray(payload)?payload:(Array.isArray(payload.packs)?payload.packs:(Array.isArray(payload.items)?payload.items:[]));const usable=data.filter(p=>p&&(p.id??p.pack_id??p.uuid));if(usable.length){populate(usable)}else{const fallbackAfterParse=()=>populate(fromLibrary());if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallbackAfterParse,{once:true});else fallbackAfterParse()}}).catch(error=>{console.error('Could not load modpacks from API; using rendered library fallback:',error);const fallbackAfterParse=()=>{const fallback=fromLibrary();populate(fallback);if(!fallback.length)getNotes().forEach(note=>note.textContent='Could not load modpacks. Create one on this page or reload.')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fallbackAfterParse,{once:true});else fallbackAfterParse()})})();</script>
-<button type="button" class="mobile-glass-filter-trigger" aria-label="Open filters" title="Filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></button><nav class="mobile-glass-nav" aria-label="Primary navigation"><a href="/?type=mod" aria-current="page"><svg class="icon"><use href="#i-compass"/></svg><span>Discover</span></a><a href="/library"><svg class="icon"><use href="#i-library"/></svg><span>Library</span></a><button type="button" class="mobile-nav-search" aria-label="Show search"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></button><button type="button" class="mobile-nav-settings settings-open" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button></nav><script>(()=>{const body=document.body;const filter=document.querySelector('.mobile-glass-filter-trigger');filter?.addEventListener('click',()=>body.classList.toggle('mobile-filter-open'));const searchButton=document.querySelector('.mobile-nav-search');searchButton?.addEventListener('click',()=>{body.classList.toggle('mobile-search-open');searchButton?.classList.toggle('is-current',body.classList.contains('mobile-search-open'));const input=document.querySelector('#discover-query');if(body.classList.contains('mobile-search-open')){input?.focus();input?.scrollIntoView({block:'nearest',behavior:'smooth'})}});const nav=document.querySelector('.mobile-glass-nav');if(nav){const links=[...nav.querySelectorAll('a')];const path=location.pathname;links.forEach(link=>{const href=link.getAttribute('href')||'';let active=(href==='/library'&&path==='/library');if(path==='/'&&href.startsWith('/?type=')){const type=new URLSearchParams(location.search).get('type')||'mod';active=href==='/?type='+type}link.removeAttribute('aria-current');link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','page')});const searchIsActive=body.classList.contains('mobile-search-open');searchButton?.classList.toggle('is-current',searchIsActive)}let lastY=window.scrollY||0;let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY||0;const down=y>lastY+3;const up=y<lastY-3;const search=document.querySelector('.discover-page .main-search');if(search){search.classList.toggle('search-scroll-hidden',y>90&&down);if(y<35||up)search.classList.remove('search-scroll-hidden')}if(filter){filter.classList.toggle('filter-scroll-hidden',y>60&&down);if(y<25||up)filter.classList.remove('filter-scroll-hidden')}lastY=y;ticking=false})};window.addEventListener('scroll',onScroll,{passive:true})}/* Apple-style travelling lens: capture the pointer for the full horizontal gesture. */
+<button type="button" class="mobile-glass-filter-trigger" aria-label="Open filters" title="Filters"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></button><nav class="mobile-glass-nav" aria-label="Primary navigation"><a href="/?type=mod" aria-current="page"><svg class="icon"><use href="#i-compass"/></svg><span>Discover</span></a><a href="/library"><svg class="icon"><use href="#i-library"/></svg><span>Library</span></a><button type="button" class="mobile-nav-search" aria-label="Show search"><svg class="icon"><use href="#i-search"/></svg><span>Search</span></button><button type="button" class="mobile-nav-settings settings-open" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button></nav><script>(()=>{const body=document.body;const filter=document.querySelector('.mobile-glass-filter-trigger');filter?.addEventListener('click',()=>body.classList.toggle('mobile-filter-open'));const searchButton=document.querySelector('.mobile-nav-search');searchButton?.addEventListener('click',()=>{body.classList.toggle('mobile-search-open');searchButton?.classList.toggle('is-current',body.classList.contains('mobile-search-open'));const input=document.querySelector('#discover-query');if(body.classList.contains('mobile-search-open')){input?.focus();input?.scrollIntoView({block:'nearest',behavior:'smooth'})}});const nav=document.querySelector('.mobile-glass-nav');if(nav){const links=[...nav.querySelectorAll('a')];const path=location.pathname;links.forEach(link=>{const href=link.getAttribute('href')||'';let active=(href==='/library'&&path==='/library');if(path==='/'&&href.startsWith('/?type=')){const type=new URLSearchParams(location.search).get('type')||'mod';active=href==='/?type='+type}link.removeAttribute('aria-current');link.classList.toggle('is-current',active);if(active)link.setAttribute('aria-current','page')});const searchIsActive=body.classList.contains('mobile-search-open');searchButton?.classList.toggle('is-current',searchIsActive)}let lastY=window.scrollY||0;let ticking=false;const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY||0;const down=y>lastY+3;const up=y<lastY-3;const search=document.querySelector('.discover-page .main-search');if(search){search.classList.toggle('search-scroll-hidden',y>90&&down);if(y<35||up)search.classList.remove('search-scroll-hidden')}if(filter){filter.classList.toggle('filter-scroll-hidden',y>60&&down);if(y<25||up)filter.classList.remove('filter-scroll-hidden')}lastY=y;ticking=false})};window.addEventListener('scroll',onScroll,{passive:true})}/* Touch-native travelling lens for iOS Safari. Vertical movement remains page scrolling;
+   horizontal movement is handled by the dock and activates the tab under the finger. */
 const dock=document.querySelector('.mobile-glass-nav');
 if(dock){
  const choices=[...dock.querySelectorAll('a,button')];
@@ -110,7 +111,7 @@ if(dock){
  lens.className='mobile-glass-lens';
  lens.setAttribute('aria-hidden','true');
  dock.prepend(lens);
- let pointerId=null,startX=0,startY=0,origin=null,hovered=null,dragging=false,suppressTrustedClick=false;
+ let touchId=null,startX=0,startY=0,origin=null,hovered=null,dragging=false,gesture='idle',suppressTrustedClick=false,suppressTimer=0;
  const rect=el=>el.getBoundingClientRect();
  const selected=()=>choices.find(el=>el.matches('[aria-current="page"],.is-current'))||choices[0];
  const place=(el,animate=true)=>{
@@ -128,76 +129,68 @@ if(dock){
  requestAnimationFrame(()=>place(selected(),false));
  dock.style.touchAction='pan-y';
  dock.addEventListener('click',e=>{
-  if(suppressTrustedClick&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation();return}
+  if(suppressTrustedClick&&e.isTrusted){
+   e.preventDefault();e.stopImmediatePropagation();return;
+  }
   const item=e.target.closest('a,button');
   if(item&&choices.includes(item))place(item,true);
  },true);
- const move=e=>{
-  if(e.pointerId!==pointerId||!origin)return;
-  const dx=e.clientX-startX,dy=e.clientY-startY;
-  if(!dragging){
-   if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>7)return;
-   if(Math.abs(dx)<6)return;
-   dragging=true;
+ dock.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||touchId!==null)return;
+  const t=e.changedTouches[0],item=e.target.closest('a,button');
+  if(!item||!choices.includes(item))return;
+  touchId=t.identifier;startX=t.clientX;startY=t.clientY;
+  origin=item;hovered=item;dragging=false;gesture='pending';
+ },{passive:true});
+ dock.addEventListener('touchmove',e=>{
+  if(touchId===null||gesture==='scroll')return;
+  const t=[...e.touches].find(x=>x.identifier===touchId);
+  if(!t)return;
+  const dx=t.clientX-startX,dy=t.clientY-startY;
+  if(gesture==='pending'){
+   if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>7){gesture='scroll';return;}
+   if(Math.abs(dx)<7)return;
+   gesture='horizontal';dragging=true;
    dock.classList.add('nav-glass-dragging');
    lens.classList.add('lens-no-motion');
   }
-  if(e.cancelable)e.preventDefault();
-  const d=rect(dock),r=rect(origin);
-  const width=hovered?rect(hovered).width:r.width;
-  const x=Math.max(0,Math.min(d.width-width,e.clientX-d.left-width/2));
-  hovered=nearest(e.clientX);
-  if(hovered){
-   const nextWidth=rect(hovered).width;
-   const nextX=Math.max(0,Math.min(d.width-nextWidth,e.clientX-d.left-nextWidth/2));
-   lens.style.width=nextWidth+'px';
-   lens.style.transform='translate3d('+nextX+'px,'+(r.top-d.top)+'px,0)';
-  }else{
-   lens.style.transform='translate3d('+x+'px,'+(r.top-d.top)+'px,0)';
+  if(gesture==='horizontal'){
+   if(e.cancelable)e.preventDefault();
+   hovered=nearest(t.clientX);
+   if(hovered){
+    const d=rect(dock),r=rect(origin),w=rect(hovered).width;
+    const x=Math.max(0,Math.min(d.width-w,t.clientX-d.left-w/2));
+    lens.style.width=w+'px';
+    lens.style.height=r.height+'px';
+    lens.style.transform='translate3d('+x+'px,'+(r.top-d.top)+'px,0)';
+   }
   }
- };
- const finish=e=>{
-  if(e.pointerId!==pointerId)return;
-  const wasDragging=dragging,chosen=hovered;
-  try{if(dock.hasPointerCapture(pointerId))dock.releasePointerCapture(pointerId)}catch(_){}
-  pointerId=null;
-  origin=null;
-  hovered=null;
-  dragging=false;
+ },{passive:false});
+ const reset=()=>{
+  touchId=null;origin=null;hovered=null;dragging=false;gesture='idle';
   dock.classList.remove('nav-glass-dragging');
   lens.classList.remove('lens-no-motion');
-  if(wasDragging&&e.type==='pointerup'&&chosen){
+ };
+ dock.addEventListener('touchend',e=>{
+  if(touchId===null)return;
+  const t=[...e.changedTouches].find(x=>x.identifier===touchId);
+  if(!t)return;
+  const wasDragging=dragging,chosen=wasDragging?nearest(t.clientX):null;
+  reset();
+  if(wasDragging&&chosen){
    suppressTrustedClick=true;
    place(chosen,true);
    chosen.click();
-   window.setTimeout(()=>{suppressTrustedClick=false},700);
-  }else if(!wasDragging){
+   window.clearTimeout(suppressTimer);
+   suppressTimer=window.setTimeout(()=>{suppressTrustedClick=false},800);
+  }else{
    place(selected(),true);
   }
- };
- dock.addEventListener('pointerdown',e=>{
-  if(pointerId!==null||e.isPrimary===false)return;
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  const item=e.target.closest('a,button');
-  if(!item||!choices.includes(item))return;
-  pointerId=e.pointerId;
-  origin=item;
-  hovered=item;
-  startX=e.clientX;
-  startY=e.clientY;
-  try{dock.setPointerCapture(pointerId)}catch(_){}
- });
- dock.addEventListener('pointermove',move,{passive:false});
- dock.addEventListener('pointerup',finish);
- dock.addEventListener('pointercancel',finish);
- dock.addEventListener('lostpointercapture',e=>{
-  if(e.pointerId===pointerId){
-   pointerId=null;origin=null;hovered=null;dragging=false;
-   dock.classList.remove('nav-glass-dragging');
-   lens.classList.remove('lens-no-motion');
-   place(selected(),true);
-  }
- });
+ },{passive:true});
+ dock.addEventListener('touchcancel',()=>{
+  if(touchId===null)return;
+  reset();place(selected(),true);
+ },{passive:true});
  window.addEventListener('resize',()=>place(selected(),false),{passive:true});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('mobile-filter-open','mobile-search-open')})})();</script>
