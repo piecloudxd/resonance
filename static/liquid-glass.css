@@ -1782,3 +1782,31 @@ body.light-theme.resonance-app .site-header {
     color:inherit !important;
   }
 }
+
+
+/* Final layering contract: the top-edge fade is a background treatment,
+   never a foreground sheet over either sidebar or the search capsule. */
+@media (max-width:800px) {
+  body.resonance-app.discover-page.mobile-search-open::after {
+    z-index:2 !important;
+    pointer-events:none !important;
+  }
+  body.resonance-app .resonance-global-sidebar,
+  body.resonance-app .discover-shared-sidebar {
+    z-index:1200 !important;
+  }
+  body.resonance-app .filter-sidebar {
+    z-index:1300 !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search {
+    z-index:1250 !important;
+    transition:opacity .18s ease, transform .18s ease, visibility .18s ease !important;
+  }
+  body.resonance-app.discover-page.mobile-search-open > form#discover-form.main-search.search-scroll-hidden {
+    display:flex !important;
+    opacity:0 !important;
+    visibility:hidden !important;
+    transform:translateY(-18px) !important;
+    pointer-events:none !important;
+  }
+}
