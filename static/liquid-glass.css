@@ -920,3 +920,61 @@ body.dark-theme.resonance-app.liquid-glass .resonance-global-sidebar.discover-sh
     border-color:rgba(255,255,255,.27) !important;
   }
 }
+
+/* Discovery result tags and sort controls use the same adaptive glass palette. */
+body.liquid-glass.resonance-app .project-chips .chip,
+body.liquid-glass.resonance-app :is(.chip,.pj-tag,.pj-chip) {
+  color:#414b5a !important;
+  background:rgba(255,255,255,.66) !important;
+  border:1px solid rgba(255,255,255,.88) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 1px 4px rgba(25,35,52,.045) !important;
+}
+body.liquid-glass.resonance-app .project-chips .loader-chip {
+  color:color-mix(in srgb,var(--loader-color) 82%,#394354) !important;
+  background:color-mix(in srgb,var(--loader-color) 11%,rgba(255,255,255,.78)) !important;
+  border-color:color-mix(in srgb,var(--loader-color) 22%,rgba(255,255,255,.88)) !important;
+}
+body.liquid-glass.resonance-app .project-chips .category-chip { color:#59677a !important; }
+body.liquid-glass.resonance-app .project-chips .version-chip { color:#46566d !important; }
+body.liquid-glass.resonance-app .project-chips .overflow-chip { color:#687487 !important; }
+body.liquid-glass.resonance-app .results-controls>label {
+  display:inline-flex !important; align-items:center !important; gap:8px !important;
+  color:#4d5868 !important;
+  background:rgba(255,255,255,.62) !important;
+  border:1px solid rgba(255,255,255,.86) !important;
+  border-radius:14px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.86),0 2px 8px rgba(25,35,52,.055) !important;
+}
+body.liquid-glass.resonance-app .results-controls select {
+  color:#222a36 !important;
+  background:rgba(255,255,255,.82) !important;
+  border:1px solid rgba(55,68,88,.12) !important;
+  border-radius:10px !important;
+}
+body.dark-theme.liquid-glass.resonance-app .project-chips .chip,
+body.dark-theme.liquid-glass.resonance-app :is(.chip,.pj-tag,.pj-chip) {
+  color:#e2e9f4 !important;
+  background:rgba(255,255,255,.105) !important;
+  border-color:rgba(255,255,255,.20) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .project-chips .loader-chip {
+  color:color-mix(in srgb,var(--loader-color) 72%,#f3f6fb) !important;
+  background:color-mix(in srgb,var(--loader-color) 20%,rgba(255,255,255,.08)) !important;
+  border-color:color-mix(in srgb,var(--loader-color) 36%,rgba(255,255,255,.18)) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .project-chips .category-chip,
+body.dark-theme.liquid-glass.resonance-app .project-chips .version-chip,
+body.dark-theme.liquid-glass.resonance-app .project-chips .overflow-chip { color:#c5d0df !important; }
+body.dark-theme.liquid-glass.resonance-app .results-controls>label {
+  color:#d7dfeb !important;
+  background:rgba(255,255,255,.095) !important;
+  border:1px solid rgba(255,255,255,.20) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 2px 8px rgba(0,0,0,.14) !important;
+}
+body.dark-theme.liquid-glass.resonance-app .results-controls select {
+  color:#f1f4f8 !important;
+  color-scheme:dark;
+  background:rgba(12,18,28,.58) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+}
