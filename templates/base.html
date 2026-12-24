@@ -271,5 +271,69 @@ if (root) createRoot(root).render(h(MobileNavigation));
 </div>
 <dialog class="resonance-settings-dialog" id="resonance-settings"><div class="settings-dialog-head"><h2>Settings</h2><button type="button" class="settings-close" aria-label="Close settings">×</button></div><section class="settings-section"><h3>Appearance</h3><label class="settings-glass-row" for="settings-color-scheme"><span><strong>Color scheme</strong><small>Choose dark or light independently of the interface style.</small></span><select id="settings-color-scheme" aria-label="Color scheme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label class="settings-glass-row" for="settings-material"><span><strong>Interface style</strong><small>Choose the original Minecraft interface or Liquid Glass.</small></span><select id="settings-material" aria-label="Interface style"><option value="original">Original</option><option value="glass">Liquid Glass</option></select></label></section></dialog>
 <script>(()=>{const body=document.body;const dialog=document.querySelector('#resonance-settings');const open=document.querySelectorAll('.settings-open');const close=dialog.querySelector('.settings-close');const scheme=document.querySelector('#settings-color-scheme');const material=document.querySelector('#settings-material');let color='dark',style='glass';try{const c=localStorage.getItem('resonance-color-scheme');const m=localStorage.getItem('resonance-interface-style');if(c==='dark'||c==='light')color=c;if(m==='original'||m==='glass')style=m;const legacy=localStorage.getItem('resonance-appearance');if(!m&&legacy==='classic')style='original';if(!m&&legacy==='light'){color='light';style='original'}if(!m&&legacy==='glass')style='glass';}catch(_){}const apply=()=>{body.classList.toggle('dark-theme',color==='dark');body.classList.toggle('light-theme',color==='light');body.classList.toggle('liquid-glass',style==='glass');body.setAttribute('data-theme',color);scheme.value=color;material.value=style;try{localStorage.setItem('resonance-color-scheme',color);localStorage.setItem('resonance-interface-style',style);localStorage.setItem('resonance-liquid-glass',style==='glass'?'on':'off')}catch(_){}};apply();open.forEach(button=>button.addEventListener('click',()=>dialog.showModal()));close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});scheme.addEventListener('change',()=>{color=scheme.value;apply()});material.addEventListener('change',()=>{style=material.value;apply()})})();</script>
+<script src="/static/liquidGL.js?v=20261223-native-surfaces"></script>
+<script>
+/* Use the actual liquidGL renderer on app surfaces. Glisse remains the
+   interactive navigation dock; this initializes the GPU glass lens on
+   cards, panels, controls and floating surfaces throughout the app. */
+(()=>{
+  const body=document.body;
+  const selector=[
+    ".pj-header",".pj-card",".project-row",".pack-card",".filter-section",
+    ".discover-nav-panel",".discover-recent-panel",".version-card",".release-card",
+    ".pk-row",".pk-release",".pj-gallery figure",".pj-table-wrap",".pj-files li",
+    ".main-search",".filter-inline-search",".resonance-settings-dialog",
+    ".modal-content",".dropdown-menu",".context-menu",".popover",".menu-panel",
+    ".category-tab",".pj-btn",".action-button",".view-toggle",".pj-tabs a",
+    ".project-chips .chip",".results-controls select",".pj-add select"
+  ].join(",");
+  const initialized=new WeakSet();
+  let queued=false;
+  const initialize=()=>{
+    queued=false;
+    if(!body.classList.contains("liquid-glass") || typeof window.liquidGL!=="function")return;
+    const fresh=[];
+    document.querySelectorAll(selector).forEach(el=>{
+      if(initialized.has(el) || el.closest("[data-liquid-ignore]"))return;
+      initialized.add(el);
+      el.classList.add("liquidGL");
+      fresh.push(el);
+    });
+    if(!fresh.length)return;
+    try{
+      window.liquidGL({
+        target:".liquidGL:not([data-liquidgl-content])",
+        snapshot:"body",
+        resolution:1.5,
+        engine:"auto",
+        refraction:0.035,
+        aberration:0.004,
+        bevelDepth:0.12,
+        bevelWidth:0.2,
+        frost:0.08,
+        shadow:true,
+        specular:true,
+        reveal:"fade",
+        content:true
+      });
+    }catch(error){
+      console.error("Resonance liquidGL surface initialization failed:",error);
+    }
+  };
+  const schedule=()=>{
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(initialize);
+  };
+  const observer=new MutationObserver(records=>{
+    if(records.some(record=>record.addedNodes.length))schedule();
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+  const classObserver=new MutationObserver(schedule);
+  classObserver.observe(body,{attributes:true,attributeFilter:["class"]});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",schedule,{once:true});
+  else schedule();
+})();
+</script>
 </body>
 </html>
