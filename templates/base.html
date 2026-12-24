@@ -296,13 +296,13 @@ if (root) createRoot(root).render(h(MobileNavigation));
     document.querySelectorAll(selector).forEach(el=>{
       if(initialized.has(el) || el.closest("[data-liquid-ignore]"))return;
       initialized.add(el);
-      el.classList.add("liquidGL");
+      el.classList.add("liquidGL","resonance-liquidgl-pending");
       fresh.push(el);
     });
     if(!fresh.length)return;
     try{
       window.liquidGL({
-        target:".liquidGL:not([data-liquidgl-content])",
+        target:".resonance-liquidgl-pending",
         snapshot:"body",
         resolution:1.5,
         engine:"auto",
@@ -316,7 +316,9 @@ if (root) createRoot(root).render(h(MobileNavigation));
         reveal:"fade",
         content:true
       });
+      fresh.forEach(el=>el.classList.remove("resonance-liquidgl-pending"));
     }catch(error){
+      fresh.forEach(el=>el.classList.remove("resonance-liquidgl-pending"));
       console.error("Resonance liquidGL surface initialization failed:",error);
     }
   };
