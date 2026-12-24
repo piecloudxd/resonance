@@ -110,7 +110,7 @@
 <script type="module">
 import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { TabBar } from "glisse";
+import { TabBar, Glass } from "glisse";
 
 const h = React.createElement;
 const icon = (children) => h("svg", {
@@ -219,6 +219,66 @@ function MobileNavigation() {
 
 const root = document.getElementById("mobile-glisse-root");
 if (root) createRoot(root).render(h(MobileNavigation));
+
+/* Resonance content surfaces use Glisse's actual Glass component.
+   Controls are not wrapped: Glisse controls already carry their own glass. */
+document.body.setAttribute("data-glisse-backdrop", "");
+const glassTargets = [
+  ".pj-header", ".pj-card", ".project-row", ".pack-card",
+  ".filter-section", ".discover-nav-panel", ".discover-recent-panel",
+  ".version-card", ".release-card", ".pk-row", ".pk-release",
+  ".pj-gallery figure", ".pj-table-wrap", ".pj-files li",
+  ".settings-section", ".resonance-settings-dialog",
+  ".project-hero", ".project-description", ".project-compatibility",
+  ".project-install-panel", ".library-section", ".empty-state",
+  ".modpack-editor-panel", ".pack-detail-panel", ".modal-content",
+  ".dropdown-menu", ".context-menu", ".popover", ".menu-panel"
+].join(",");
+const glassRoots = new Map();
+function syncGlisseSurfaces() {
+  const enabled = document.body.classList.contains("liquid-glass");
+  if (!enabled) {
+    for (const [target, entry] of glassRoots) {
+      entry.host.hidden = true;
+    }
+    return;
+  }
+  document.querySelectorAll(glassTargets).forEach(target => {
+    if (glassRoots.has(target) || target.closest("[data-glisse-surface]")) return;
+    const computed = getComputedStyle(target);
+    if (computed.position === "static") target.style.position = "relative";
+    target.setAttribute("data-glisse-surface", "");
+    const host = document.createElement("div");
+    host.className = "resonance-glisse-glass-host";
+    host.setAttribute("aria-hidden", "true");
+    host.style.cssText = "position:absolute;inset:0;z-index:0;pointer-events:none;";
+    target.insertBefore(host, target.firstChild);
+    const glassRoot = createRoot(host);
+    glassRoot.render(h(Glass, {
+      className: "resonance-glisse-glass",
+      style: {
+        position: "absolute", inset: 0, width: "100%", height: "100%",
+        borderRadius: "inherit", pointerEvents: "none"
+      }
+    }));
+    glassRoots.set(target, { host, root: glassRoot });
+  });
+  for (const [target, entry] of glassRoots) {
+    if (!target.isConnected) {
+      entry.root.unmount();
+      glassRoots.delete(target);
+    } else {
+      entry.host.hidden = false;
+    }
+  }
+}
+const glassObserver = new MutationObserver(records => {
+  if (records.some(record => record.addedNodes.length || record.attributeName === "class")) {
+    requestAnimationFrame(syncGlisseSurfaces);
+  }
+});
+glassObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+syncGlisseSurfaces();
 </script>
 <script>(()=>{let sx=0,sy=0;const body=document.body;const close=()=>body.classList.remove('mobile-filter-open','mobile-rail-open');document.addEventListener('touchstart',e=>{if(innerWidth>800||!e.touches.length)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',e=>{if(innerWidth>800||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.25)return;if(sx<80&&dx>0){body.dispatchEvent(new Event('resonance:sidebar-opening'));body.classList.remove('mobile-rail-open');body.classList.add('mobile-filter-open')}else if(sx>innerWidth-80&&dx<0){body.dispatchEvent(new Event('resonance:sidebar-opening'));body.classList.remove('mobile-filter-open');body.classList.add('mobile-rail-open')}else if(body.classList.contains('mobile-filter-open')&&dx<0)close();else if(body.classList.contains('mobile-rail-open')&&dx>0)close()},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();</script>
 <script>
@@ -271,7 +331,7 @@ if (root) createRoot(root).render(h(MobileNavigation));
 </div>
 <dialog class="resonance-settings-dialog" id="resonance-settings"><div class="settings-dialog-head"><h2>Settings</h2><button type="button" class="settings-close" aria-label="Close settings">×</button></div><section class="settings-section"><h3>Appearance</h3><label class="settings-glass-row" for="settings-color-scheme"><span><strong>Color scheme</strong><small>Choose dark or light independently of the interface style.</small></span><select id="settings-color-scheme" aria-label="Color scheme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label class="settings-glass-row" for="settings-material"><span><strong>Interface style</strong><small>Choose the original Minecraft interface or Liquid Glass.</small></span><select id="settings-material" aria-label="Interface style"><option value="original">Original</option><option value="glass">Liquid Glass</option></select></label></section></dialog>
 <script>(()=>{const body=document.body;const dialog=document.querySelector('#resonance-settings');const open=document.querySelectorAll('.settings-open');const close=dialog.querySelector('.settings-close');const scheme=document.querySelector('#settings-color-scheme');const material=document.querySelector('#settings-material');let color='dark',style='glass';try{const c=localStorage.getItem('resonance-color-scheme');const m=localStorage.getItem('resonance-interface-style');if(c==='dark'||c==='light')color=c;if(m==='original'||m==='glass')style=m;const legacy=localStorage.getItem('resonance-appearance');if(!m&&legacy==='classic')style='original';if(!m&&legacy==='light'){color='light';style='original'}if(!m&&legacy==='glass')style='glass';}catch(_){}const apply=()=>{body.classList.toggle('dark-theme',color==='dark');body.classList.toggle('light-theme',color==='light');body.classList.toggle('liquid-glass',style==='glass');body.setAttribute('data-theme',color);scheme.value=color;material.value=style;try{localStorage.setItem('resonance-color-scheme',color);localStorage.setItem('resonance-interface-style',style);localStorage.setItem('resonance-liquid-glass',style==='glass'?'on':'off')}catch(_){}};apply();open.forEach(button=>button.addEventListener('click',()=>dialog.showModal()));close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});scheme.addEventListener('change',()=>{color=scheme.value;apply()});material.addEventListener('change',()=>{style=material.value;apply()})})();</script>
-<script src="/static/liquidGL.js?v=20261223-native-surfaces"></script>
+
 <script>
 /* Use the actual liquidGL renderer on app surfaces. Glisse remains the
    interactive navigation dock; this initializes the GPU glass lens on
